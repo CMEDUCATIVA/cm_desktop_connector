@@ -27,7 +27,8 @@ NextcloudTheme::NextcloudTheme()
 
 QString NextcloudTheme::wizardUrlHint() const
 {
-    return QStringLiteral("https://try.nextcloud.com");
+    // CM Desktop Connector: the address of a CMPROYECTOS-BIM CDE (any installation works; this is ours, as an example).
+    return QStringLiteral("https://cmproyectos.cmeducativa.es");
 }
 
 }

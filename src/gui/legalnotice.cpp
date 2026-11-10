@@ -44,7 +44,9 @@ void LegalNotice::changeEvent(QEvent *e)
 
 void LegalNotice::customizeStyle()
 {
-    QString notice = tr("<p>Copyright 2017-2026 Nextcloud GmbH<br />"
+    // CM Desktop Connector (CMEDUCATIVA) is based on Nextcloud Desktop: its copyright notices stay (GPL).
+    QString notice = tr("<p>CM Desktop Connector · Copyright 2026 CMEDUCATIVA<br />"
+                        "Based on Nextcloud Desktop · Copyright 2017-2026 Nextcloud GmbH<br />"
                         "Copyright 2012-2023 ownCloud GmbH</p>");
 
     notice += tr("<p>Licensed under the GNU General Public License (GPL) Version 2.0 or any later version.</p>");

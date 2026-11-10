@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CM Desktop Connector: la carpeta sincronizada en el Explorador de Windows, con el casco de CMPROYECTOS. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <path d="M20 70 Q20 52 38 52 H112 Q124 52 132 62 L146 80 H262 Q280 80 280 98 V236 Q280 254 262 254 H38 Q20 254 20 236 Z" fill="#0E2045"/>
+  <path d="M20 104 Q20 92 32 92 H268 Q280 92 280 104 V236 Q280 254 262 254 H38 Q20 254 20 236 Z" fill="#163473"/>
+  <g transform="translate(96 108) scale(0.42)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 170 C46 118 74 82 108 70"/>
+      <path d="M148 70 C182 82 210 118 210 170"/>
+      <path d="M108 170 V62 Q108 48 122 48 H134 Q148 48 148 62 V170"/>
+      <path d="M78 170 V116"/>
+      <path d="M178 170 V116"/>
+    </g>
+    <rect x="28" y="168" width="200" height="32" rx="12" fill="#FF741E"/>
+  </g>
+</svg>
