@@ -1,0 +1,18 @@
+# Permitir recorrer ejecuciones aunque exista una exclusión local antigua.
+!1_Expedientes/*/Auditoria/ejecuciones/
+# Los artefactos de ejecución son privados por defecto.
+1_Expedientes/*/Auditoria/ejecuciones/**
+!1_Expedientes/*/Auditoria/ejecuciones/*/
+# Informes revisados, sin datos privados.
+!1_Expedientes/*/Auditoria/ejecuciones/*/navegacion_[0-9]*.md
+!1_Expedientes/*/Auditoria/ejecuciones/*/resultado_[0-9]*.md
+# Solo guiones específicos revisados; no datos generados en scripts/.
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/*.py
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/*.rb
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/*.js
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/*.cjs
+!1_Expedientes/*/Auditoria/ejecuciones/*/scripts/*.sh
+
+# Accesos privados en la carpeta renombrada.
+/0_Referencias/acceso*.md

@@ -1,0 +1,10 @@
+*/instalacion/
+*/auditorias/*/capturas/
+*/auditorias/*/diagnostico/
+*/auditorias/*/estado-sesion/
+*/auditorias/*/descargas/
+
+
+# Resultados y guiones de recorridos concretos con datos de esta instancia.
+*/auditorias/*/*.json
+*/auditorias/*/*.cjs

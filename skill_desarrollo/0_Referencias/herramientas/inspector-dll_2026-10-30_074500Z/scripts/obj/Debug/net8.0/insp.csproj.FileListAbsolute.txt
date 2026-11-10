@@ -1,0 +1,15 @@
+C:\Users\Administrador\AppData\Local\Temp\claude\d--Cmcoordinator\6b1845f7-566c-4903-b673-ce8d467053a0\scratchpad\insp\bin\insp.exe
+C:\Users\Administrador\AppData\Local\Temp\claude\d--Cmcoordinator\6b1845f7-566c-4903-b673-ce8d467053a0\scratchpad\insp\bin\insp.deps.json
+C:\Users\Administrador\AppData\Local\Temp\claude\d--Cmcoordinator\6b1845f7-566c-4903-b673-ce8d467053a0\scratchpad\insp\bin\insp.runtimeconfig.json
+C:\Users\Administrador\AppData\Local\Temp\claude\d--Cmcoordinator\6b1845f7-566c-4903-b673-ce8d467053a0\scratchpad\insp\bin\insp.dll
+C:\Users\Administrador\AppData\Local\Temp\claude\d--Cmcoordinator\6b1845f7-566c-4903-b673-ce8d467053a0\scratchpad\insp\bin\insp.pdb
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.GeneratedMSBuildEditorConfig.editorconfig
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.AssemblyInfoInputs.cache
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.AssemblyInfo.cs
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.csproj.CoreCompileInputs.cache
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.sourcelink.json
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.dll
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\refint\insp.dll
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.pdb
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\insp.genruntimeconfig.cache
+D:\Cmcoordinator\skill_desarrollo\0_Referencias\herramientas\inspector-dll_2026-10-30_074500Z\scripts\obj\Debug\net8.0\ref\insp.dll

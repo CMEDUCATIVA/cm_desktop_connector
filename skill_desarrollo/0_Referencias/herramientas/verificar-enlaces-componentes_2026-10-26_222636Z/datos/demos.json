@@ -1,0 +1,2783 @@
+[
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/autocomplete",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/cascader",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/combobox",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/combobox",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/combobox",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/autocomplete",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/combobox",
+  "http": 200,
+  "controles": 15,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-autocomplete/",
+  "http": 200,
+  "controles": 56,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/combobox.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 2
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/autocomplete",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/combobox",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/native-select",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/select",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/select",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/native-select",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/select",
+  "http": 200,
+  "controles": 22,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/select",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/select",
+  "http": 200,
+  "controles": 51,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/select",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/select",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-select/",
+  "http": 200,
+  "controles": 23,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/combobox",
+  "http": 200,
+  "controles": 9,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/select-native",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/select.html",
+  "http": 200,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/select/",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/select/",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/selects/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/selects/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/listbox",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/native-select",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/select",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/advanced-select.html",
+  "http": 200,
+  "controles": 84,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/select",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-select",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/input",
+  "http": 200,
+  "controles": 22,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/text-field",
+  "http": 200,
+  "controles": 16,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/input-group",
+  "http": 200,
+  "controles": 26,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/input",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/input-group",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/input",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/input-group",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/text",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/input",
+  "http": 200,
+  "controles": 67,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/input",
+  "http": 200,
+  "controles": 9,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-text-field/",
+  "http": 200,
+  "controles": 93,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/floating-label/",
+  "http": 200,
+  "controles": 23,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/input-field/",
+  "http": 200,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/input",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/typography/text/",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/input-addon",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/input.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/input-group",
+  "http": 200,
+  "controles": 11,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/text",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/input-group.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/inputs/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/input/",
+  "http": 200,
+  "controles": 34,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/input",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/border-beam-input",
+  "http": 200,
+  "controles": 3,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/input-group",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-field",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-input",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/textarea",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Aceternity UI",
+  "url": "https://ui.aceternity.com/components/gooey-input",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Aceternity UI",
+  "url": "https://ui.aceternity.com/components/placeholders-and-vanish-input",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/inputs/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/textarea",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/textarea",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/textarea",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/textarea",
+  "http": 200,
+  "controles": 3,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/text-area",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-textarea-autosize/",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/textarea/",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/textareas/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/textarea.html",
+  "http": 200,
+  "controles": 56,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/textareas/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/textarea/",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/checkbox",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/checkbox",
+  "http": 200,
+  "controles": 34,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/textarea",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/checkbox",
+  "http": 200,
+  "controles": 42,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/checkbox-cards",
+  "http": 200,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/textarea",
+  "http": 200,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/checkbox-group",
+  "http": 200,
+  "controles": 36,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/checkbox",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/checkbox",
+  "http": 200,
+  "controles": 38,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-checkbox/",
+  "http": 200,
+  "controles": 32,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/checkbox",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/checkbox-group",
+  "http": 200,
+  "controles": 42,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/checkbox",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/checkbox.html",
+  "http": 200,
+  "controles": 33,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/checkboxes/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/checkbox/",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/checkbox/",
+  "http": 200,
+  "controles": 40,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/checkboxes/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/checkbox",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/radio",
+  "http": 200,
+  "controles": 39,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/radio-group",
+  "http": 200,
+  "controles": 42,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/checkbox",
+  "http": 200,
+  "controles": 25,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/radio-cards",
+  "http": 200,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/radio-group",
+  "http": 200,
+  "controles": 36,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/radio-group",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/radio",
+  "http": 200,
+  "controles": 73,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/radio-group",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/radio-group",
+  "http": 200,
+  "controles": 26,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/choicebox",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/radio-card-group",
+  "http": 200,
+  "controles": 33,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-radio-button/",
+  "http": 200,
+  "controles": 29,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/radio-group",
+  "http": 200,
+  "controles": 30,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/radio/",
+  "http": 200,
+  "controles": 28,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/radio-groups/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/radio/",
+  "http": 200,
+  "controles": 63,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/radio.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/radio-card-group",
+  "http": 200,
+  "controles": 15,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/radio-group",
+  "http": 200,
+  "controles": 20,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/toggle",
+  "http": 200,
+  "controles": 37,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/toggle",
+  "http": 200,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/switch",
+  "http": 200,
+  "controles": 50,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/switch",
+  "http": 200,
+  "controles": 47,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/radio-group",
+  "http": 200,
+  "controles": 25,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/switch",
+  "http": 200,
+  "controles": 176,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/switch",
+  "http": 200,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/toggle",
+  "http": 200,
+  "controles": 140,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/switch",
+  "http": 200,
+  "controles": 51,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/switch",
+  "http": 200,
+  "controles": 41,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/toggle",
+  "http": 200,
+  "controles": 40,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-toggle-button/",
+  "http": 200,
+  "controles": 180,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/switch",
+  "http": 200,
+  "controles": 38,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-switch/",
+  "http": 200,
+  "controles": 132,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/switch.html",
+  "http": 200,
+  "controles": 84,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/toggle/",
+  "http": 200,
+  "controles": 89,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/swap/",
+  "http": 200,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/toggles/",
+  "http": 200,
+  "controles": 64,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/toggle/",
+  "http": 200,
+  "controles": 37,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/swap",
+  "http": 200,
+  "controles": 36,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/switch",
+  "http": 200,
+  "controles": 42,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/switch",
+  "http": 200,
+  "controles": 60,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/slider",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/toggle",
+  "http": 200,
+  "controles": 54,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Switch y toggle",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-switch",
+  "http": 200,
+  "controles": 16,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/slider",
+  "http": 200,
+  "controles": 12,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/slider",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/slider",
+  "http": 200,
+  "controles": 41,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-slider/",
+  "http": 200,
+  "controles": 38,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/slider",
+  "http": 200,
+  "controles": 5,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/slider",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/slider",
+  "http": 200,
+  "controles": 26,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/range-slider.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/range/",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/advanced-range-slider.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/range/",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/range-inputs/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/angle-slider",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/circular-slider",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/slider",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/date-selector",
+  "http": 200,
+  "controles": 112,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/date-picker",
+  "http": 200,
+  "controles": 36,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/slider",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/date-picker",
+  "http": 200,
+  "controles": 48,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/calendar-date-picker",
+  "http": 200,
+  "controles": 1030,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/date-range-picker",
+  "http": 200,
+  "controles": 43,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "MUI X",
+  "url": "https://mui.com/x/react-date-pickers/",
+  "http": 200,
+  "controles": 116,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/date-picker",
+  "http": 200,
+  "controles": 35,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/datepicker.html",
+  "http": 200,
+  "controles": 52,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/advanced-datepicker.html",
+  "http": 200,
+  "controles": 123,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/date-input",
+  "http": 200,
+  "controles": 145,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/date-picker",
+  "http": 200,
+  "controles": 80,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/datepicker/",
+  "http": 200,
+  "controles": 112,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/attachment",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/attachment",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/file-upload",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Selector de fecha",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/date-picker",
+  "http": 200,
+  "controles": 34,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/file-upload",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/dropzone",
+  "http": 200,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-input.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-upload.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/forms/file-input/",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-uploading-progress-form.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/file-uploaders/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/attachment",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/file-upload",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/file-input/",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-dropzone",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/file-upload",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Aceternity UI",
+  "url": "https://ui.aceternity.com/components/file-upload",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/pagination",
+  "http": 200,
+  "controles": 279,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/pagination",
+  "http": 200,
+  "controles": 211,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/pagination",
+  "http": 200,
+  "controles": 102,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/pagination",
+  "http": 200,
+  "controles": 109,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-pagination/",
+  "http": 200,
+  "controles": 423,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/pagination.html",
+  "http": 200,
+  "controles": 280,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/pagination/",
+  "http": 200,
+  "controles": 70,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/pagination/",
+  "http": 200,
+  "controles": 202,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/pagination/",
+  "http": 200,
+  "controles": 74,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/pagination",
+  "http": 200,
+  "controles": 285,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/tabs",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/tabs",
+  "http": 200,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/tab-nav",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Paginación",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/pagination",
+  "http": 200,
+  "controles": 121,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/tabs",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/tabs",
+  "http": 200,
+  "controles": 20,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/tabs",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-tabs/",
+  "http": 200,
+  "controles": 22,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/tab-navigation",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/tabs",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/tabs",
+  "http": 200,
+  "controles": 9,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/tabs.html",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/tab/",
+  "http": 200,
+  "controles": 11,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/tabs/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/tabs/",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/tabs/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/tabs",
+  "http": 200,
+  "controles": 15,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/direction-aware-tabs",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/tabs",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/halo-tabs",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/context-menu",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/context-menu",
+  "http": 200,
+  "controles": 95,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/context-menu",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/dropdown-menu",
+  "http": 200,
+  "controles": 102,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/dropdown-menu",
+  "http": 200,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Aceternity UI",
+  "url": "https://ui.aceternity.com/components/tabs",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/dropdown-menu",
+  "http": 200,
+  "controles": 26,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/context-menu",
+  "http": 200,
+  "controles": 21,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/dropdown-menu",
+  "http": 200,
+  "controles": 37,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/dropdown",
+  "http": 200,
+  "controles": 30,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/context-menu",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/menu",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/inputs/dropdown-menu",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-menu/",
+  "http": 200,
+  "controles": 31,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/context-menu.html",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/dropdown.html",
+  "http": 200,
+  "controles": 46,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/dropdown/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/dropdown/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/menu/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/dropdowns/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/menu",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/context-menu",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/dropdown-menu",
+  "http": 200,
+  "controles": 5,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
+  "http": 200,
+  "controles": 43,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/dialog",
+  "http": 200,
+  "controles": 34,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/dialog",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/dialog",
+  "http": 200,
+  "controles": 128,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/dialog",
+  "http": 200,
+  "controles": 63,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/dialog",
+  "http": 200,
+  "controles": 36,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/dialog-stack",
+  "http": 200,
+  "controles": 20,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-modal/",
+  "http": 200,
+  "controles": 88,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/dialog",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/modal.html",
+  "http": 200,
+  "controles": 149,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/modal/",
+  "http": 200,
+  "controles": 35,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/modals/",
+  "http": 200,
+  "controles": 96,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/modal/",
+  "http": 200,
+  "controles": 162,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/dialog",
+  "http": 200,
+  "controles": 60,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/dialog",
+  "http": 200,
+  "controles": 56,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/table",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-dialog/",
+  "http": 200,
+  "controles": 168,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Magic UI",
+  "url": "https://magicui.design/docs/components/hero-video-dialog",
+  "http": 200,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Diálogo / modal",
+  "biblioteca": "Aceternity UI",
+  "url": "https://ui.aceternity.com/components/animated-modal",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/table",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/table",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/table",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-table/",
+  "http": 200,
+  "controles": 12,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/table",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/table",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/table",
+  "http": 200,
+  "controles": 20,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/tables.html",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/tables/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/table/",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/table",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/tables/",
+  "http": 200,
+  "controles": 21,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/data-grid",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/type-table",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/table",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "MUI X",
+  "url": "https://mui.com/x/react-data-grid/",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/data-table",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/data-table",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/tree",
+  "http": 200,
+  "controles": 26,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/plugins/datatables/",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/datatables.html",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/tree",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/tree-view.html",
+  "http": 200,
+  "controles": 118,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/tree",
+  "http": 200,
+  "controles": 180,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "MUI X",
+  "url": "https://mui.com/x/react-tree-view/",
+  "http": 200,
+  "controles": 42,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/file-tree",
+  "http": 200,
+  "controles": 222,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/json-tree-view",
+  "http": 200,
+  "controles": 183,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/tree-view",
+  "http": 200,
+  "controles": 210,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/accordion",
+  "http": 200,
+  "controles": 30,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/accordion",
+  "http": 200,
+  "controles": 25,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/collapsible",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Radix UI (Primitives)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/collapsible",
+  "http": 200,
+  "controles": 13,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Árbol (tree view)",
+  "biblioteca": "Magic UI",
+  "url": "https://magicui.design/docs/components/file-tree",
+  "http": 200,
+  "controles": 94,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/accordion",
+  "http": 200,
+  "controles": 117,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/collapsible",
+  "http": 200,
+  "controles": 114,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Origin UI (legacy)",
+  "url": "https://coss.com/origin/accordion",
+  "http": 200,
+  "controles": 104,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/accordion",
+  "http": 200,
+  "controles": 12,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/collapsible",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/accordion",
+  "http": 200,
+  "controles": 14,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/accordion.html",
+  "http": 200,
+  "controles": 22,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Material UI",
+  "url": "https://mui.com/material-ui/react-accordion/",
+  "http": 200,
+  "controles": 19,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/accordion/",
+  "http": 200,
+  "controles": 23,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/collapse.html",
+  "http": 200,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/accordion/",
+  "http": 200,
+  "controles": 3,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/collapse/",
+  "http": 200,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/accordions/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/accordions/",
+  "http": 200,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/accordion",
+  "http": 200,
+  "controles": 80,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/accordion",
+  "http": 200,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/collapsible",
+  "http": 200,
+  "controles": 67,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/expandable",
+  "http": 200,
+  "controles": 2,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Park UI",
+  "url": "https://park-ui.com/docs/components/collapsible",
+  "http": 200,
+  "controles": 9,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "Cult UI",
+  "url": "https://www.cult-ui.com/docs/components/intro-disclosure",
+  "http": 200,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ }
+]

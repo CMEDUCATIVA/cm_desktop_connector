@@ -1,0 +1,487 @@
+{
+ "catalogo": {
+  "version": 1,
+  "componentes": {
+   "Tarjeta": {
+    "descripcion": "Caja con borde y fondo; agrupa lo que lleva dentro (children).",
+    "hijos": true,
+    "props": {
+     "titulo": {
+      "tipo": "texto",
+      "descripcion": "Título en negrita."
+     },
+     "subtitulo": {
+      "tipo": "texto",
+      "descripcion": "Texto pequeño bajo el título."
+     }
+    }
+   },
+   "Pila": {
+    "descripcion": "Coloca sus children uno tras otro, en columna o en fila.",
+    "hijos": true,
+    "props": {
+     "direccion": {
+      "tipo": "opcion",
+      "valores": [
+       "vertical",
+       "horizontal"
+      ],
+      "descripcion": "vertical (por defecto) u horizontal."
+     },
+     "espacio": {
+      "tipo": "numero",
+      "descripcion": "Separación en píxeles (por defecto 8)."
+     }
+    }
+   },
+   "Texto": {
+    "descripcion": "Un texto.",
+    "props": {
+     "texto": {
+      "tipo": "texto",
+      "obligatorio": true
+     },
+     "estilo": {
+      "tipo": "opcion",
+      "valores": [
+       "titulo",
+       "normal",
+       "suave"
+      ],
+      "descripcion": "normal por defecto."
+     }
+    }
+   },
+   "Boton": {
+    "descripcion": "Botón; al pulsarlo ejecuta las acciones de on.press.",
+    "eventos": [
+     "press"
+    ],
+    "props": {
+     "texto": {
+      "tipo": "texto",
+      "obligatorio": true
+     },
+     "variante": {
+      "tipo": "opcion",
+      "valores": [
+       "primario",
+       "secundario",
+       "peligro"
+      ],
+      "descripcion": "secundario por defecto."
+     }
+    }
+   },
+   "Tabla": {
+    "descripcion": "Tabla de filas; cada columna lee una clave de cada fila.",
+    "props": {
+     "columnas": {
+      "tipo": "lista",
+      "obligatorio": true,
+      "descripcion": "[{ \"clave\": \"nombre\", \"titulo\": \"Nombre\" }, …]"
+     },
+     "filas": {
+      "tipo": "lista",
+      "descripcion": "[{ \"nombre\": \"Ana\" }, …] o { \"$state\": \"/ruta\" }."
+     }
+    }
+   },
+   "Campo": {
+    "descripcion": "Campo de texto con su etiqueta; valor: { \"$bindState\": \"/ruta\" } lo guarda en el estado.",
+    "eventos": [
+     "change"
+    ],
+    "props": {
+     "etiqueta": {
+      "tipo": "texto"
+     },
+     "marcador": {
+      "tipo": "texto",
+      "descripcion": "Texto de ayuda dentro del campo vacío."
+     },
+     "tipoCampo": {
+      "tipo": "opcion",
+      "valores": [
+       "texto",
+       "numero",
+       "email",
+       "fecha"
+      ],
+      "descripcion": "texto por defecto."
+     },
+     "valor": {
+      "tipo": "enlace"
+     }
+    }
+   },
+   "Selector": {
+    "descripcion": "Lista desplegable; valor: { \"$bindState\": \"/ruta\" } guarda la opción elegida.",
+    "eventos": [
+     "change"
+    ],
+    "props": {
+     "etiqueta": {
+      "tipo": "texto"
+     },
+     "opciones": {
+      "tipo": "lista",
+      "obligatorio": true,
+      "descripcion": "[{ \"valor\": \"PE\", \"texto\": \"Perú\" }, …]"
+     },
+     "valor": {
+      "tipo": "enlace"
+     }
+    }
+   },
+   "GraficoBarras": {
+    "descripcion": "Gráfico de barras verticales de una serie; cada barra con su valor encima. Pulsarla la elige (seleccion).",
+    "eventos": [
+     "select"
+    ],
+    "props": {
+     "titulo": {
+      "tipo": "texto"
+     },
+     "datos": {
+      "tipo": "datos",
+      "obligatorio": true,
+      "descripcion": "[{ \"etiqueta\": \"MEP\", \"valor\": 31 }, …]; o un objeto de listas { \"MEP\": [ … ], … } con serie; o { \"$state\": \"/ruta\" }."
+     },
+     "serie": {
+      "tipo": "texto",
+      "descripcion": "Con datos como objeto de listas: cuál se pinta (p. ej. { \"$state\": \"/disciplina\" })."
+     },
+     "unidad": {
+      "tipo": "texto",
+      "descripcion": "Texto tras cada valor (p. ej. «incid.»)."
+     },
+     "seleccion": {
+      "tipo": "enlace",
+      "descripcion": "{ \"$bindState\": \"/ruta\" }: al pulsar una barra o porción, su etiqueta va ahí; se resalta."
+     }
+    }
+   },
+   "GraficoPastel": {
+    "descripcion": "Gráfico de pastel (anillo por defecto) con leyenda: nombre, valor y %. Pulsar una porción o su línea de la leyenda la elige.",
+    "eventos": [
+     "select"
+    ],
+    "props": {
+     "titulo": {
+      "tipo": "texto"
+     },
+     "datos": {
+      "tipo": "datos",
+      "obligatorio": true,
+      "descripcion": "[{ \"etiqueta\": \"MEP\", \"valor\": 31 }, …]; o un objeto de listas { \"MEP\": [ … ], … } con serie; o { \"$state\": \"/ruta\" }."
+     },
+     "serie": {
+      "tipo": "texto",
+      "descripcion": "Con datos como objeto de listas: cuál se pinta (p. ej. { \"$state\": \"/disciplina\" })."
+     },
+     "unidad": {
+      "tipo": "texto",
+      "descripcion": "Texto tras cada valor (p. ej. «incid.»)."
+     },
+     "seleccion": {
+      "tipo": "enlace",
+      "descripcion": "{ \"$bindState\": \"/ruta\" }: al pulsar una barra o porción, su etiqueta va ahí; se resalta."
+     },
+     "anillo": {
+      "tipo": "opcion",
+      "valores": [
+       "si",
+       "no"
+      ],
+      "descripcion": "si (por defecto): anillo con el total en el centro."
+     }
+    }
+   },
+   "Rotulo": {
+    "descripcion": "Texto grande animado letra a letra (p. ej. «BIM»). Se mueve también al editar, aunque el sistema pida reducir movimiento; para quieto, animacion «ninguna».",
+    "props": {
+     "texto": {
+      "tipo": "texto",
+      "obligatorio": true
+     },
+     "animacion": {
+      "tipo": "opcion",
+      "valores": [
+       "ola",
+       "aparecer",
+       "latido",
+       "brillo",
+       "ninguna"
+      ],
+      "descripcion": "ola por defecto; admite { \"$state\": \"/ruta\" } para elegirla con un Selector."
+     },
+     "tamano": {
+      "tipo": "numero",
+      "descripcion": "Alto de las letras en píxeles (por defecto 64)."
+     },
+     "color": {
+      "tipo": "opcion",
+      "valores": [
+       "azul",
+       "naranja",
+       "verde",
+       "morado",
+       "degradado"
+      ],
+      "descripcion": "azul por defecto."
+     }
+    }
+   },
+   "CajaVacia": {
+    "descripcion": "Caja Interactiva aún sin contenido: muestra su identificador y que está vacía. Para llenarla, se sustituye su spec entera (POST interfaz con su id).",
+    "props": {
+     "texto": {
+      "tipo": "texto",
+      "descripcion": "Lo que se pide dentro (opcional)."
+     }
+    }
+   },
+   "Iframe": {
+    "descripcion": "Una página de fuera (https) dentro de la caja, aislada (sandbox). En vivo (▶ o «Probar») carga; en el lienzo, un recuadro con su dominio.",
+    "props": {
+     "src": {
+      "tipo": "texto",
+      "obligatorio": true,
+      "formato": "url",
+      "descripcion": "Dirección https (la del src de un <iframe>)."
+     },
+     "titulo": {
+      "tipo": "texto"
+     },
+     "alto": {
+      "tipo": "numero",
+      "descripcion": "Alto en píxeles; sin él, todo lo que quede de la caja."
+     }
+    }
+   },
+   "Html": {
+    "descripcion": "HTML libre (con su CSS y sus scripts). En vivo se ejecuta en una página aparte y aislada; en el lienzo se ve fijo y sin scripts.",
+    "props": {
+     "html": {
+      "tipo": "texto",
+      "obligatorio": true
+     },
+     "alto": {
+      "tipo": "numero",
+      "descripcion": "Alto en píxeles; sin él, todo lo que quede de la caja."
+     }
+    }
+   }
+  },
+  "acciones": {
+   "setState": {
+    "descripcion": "Pone value en statePath.",
+    "params": [
+     "statePath",
+     "value"
+    ]
+   },
+   "pushState": {
+    "descripcion": "Añade value al final de la lista de statePath.",
+    "params": [
+     "statePath",
+     "value"
+    ]
+   },
+   "removeState": {
+    "descripcion": "Quita el elemento index de la lista de statePath.",
+    "params": [
+     "statePath",
+     "index"
+    ]
+   },
+   "alternar": {
+    "descripcion": "Cambia statePath de verdadero a falso y al revés.",
+    "params": [
+     "statePath"
+    ]
+   }
+  },
+  "limites": {
+   "bytes": 65536,
+   "elementos": 100
+  },
+  "estilo": "cdeInterfaz=1;html=1;whiteSpace=wrap;overflow=fill;verticalAlign=top;align=left;spacing=0;strokeColor=none;fillColor=none;",
+  "plantillas": {
+   "vacia": {
+    "ancho": 320,
+    "alto": 140,
+    "spec": {
+     "root": "v",
+     "elements": {
+      "v": {
+       "type": "CajaVacia",
+       "props": {}
+      }
+     }
+    }
+   },
+   "tarjeta": {
+    "ancho": 320,
+    "alto": 240,
+    "spec": {
+     "root": "tarjeta",
+     "elements": {
+      "tarjeta": {
+       "type": "Tarjeta",
+       "props": {
+        "titulo": "Alta de usuario"
+       },
+       "children": [
+        "pila"
+       ]
+      },
+      "pila": {
+       "type": "Pila",
+       "props": {
+        "espacio": 8
+       },
+       "children": [
+        "nombre",
+        "rol",
+        "guardar",
+        "hecho"
+       ]
+      },
+      "nombre": {
+       "type": "Campo",
+       "props": {
+        "etiqueta": "Nombre",
+        "valor": {
+         "$bindState": "/form/nombre"
+        }
+       }
+      },
+      "rol": {
+       "type": "Selector",
+       "props": {
+        "etiqueta": "Rol",
+        "valor": {
+         "$bindState": "/form/rol"
+        },
+        "opciones": [
+         {
+          "valor": "editor",
+          "texto": "Editor"
+         },
+         {
+          "valor": "lector",
+          "texto": "Lector"
+         }
+        ]
+       }
+      },
+      "guardar": {
+       "type": "Boton",
+       "props": {
+        "texto": "Guardar",
+        "variante": "primario"
+       },
+       "on": {
+        "press": {
+         "action": "setState",
+         "params": {
+          "statePath": "/enviado",
+          "value": true
+         }
+        }
+       }
+      },
+      "hecho": {
+       "type": "Texto",
+       "props": {
+        "texto": {
+         "$template": "Guardado: ${/form/nombre}"
+        },
+        "estilo": "suave"
+       },
+       "visible": {
+        "$state": "/enviado"
+       }
+      }
+     },
+     "state": {
+      "form": {
+       "nombre": "",
+       "rol": "editor"
+      },
+      "enviado": false
+     }
+    }
+   },
+   "tabla": {
+    "ancho": 360,
+    "alto": 140,
+    "spec": {
+     "root": "t",
+     "elements": {
+      "t": {
+       "type": "Tabla",
+       "props": {
+        "columnas": [
+         {
+          "clave": "nombre",
+          "titulo": "Nombre"
+         },
+         {
+          "clave": "rol",
+          "titulo": "Rol"
+         }
+        ],
+        "filas": [
+         {
+          "nombre": "Ana",
+          "rol": "Editor"
+         },
+         {
+          "nombre": "Luis",
+          "rol": "Lector"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "texto": {
+    "ancho": 200,
+    "alto": 40,
+    "spec": {
+     "root": "t",
+     "elements": {
+      "t": {
+       "type": "Texto",
+       "props": {
+        "texto": "Texto",
+        "estilo": "titulo"
+       }
+      }
+     }
+    }
+   },
+   "boton": {
+    "ancho": 120,
+    "alto": 40,
+    "spec": {
+     "root": "b",
+     "elements": {
+      "b": {
+       "type": "Boton",
+       "props": {
+        "texto": "Botón",
+        "variante": "primario"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "guia": "Cajas «Interactiva» en draw.io (GenUI): una caja Interactiva se describe en JSON (formato de json-render) y el CDE la pinta.\nNo se manda HTML ni código: solo componentes del catálogo. El usuario puede crear una caja vacía (UI-n) con el botón\n«Interactiva» y pedirte que la llenes: sustituye su spec con POST interfaz e id = ese UI-n.\nForma del JSON: { \"root\": clave, \"elements\": { clave: { \"type\", \"props\", \"children\"?, \"visible\"?, \"on\"? } }, \"state\"?: {…} }.\n\nComponentes:\n- Tarjeta: Caja con borde y fondo; agrupa lo que lleva dentro (children). Props: titulo (texto), subtitulo (texto).\n- Pila: Coloca sus children uno tras otro, en columna o en fila. Props: direccion (opcion: vertical|horizontal), espacio (numero).\n- Texto: Un texto. Props: texto* (texto), estilo (opcion: titulo|normal|suave).\n- Boton: Botón; al pulsarlo ejecuta las acciones de on.press. Props: texto* (texto), variante (opcion: primario|secundario|peligro). Eventos: press.\n- Tabla: Tabla de filas; cada columna lee una clave de cada fila. Props: columnas* (lista), filas (lista).\n- Campo: Campo de texto con su etiqueta; valor: { \"$bindState\": \"/ruta\" } lo guarda en el estado. Props: etiqueta (texto), marcador (texto), tipoCampo (opcion: texto|numero|email|fecha), valor (enlace). Eventos: change.\n- Selector: Lista desplegable; valor: { \"$bindState\": \"/ruta\" } guarda la opción elegida. Props: etiqueta (texto), opciones* (lista), valor (enlace). Eventos: change.\n- GraficoBarras: Gráfico de barras verticales de una serie; cada barra con su valor encima. Pulsarla la elige (seleccion). Props: titulo (texto), datos* (datos), serie (texto), unidad (texto), seleccion (enlace). Eventos: select.\n- GraficoPastel: Gráfico de pastel (anillo por defecto) con leyenda: nombre, valor y %. Pulsar una porción o su línea de la leyenda la elige. Props: titulo (texto), datos* (datos), serie (texto), unidad (texto), seleccion (enlace), anillo (opcion: si|no). Eventos: select.\n- Rotulo: Texto grande animado letra a letra (p. ej. «BIM»). Se mueve también al editar, aunque el sistema pida reducir movimiento; para quieto, animacion «ninguna». Props: texto* (texto), animacion (opcion: ola|aparecer|latido|brillo|ninguna), tamano (numero), color (opcion: azul|naranja|verde|morado|degradado).\n- CajaVacia: Caja Interactiva aún sin contenido: muestra su identificador y que está vacía. Para llenarla, se sustituye su spec entera (POST interfaz con su id). Props: texto (texto).\n- Iframe: Una página de fuera (https) dentro de la caja, aislada (sandbox). En vivo (▶ o «Probar») carga; en el lienzo, un recuadro con su dominio. Props: src* (texto), titulo (texto), alto (numero).\n- Html: HTML libre (con su CSS y sus scripts). En vivo se ejecuta en una página aparte y aislada; en el lienzo se ve fijo y sin scripts. Props: html* (texto), alto (numero).\n\nAcciones (en on.evento: { \"action\", \"params\" }):\n- setState: Pone value en statePath. params: statePath, value.\n- pushState: Añade value al final de la lista de statePath. params: statePath, value.\n- removeState: Quita el elemento index de la lista de statePath. params: statePath, index.\n- alternar: Cambia statePath de verdadero a falso y al revés. params: statePath.\n\nValores dinámicos: { \"$state\": \"/ruta\" } lee el estado; { \"$template\": \"Hola ${/form/nombre}\" };\n{ \"$cond\": { \"$state\": \"/x\", \"eq\": 1 }, \"$then\": …, \"$else\": … }; { \"$bindState\": \"/ruta\" } enlaza un campo.\nCondiciones (visible): { \"$state\": \"/ruta\" } (verdadero), con eq, neq, gt, gte, lt, lte, not: true; una lista es «y»;\n{ \"$or\": [ … ] } es «o».\n\nIdentificador: cada forma tiene uno, UI-1, UI-2… (o el nombre que le des en id al crearla); el usuario lo ve en la\nesquina de la forma y lo copia. GET interfaz?ruta= lista las del diagrama con su identificador y título.\nLlamada: POST interfaz con { ruta, spec, id?, pagina?, x?, y?, ancho?, alto?, revision? } crea la forma (sin id, la\nsiguiente UI-n) o la cambia si id ya es una forma Interfaz; con nuevo_id le cambia el identificador;\n{ ruta, id, borrar: true } la borra. Cada llamada es una versión del diagrama.\n\nEjemplo de spec:\n{\n  \"root\": \"tarjeta\",\n  \"elements\": {\n    \"tarjeta\": {\n      \"type\": \"Tarjeta\",\n      \"props\": {\n        \"titulo\": \"Alta de usuario\"\n      },\n      \"children\": [\n        \"pila\"\n      ]\n    },\n    \"pila\": {\n      \"type\": \"Pila\",\n      \"props\": {\n        \"espacio\": 8\n      },\n      \"children\": [\n        \"nombre\",\n        \"rol\",\n        \"guardar\",\n        \"hecho\"\n      ]\n    },\n    \"nombre\": {\n      \"type\": \"Campo\",\n      \"props\": {\n        \"etiqueta\": \"Nombre\",\n        \"valor\": {\n          \"$bindState\": \"/form/nombre\"\n        }\n      }\n    },\n    \"rol\": {\n      \"type\": \"Selector\",\n      \"props\": {\n        \"etiqueta\": \"Rol\",\n        \"valor\": {\n          \"$bindState\": \"/form/rol\"\n        },\n        \"opciones\": [\n          {\n            \"valor\": \"editor\",\n            \"texto\": \"Editor\"\n          },\n          {\n            \"valor\": \"lector\",\n            \"texto\": \"Lector\"\n          }\n        ]\n      }\n    },\n    \"guardar\": {\n      \"type\": \"Boton\",\n      \"props\": {\n        \"texto\": \"Guardar\",\n        \"variante\": \"primario\"\n      },\n      \"on\": {\n        \"press\": {\n          \"action\": \"setState\",\n          \"params\": {\n            \"statePath\": \"/enviado\",\n            \"value\": true\n          }\n        }\n      }\n    },\n    \"hecho\": {\n      \"type\": \"Texto\",\n      \"props\": {\n        \"texto\": {\n          \"$template\": \"Guardado: ${/form/nombre}\"\n        },\n        \"estilo\": \"suave\"\n      },\n      \"visible\": {\n        \"$state\": \"/enviado\"\n      }\n    }\n  },\n  \"state\": {\n    \"form\": {\n      \"nombre\": \"\",\n      \"rol\": \"editor\"\n    },\n    \"enviado\": false\n  }\n}"
+}

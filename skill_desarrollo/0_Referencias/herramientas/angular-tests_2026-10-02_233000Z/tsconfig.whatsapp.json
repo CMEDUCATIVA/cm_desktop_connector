@@ -1,0 +1,14 @@
+{
+  "extends": "/opt/openproject/frontend/src/tsconfig.spec.json",
+  "files": [
+    "/opt/openproject/frontend/src/test.ts",
+    "/opt/openproject/frontend/src/polyfills.ts"
+  ],
+  "include": [
+    "/opt/openproject/frontend/src/app/features/work-packages/components/wp-whatsapp-links/wp-whatsapp-links.service.spec.ts",
+    "/opt/openproject/frontend/src/**/*.d.ts"
+  ],
+  "exclude": [
+    "/opt/openproject/frontend/src/react/**/*.spec.ts"
+  ]
+}

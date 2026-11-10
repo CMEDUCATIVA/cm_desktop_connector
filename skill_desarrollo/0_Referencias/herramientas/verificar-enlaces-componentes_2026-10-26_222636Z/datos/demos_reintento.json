@@ -1,0 +1,492 @@
+[
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/autocomplete",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 12,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/native-select",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/cascader",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 21,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components/combobox",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/combobox.html",
+  "http": 200,
+  "enIframes": 7,
+  "controles": 7,
+  "demo": true,
+  "erroresJs": 2
+ },
+ {
+  "tipo": "Combobox y autocompletar",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/combobox",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 27,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/selects/",
+  "http": 200,
+  "enIframes": 4,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/select",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 32,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/input-group.html",
+  "http": 200,
+  "enIframes": 35,
+  "controles": 35,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/inputs/",
+  "http": 200,
+  "enIframes": 8,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/input.html",
+  "http": 200,
+  "enIframes": 32,
+  "controles": 32,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Input de texto",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/inputs/",
+  "http": 200,
+  "enIframes": 6,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/textarea",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/textareas/",
+  "http": 200,
+  "enIframes": 6,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Textarea",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/textareas/",
+  "http": 200,
+  "enIframes": 6,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/checkbox",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 96,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Select (lista desplegable)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/selects/",
+  "http": 200,
+  "enIframes": 4,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/checkboxes/",
+  "http": 200,
+  "enIframes": 18,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Checkbox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/checkboxes/",
+  "http": 200,
+  "enIframes": 18,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/radio.html",
+  "http": 200,
+  "enIframes": 24,
+  "controles": 24,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/radio-group",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 98,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/slider",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 21,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Radio y choicebox",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/radio-groups/",
+  "http": 200,
+  "enIframes": 12,
+  "controles": 12,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/range-slider.html",
+  "http": 200,
+  "enIframes": 4,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/advanced-range-slider.html",
+  "http": 200,
+  "enIframes": 27,
+  "controles": 27,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Slider y rango",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/range-inputs/",
+  "http": 200,
+  "enIframes": 5,
+  "controles": 5,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/attachment",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 1,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/file-upload",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "shadcn/ui",
+  "url": "https://ui.shadcn.com/docs/components/base/attachment",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-input.html",
+  "http": 200,
+  "enIframes": 5,
+  "controles": 5,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-uploading-progress-form.html",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/file-upload.html",
+  "http": 200,
+  "enIframes": 6,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 1
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/file-uploaders/",
+  "http": 200,
+  "enIframes": 4,
+  "controles": 4,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Subida de archivos / dropzone",
+  "biblioteca": "shadcn.io",
+  "url": "https://www.shadcn.io/ui/attachment",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Tremor",
+  "url": "https://tremor.so/docs/ui/tab-navigation",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/tabs/",
+  "http": 200,
+  "enIframes": 8,
+  "controles": 8,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/tabs/",
+  "http": 200,
+  "enIframes": 10,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Pestañas (tabs)",
+  "biblioteca": "Radix UI (Themes)",
+  "url": "https://www.radix-ui.com/themes/docs/components/tab-nav",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Origin UI (coss ui)",
+  "url": "https://coss.com/ui/docs/components/context-menu",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/dropdown/",
+  "http": 200,
+  "enIframes": 6,
+  "controles": 6,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/dropdown/",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "daisyUI",
+  "url": "https://daisyui.com/components/menu/",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/table",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 17,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/tables/",
+  "http": 200,
+  "enIframes": 10,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Tabla",
+  "biblioteca": "Preline UI",
+  "url": "https://preline.co/docs/components/tables.html",
+  "http": 200,
+  "enIframes": 18,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/application/accordions/",
+  "http": 200,
+  "enIframes": 34,
+  "controles": 34,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Acordeón / colapsable",
+  "biblioteca": "HyperUI",
+  "url": "https://hyperui.dev/components/neobrutalism/accordions/",
+  "http": 200,
+  "enIframes": 18,
+  "controles": 18,
+  "demo": true,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Menú desplegable / contextual",
+  "biblioteca": "Flowbite",
+  "url": "https://flowbite.com/docs/components/dropdowns/",
+  "http": 200,
+  "enIframes": 0,
+  "controles": 0,
+  "demo": false,
+  "erroresJs": 0
+ },
+ {
+  "tipo": "Data table / data grid",
+  "biblioteca": "ReUI",
+  "url": "https://reui.io/components/data-grid",
+  "http": 200,
+  "enIframes": 10,
+  "controles": 10,
+  "demo": true,
+  "erroresJs": 0
+ }
+]
