@@ -16,6 +16,8 @@ Control {
     property alias description: descriptionLabel.text
     property string iconSource: ""
     property bool selected: false
+    // A square check box instead of a radio button (options that are on or off, not one of several).
+    property bool checkStyle: false
     readonly property color primaryTextColor: Style.wizardPrimaryText
     readonly property color hintTextColor: Style.wizardSecondaryText
 
@@ -35,6 +37,10 @@ Control {
             : Style.wizardRowBackground
     }
 
+    Accessible.role: root.checkStyle ? Accessible.CheckBox : Accessible.RadioButton
+    Accessible.name: titleLabel.text
+    Accessible.checked: root.selected
+
     contentItem: RowLayout {
         spacing: 10
 
@@ -42,10 +48,10 @@ Control {
             Layout.preferredWidth: 18
             Layout.preferredHeight: 18
             Layout.alignment: Qt.AlignVCenter
-            radius: width / 2
+            radius: root.checkStyle ? 3 : width / 2
             border.width: 2
             border.color: root.enabled ? Style.wizardRadioAccent : Style.wizardRadioDisabled
-            color: "transparent"
+            color: root.checkStyle && root.selected && root.enabled ? Style.wizardRadioAccent : "transparent"
 
             Rectangle {
                 anchors.centerIn: parent
@@ -53,7 +59,16 @@ Control {
                 height: 8
                 radius: width / 2
                 color: Style.wizardRadioAccent
-                visible: root.selected && root.enabled
+                visible: !root.checkStyle && root.selected && root.enabled
+            }
+
+            EnforcedPlainTextLabel {
+                anchors.centerIn: parent
+                text: "✓"
+                color: "white"
+                font.pixelSize: 12
+                font.bold: true
+                visible: root.checkStyle && root.selected && root.enabled
             }
         }
 

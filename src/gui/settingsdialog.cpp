@@ -6,17 +6,18 @@
 
 #include "settingsdialog.h"
 
+#include "accountmanager.h"
+#include "accountsettings.h"
 #include "advancedsettings.h"
+#include "configfile.h"
 #include "folderman.h"
-#include "theme.h"
 #include "generalsettings.h"
 #include "infosettings.h"
 #include "networksettings.h"
-#include "accountsettings.h"
-#include "configfile.h"
-#include "progressdispatcher.h"
 #include "owncloudgui.h"
-#include "accountmanager.h"
+#include "progressdispatcher.h"
+#include "projectssettings.h"
+#include "theme.h"
 
 #include <QLabel>
 #include <QStandardItemModel>
@@ -182,6 +183,8 @@ SettingsDialog::SettingsDialog(ownCloudGui *gui, QWidget *parent)
     accountSpacer->setFixedHeight(16);
     _toolBar->addWidget(accountSpacer);
 
+    // CM Desktop Connector: which projects of the CDE appear in the folder (UI-68), chosen here, never in a web page.
+    _projectsAction = addSettingsPage(QLatin1String(":/client/theme/files.svg"), ProjectsSettings::tr("Projects"), new ProjectsSettings(this));
     //: Name of the General settings page.
     addSettingsPage(QLatin1String(":/client/theme/settings.svg"), tr("General"), new GeneralSettings(this));
     //: Name of the Advanced settings feature.
@@ -306,6 +309,11 @@ void SettingsDialog::slotSwitchPage(QAction *action)
 
 void SettingsDialog::showFirstPage()
 {
+    if (_initialProjects) {
+        _initialProjects = false;
+        showProjects();
+        return;
+    }
     if (_initialAccount) {
         showAccount(_initialAccount);
         _initialAccount = nullptr;
@@ -323,6 +331,18 @@ void SettingsDialog::showFirstPage()
 void SettingsDialog::setInitialAccount(AccountState *account)
 {
     _initialAccount = account;
+}
+
+void SettingsDialog::showProjects()
+{
+    if (_projectsAction) {
+        _projectsAction->trigger();
+    }
+}
+
+void SettingsDialog::setInitialProjects()
+{
+    _initialProjects = true;
 }
 
 void SettingsDialog::showAccount(AccountState *account)
@@ -512,7 +532,7 @@ void SettingsDialog::updateAddAccountActionVisibility()
     }
 }
 
-void SettingsDialog::addSettingsPage(const QString &iconPath, const QString &title, QWidget *settingsPage, [[maybe_unused]] bool updateChannelAware)
+QAction *SettingsDialog::addSettingsPage(const QString &iconPath, const QString &title, QWidget *settingsPage, [[maybe_unused]] bool updateChannelAware)
 {
     auto *settingsAction = createColorAwareAction(iconPath, title);
     _actionGroup->addAction(settingsAction);
@@ -540,6 +560,7 @@ void SettingsDialog::addSettingsPage(const QString &iconPath, const QString &tit
     }
 
     _actionGroupWidgets.insert(settingsAction, settingsPage);
+    return settingsAction;
 }
 
 void SettingsDialog::customizeStyle()

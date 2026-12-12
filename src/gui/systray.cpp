@@ -27,6 +27,8 @@
 #endif
 
 #include <QCursor>
+#include <QDesktopServices>
+#include <QDir>
 #include <QEvent>
 #include <QGuiApplication>
 #include <QMenu>
@@ -571,6 +573,9 @@ void Systray::setupContextMenu()
         _contextMenu->addAction(tr("Add account"), this, &Systray::openAccountWizard);
     } else {
         _contextMenu->addAction(tr("Open %1 Desktop", "Open Nextcloud main window. Placeholer will be the application name. Please keep it.").arg(APPLICATION_NAME), this, [this]{ showActivitiesWindow(); });
+        // CM Desktop Connector: the CDE's «Proyectos del escritorio» panel (which projects this computer syncs). The
+        // account URL is the CDE's desktop gateway (<CDE>/almacenamiento/escritorio); the panel lives at /proyectos.
+        _contextMenu->addAction(tr("Manage projects…"), this, &Systray::openManageProjects);
     }
 
     auto pauseAction = _contextMenu->addAction(tr("Pause sync"), this, &Systray::slotPauseAllFolders);
@@ -1041,6 +1046,78 @@ void Systray::presentFileActionsViewInSystray(const QString &localPath)
 {
     qCDebug(lcSystray) << "Opening file actions view in tray for " << localPath;
     createFileActionsDialog(localPath);
+}
+
+void Systray::openManageProjects() const
+{
+    // Everything is chosen inside the program, never in a web page: Settings → Projects (UI-68).
+    Q_EMIT const_cast<Systray *>(this)->openProjectsSettings();
+}
+
+void Systray::openServerInBrowser() const
+{
+    const auto accounts = AccountManager::instance()->accounts();
+    if (!accounts.isEmpty() && accounts.first()->account()) {
+        auto url = accounts.first()->account()->url();
+        url.setPath(QStringLiteral("/"));
+        url.setQuery(QString{});
+        Utility::openBrowser(url);
+    }
+}
+
+void Systray::pauseAllFolders()
+{
+    slotPauseAllFolders();
+}
+
+void Systray::resumeAllFolders()
+{
+    slotUnpauseAllFolders();
+}
+
+void Systray::syncNow()
+{
+    const auto folders = FolderMan::instance()->map();
+    for (const auto folder : folders) {
+        if (folder && !folder->syncPaused()) {
+            FolderMan::instance()->forceSyncForFolder(folder);
+        }
+    }
+}
+
+QString Systray::localFolderPath() const
+{
+    const auto folders = FolderMan::instance()->map();
+    for (const auto folder : folders) {
+        if (folder) {
+            return QDir::toNativeSeparators(QDir::cleanPath(folder->path()));
+        }
+    }
+    return {};
+}
+
+QVariantList Systray::localProjects() const
+{
+    QVariantList projects;
+    const auto root = localFolderPath();
+    if (root.isEmpty()) {
+        return projects;
+    }
+    const auto entries = QDir(root).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::IgnoreCase);
+    for (const auto &entry : entries) {
+        if (entry.fileName().startsWith(QLatin1Char('.'))) {
+            continue;
+        }
+        projects.append(QVariantMap{{QStringLiteral("name"), entry.fileName()}, {QStringLiteral("path"), QDir::toNativeSeparators(entry.absoluteFilePath())}});
+    }
+    return projects;
+}
+
+void Systray::openLocalPath(const QString &path) const
+{
+    if (!path.isEmpty()) {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+    }
 }
 
 void Systray::slotUnpauseAllFolders()

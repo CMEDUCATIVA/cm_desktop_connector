@@ -118,6 +118,9 @@ AccountWizardController::AccountWizardController(QObject *parent)
 
     seedProxySettingsFromManagedDefault();
 
+    // «Start with Windows» is on for the first account (as before, when the wizard forced it); later, what is set.
+    _launchOnStartup = AccountManager::instance()->accounts().isEmpty() || Utility::hasLaunchOnStartup(Theme::instance()->appName());
+
 #ifndef Q_OS_LINUX
     const auto managedVfs = accountManagedVirtualFilesMode();
     if (canUseVirtualFiles() && !(managedVfs.isManaged && !managedVfs.enabled)) {
@@ -394,6 +397,56 @@ bool AccountWizardController::isUsingFileProvider() const
 {
 #ifdef BUILD_FILE_PROVIDER_MODULE
     return Mac::FileProvider::available() && ConfigFile().macFileProviderModeEnabled();
+#else
+    return false;
+#endif
+}
+
+bool AccountWizardController::launchOnStartup() const
+{
+    return _launchOnStartup;
+}
+
+void AccountWizardController::setLaunchOnStartup(bool enable)
+{
+    if (enable == _launchOnStartup) {
+        return;
+    }
+    _launchOnStartup = enable;
+    Q_EMIT startupOptionsChanged();
+}
+
+// Applied when the account is added (the wizard used to force it on in Application::slotownCloudWizardDone).
+void AccountWizardController::applyLaunchOnStartup()
+{
+    const auto theme = Theme::instance();
+    if (_launchOnStartup != Utility::hasLaunchOnStartup(theme->appName())) {
+        Utility::setLaunchOnStartup(theme->appName(), theme->appNameGUI(), _launchOnStartup);
+    }
+    ConfigFile().setLaunchOnSystemStartup(Utility::hasLaunchOnStartup(theme->appName()));
+}
+
+bool AccountWizardController::showInExplorerNavigationPane() const
+{
+    return ConfigFile().showInExplorerNavigationPane();
+}
+
+void AccountWizardController::setShowInExplorerNavigationPane(bool show)
+{
+    if (show == showInExplorerNavigationPane()) {
+        return;
+    }
+    ConfigFile().setShowInExplorerNavigationPane(show);
+#ifdef Q_OS_WIN
+    FolderMan::instance()->navigationPaneHelper().setShowInExplorerNavigationPane(show);
+#endif
+    Q_EMIT startupOptionsChanged();
+}
+
+bool AccountWizardController::explorerNavigationPaneAvailable() const
+{
+#ifdef Q_OS_WIN
+    return true;
 #else
     return false;
 #endif
@@ -1678,6 +1731,7 @@ void AccountWizardController::completeRemoteFolderCheck()
     _account = AccountManager::createAccount();
     setBusy(false);
     clearOneShotOverrides();
+    applyLaunchOnStartup();
     setCurrentStep(CompletedStep);
     Q_EMIT finished(QDialog::Accepted);
 }

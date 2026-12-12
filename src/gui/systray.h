@@ -112,6 +112,7 @@ Q_SIGNALS:
     void openAccountWizard();
     void openSettings();
     void openSettingsForSandboxReapproval();
+    void openProjectsSettings(); // Settings → Projects (CM Desktop Connector)
     void openHelp();
     void shutdown();
 
@@ -125,6 +126,16 @@ Q_SIGNALS:
 
 public Q_SLOTS:
     void openUrlInBrowser(const QUrl &url) const;
+
+    // CM Desktop Connector: actions of the main window («Abrir CM Desktop Connector») and the tray menu.
+    void openManageProjects() const; // where the projects are chosen: Settings → Projects
+    void openServerInBrowser() const; // the CDE (scheme and host of the account url)
+    void pauseAllFolders();
+    void resumeAllFolders();
+    void syncNow(); // check the server now instead of waiting for the 30 s poll
+    [[nodiscard]] QString localFolderPath() const; // the first sync folder, or empty
+    [[nodiscard]] QVariantList localProjects() const; // its top-level folders (one per project): [{name, path}]
+    void openLocalPath(const QString &path) const;
 
     void createTrayEngine();
     void create();

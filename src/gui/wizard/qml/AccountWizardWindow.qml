@@ -23,12 +23,11 @@ WizardStyledWindow {
     width: Style.accountWizardWidth
     height: compactHeight
     minimumWidth: Style.accountWizardWidth
-    minimumHeight: compactHeight
+    minimumHeight: syncOptionsHeight
     title: ""
+    // The same size on every step (UI-68): the window no longer jumps when the next step opens.
     function defaultHeightForCurrentStep() {
-        return controller && controller.currentStep === AccountWizardController.SyncOptionsStep
-            ? syncOptionsHeight
-            : compactHeight
+        return syncOptionsHeight
     }
 
     Component.onCompleted: {
@@ -257,27 +256,6 @@ WizardStyledWindow {
             },
 
             WizardButton {
-                visible: root.controller && root.controller.currentStep === AccountWizardController.SyncOptionsStep
-                enabled: root.controller && !root.controller.busy
-                text: qsTr("Set up later")
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                onClicked: root.controller.skipFolderConfiguration()
-            },
-
-            WizardButton {
-                visible: root.controller
-                    && root.controller.currentStep === AccountWizardController.SyncOptionsStep
-                    && root.controller.hasAdvancedOptions
-                enabled: root.controller && !root.controller.busy
-                //: Name of the Advanced settings feature.
-                text: qsTranslate("OCC::AdvancedSettings", "Advanced")
-                Layout.fillWidth: true
-                Layout.preferredWidth: 1
-                onClicked: root.controller.openAdvancedOptions()
-            },
-
-            WizardButton {
                 visible: root.controller
                     && root.controller.currentStep === AccountWizardController.ServerStep
                     && !Theme.wizardHideSignupButton
@@ -362,7 +340,7 @@ WizardStyledWindow {
                     case AccountWizardController.BasicAuthStep:
                         return qsTr("Connect")
                     case AccountWizardController.SyncOptionsStep:
-                        return qsTr("Done")
+                        return qsTr("Continue")
                     default:
                         return qsTr("Log in")
                     }

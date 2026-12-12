@@ -128,6 +128,12 @@ Migration::LegacyData Migration::legacyData()
     auto settings = ConfigFile::settingsWithGroup(Theme::instance()->appName());
     LegacyData legacyData;
 
+    // CM Desktop Connector is an independent program, not a rebranded Nextcloud: it never adopts the accounts, folders
+    // and sync journals of an installed Nextcloud or ownCloud client (both would then sync the same local folder).
+    if (Theme::instance()->appName() == QStringLiteral("CMDesktopConnector")) {
+        return legacyData;
+    }
+
     // if the settings file could not be opened, the childKeys list is empty
     // then try to load settings from a very old place
     if (settings->childKeys().isEmpty()) {

@@ -34,6 +34,7 @@ Pane {
             id: body
             Layout.fillWidth: true
             Layout.fillHeight: true
+            clip: true // the page never draws under the footer buttons
         }
 
         Item {

@@ -153,7 +153,7 @@ QtObject {
     readonly property int dialogWidth: 600
     readonly property int accountWizardWidth: 720
     readonly property int compactDialogHeight: 420
-    readonly property int accountWizardSyncOptionsHeight: 520
+    readonly property int accountWizardSyncOptionsHeight: 560
 
     // Sharing dialog
     readonly property int sharingDialogWidth: 720

@@ -11,31 +11,34 @@
 #include "qmessagebox.h"
 #include "ui_accountsettings.h"
 
-#include "theme.h"
-#include "foldercreationdialog.h"
-#include "folderman.h"
-#include "folderwizard.h"
-#include "folderstatusmodel.h"
-#include "folderstatusdelegate.h"
-#include "common/utility.h"
-#include "guiutility.h"
-#include "application.h"
-#include "configfile.h"
 #include "account.h"
-#include "accountstate.h"
-#include "userinfo.h"
 #include "accountmanager.h"
-#include "owncloudsetupwizard.h"
+#include "accountstate.h"
+#include "application.h"
+#include "common/utility.h"
+#include "configfile.h"
 #include "creds/abstractcredentials.h"
 #include "creds/httpcredentialsgui.h"
-#include "tooltipupdater.h"
-#include "filesystem.h"
 #include "encryptfolderjob.h"
-#include "syncresult.h"
+#include "filesystem.h"
+#include "foldercreationdialog.h"
+#include "folderman.h"
+#include "folderstatusdelegate.h"
+#include "folderstatusmodel.h"
+#include "folderwizard.h"
+#include "guiutility.h"
 #include "ignorelisttablewidget.h"
+#include "networkjobs.h"
 #include "networksettings.h"
+#include "owncloudsetupwizard.h"
+#include "projectssettings.h"
+#include "syncresult.h"
+#include "systray.h"
+#include "theme.h"
+#include "tooltipupdater.h"
 #include "tray/usermodel.h"
 #include "ui_mnemonicdialog.h"
+#include "userinfo.h"
 
 #include <cmath>
 
@@ -47,6 +50,14 @@
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFrame>
+#include <QHBoxLayout>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QLabel>
+#include <QNetworkReply>
+#include <QPointer>
+#include <QTimer>
+
 #include <QIcon>
 #include <QJsonDocument>
 #include <QKeySequence>
@@ -59,6 +70,7 @@
 #include <QTreeView>
 #include <QVBoxLayout>
 #include <QVariant>
+#include <memory>
 
 using namespace Qt::StringLiterals;
 
@@ -384,6 +396,8 @@ AccountSettings::AccountSettings(AccountState *accountState, QWidget *parent)
         this, &AccountSettings::slotUpdateQuota);
 
     customizeStyle();
+
+    setupComputerFolderPanel();
 
     connect(_accountState->account()->e2e(), &ClientSideEncryption::startingDiscoveryEncryptionUsbToken,
             Systray::instance(), &Systray::createEncryptionTokenDiscoveryDialog);
@@ -2088,7 +2102,9 @@ void AccountSettings::updateSyncFoldersPanelVisibility()
         _ui->fileProviderConflictBannerIcon->setPixmap(warningIcon.pixmap(iconSize, iconSize));
     }
 #else
-    _ui->syncFoldersPanel->setVisible(true);
+    // CM Desktop Connector: no folder tree («Classic sync») here; the projects are chosen in Settings → Projects, the
+    // only place, and this page shows the account and its folder («Computer folder», UI-68).
+    _ui->syncFoldersPanel->setVisible(false);
     _ui->fileProviderConflictBanner->setVisible(false);
     _ui->fileProviderMaintenancePanel->setVisible(false);
 #endif
@@ -2183,6 +2199,162 @@ void AccountSettings::updateEncryptionMessageActions()
         ++stretchIndex;
         _encryptionMessageButtons.insert(action, button);
     }
+}
+
+} // namespace OCC
+
+namespace OCC
+{
+
+// «Computer folder» (CM Desktop Connector, UI-68): the account's sync folder, its state and what is downloaded of the
+// projects, with «Open folder», «Pause», «Sync now» and «See projects →». Replaces the folder tree on this page.
+void AccountSettings::setupComputerFolderPanel()
+{
+#ifndef BUILD_FILE_PROVIDER_MODULE
+    _ui->syncFoldersPanel->setVisible(false);
+#endif
+    auto *panel = new QFrame(this);
+    panel->setObjectName(QStringLiteral("computerFolderPanel"));
+    panel->setFrameShape(QFrame::StyledPanel);
+    auto *layout = new QVBoxLayout(panel);
+
+    auto *title = new QLabel(tr("Computer folder"), panel);
+    auto titleFont = title->font();
+    titleFont.setBold(true);
+    title->setFont(titleFont);
+    layout->addWidget(title);
+
+    auto *pathLabel = new QLabel(panel);
+    pathLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    layout->addWidget(pathLabel);
+    auto *stateLabel = new QLabel(panel);
+    stateLabel->setWordWrap(true);
+    layout->addWidget(stateLabel);
+
+    auto *buttons = new QHBoxLayout;
+    auto *openButton = new QPushButton(tr("Open folder"), panel);
+    auto *pauseButton = new QPushButton(panel);
+    auto *syncButton = new QPushButton(tr("Sync now"), panel);
+    auto *projectsButton = new QPushButton(tr("See projects →"), panel);
+    buttons->addWidget(openButton);
+    buttons->addWidget(pauseButton);
+    buttons->addWidget(syncButton);
+    buttons->addStretch(1);
+    buttons->addWidget(projectsButton);
+    layout->addLayout(buttons);
+
+    _ui->verticalLayout_2->insertWidget(1, panel);
+
+    const QPointer<AccountState> accountState(_accountState);
+    const auto folderOf = [accountState]() -> Folder * {
+        const auto folders = FolderMan::instance()->map();
+        for (auto *folder : folders) {
+            if (folder && folder->accountState() == accountState) {
+                return folder;
+            }
+        }
+        return nullptr;
+    };
+
+    const auto downloaded = std::make_shared<qint64>(-1);
+    const auto inCde = std::make_shared<qint64>(-1);
+    const auto refresh = [=]() {
+        auto *folder = folderOf();
+        pathLabel->setText(folder ? QDir::toNativeSeparators(folder->path()) : tr("This computer has no folder yet."));
+        openButton->setEnabled(folder != nullptr);
+        pauseButton->setEnabled(folder != nullptr);
+        syncButton->setEnabled(folder && !folder->syncPaused());
+        pauseButton->setText(folder && folder->syncPaused() ? tr("Resume") : tr("Pause"));
+        if (!folder) {
+            stateLabel->clear();
+            return;
+        }
+        QString state;
+        const auto status = folder->syncResult().status();
+        if (folder->syncPaused()) {
+            state = tr("Paused");
+        } else if (folder->isSyncRunning()) {
+            state = tr("⟳ Syncing…");
+        } else if (status == SyncResult::Problem || status == SyncResult::Error || status == SyncResult::SetupError) {
+            state = tr("Some files could not be synced (see Activities)");
+        } else {
+            state = tr("✓ Up to date");
+        }
+        if (*downloaded >= 0 && *inCde >= 0) {
+            state += tr(" · %1 downloaded of %2 of your projects").arg(ProjectsSettings::sizeText(*downloaded), ProjectsSettings::sizeText(*inCde));
+        } else if (*downloaded >= 0) {
+            state += tr(" · %1 downloaded").arg(ProjectsSettings::sizeText(*downloaded));
+        }
+        stateLabel->setText(state);
+    };
+    const auto measure = [=]() {
+        if (auto *folder = folderOf()) {
+            ProjectsSettings::localSizes(panel, folder->path(), {QString()}, [=](const QHash<QString, qint64> &sizes) {
+                *downloaded = sizes.value(QString());
+                refresh();
+            });
+        }
+        // What the chosen projects weigh in the CDE (the desktop gateway gives it).
+        if (accountState && accountState->isConnected()) {
+            const auto account = accountState->account();
+            QNetworkRequest request;
+            request.setRawHeader("Accept", "application/json");
+            auto *job = account->sendRequest(QByteArrayLiteral("GET"), Utility::concatUrlPath(account->url(), QStringLiteral("cmdc/proyectos")), request);
+            QObject::connect(job, &SimpleNetworkJob::finishedSignal, panel, [=](QNetworkReply *reply) {
+                if (reply->error() != QNetworkReply::NoError) {
+                    return;
+                }
+                const auto list = QJsonDocument::fromJson(reply->readAll()).object().value(QStringLiteral("proyectos")).toArray();
+                qint64 total = 0;
+                bool known = false;
+                for (const auto &value : list) {
+                    const auto object = value.toObject();
+                    if (object.value(QStringLiteral("elegido")).toBool() && object.contains(QStringLiteral("bytes"))) {
+                        total += object.value(QStringLiteral("bytes")).toInteger();
+                        known = true;
+                    }
+                }
+                *inCde = known ? total : -1;
+                refresh();
+            });
+        }
+    };
+
+    connect(openButton, &QPushButton::clicked, this, [this, folderOf] {
+        if (auto *folder = folderOf()) {
+            Q_EMIT openFolderAlias(folder->alias());
+        }
+    });
+    connect(pauseButton, &QPushButton::clicked, this, [folderOf, refresh] {
+        if (auto *folder = folderOf()) {
+            folder->setSyncPaused(!folder->syncPaused());
+            refresh();
+        }
+    });
+    connect(syncButton, &QPushButton::clicked, this, [folderOf] {
+        if (auto *folder = folderOf()) {
+            FolderMan::instance()->forceSyncForFolder(folder);
+        }
+    });
+    connect(projectsButton, &QPushButton::clicked, this, [] {
+        Q_EMIT Systray::instance()->openProjectsSettings();
+    });
+
+    auto *stateTimer = new QTimer(panel);
+    stateTimer->setInterval(2000);
+    connect(stateTimer, &QTimer::timeout, panel, refresh);
+    stateTimer->start();
+    auto *sizeTimer = new QTimer(panel);
+    sizeTimer->setInterval(5 * 60 * 1000);
+    connect(sizeTimer, &QTimer::timeout, panel, measure);
+    sizeTimer->start();
+    connect(_accountState, &AccountState::stateChanged, panel, [measure](AccountState::State state) {
+        if (state == AccountState::Connected) {
+            measure();
+        }
+    });
+    refresh();
+    measure();
 }
 
 } // namespace OCC

@@ -141,6 +141,7 @@ private Q_SLOTS:
     void showConnectionSettingsDialog();
     void openIgnoredFilesDialog(const QString & absFolderPath);
     void customizeStyle();
+    void setupComputerFolderPanel(); // CM Desktop Connector: «Computer folder» instead of the folder tree
 
     void setupE2eEncryption();
     void forgetE2eEncryption();

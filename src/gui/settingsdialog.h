@@ -47,6 +47,8 @@ public Q_SLOTS:
     void showFirstPage();
     void showAccount(OCC::AccountState *account);
     void setInitialAccount(OCC::AccountState *account);
+    void showProjects(); // Settings → Projects (CM Desktop Connector)
+    void setInitialProjects(); // open on Projects when the dialog was just created
     void showIssuesList(OCC::AccountState *account);
     /** @brief Requests the Online status window for the user associated with @p account. */
     void showUserStatus(OCC::AccountState *account);
@@ -83,7 +85,7 @@ private:
     /** @brief Returns the current user-model index for @p account, or -1 if it is not found. */
     [[nodiscard]] int userIndexForAccount(OCC::AccountState *account) const;
     void updateAccountAvatar(const Account *account);
-    void addSettingsPage(const QString &iconPath, const QString &title, QWidget *settingsPage, bool updateChannelAware = false);
+    QAction *addSettingsPage(const QString &iconPath, const QString &title, QWidget *settingsPage, bool updateChannelAware = false);
 
     QAction *createColorAwareAction(const QString &iconName, const QString &fileName);
     QAction *createActionWithIcon(const QIcon &icon, const QString &text, const QString &iconPath = QString());
@@ -105,6 +107,8 @@ private:
     bool _styleUpdatePending = false;
     bool _updatingStyle = false;
     OCC::AccountState *_initialAccount = nullptr;
+    bool _initialProjects = false;
+    QAction *_projectsAction = nullptr;
 
     void setupUi();
 };

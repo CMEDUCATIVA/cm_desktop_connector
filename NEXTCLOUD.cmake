@@ -21,8 +21,10 @@ endif()
 set( APPLICATION_CONFIG_NAME "${APPLICATION_EXECUTABLE}" )
 set( APPLICATION_DOMAIN     "cmeducativa.es" )
 set( APPLICATION_VENDOR     "CMEDUCATIVA" )
-# Sin el actualizador de Nextcloud: las versiones se publican en CMEDUCATIVA/cm-desktop-connector-releases.
-set( APPLICATION_UPDATE_URL "" CACHE STRING "URL for updater" )
+# Sin el actualizador de Nextcloud (BUILD_UPDATER OFF): las versiones se publican en CMEDUCATIVA/cm-desktop-connector-releases.
+# No puede quedar vacía: Theme::updateCheckUrl() la usa siempre (theme.cpp). Variable normal, no de caché, para que
+# una compilación ya configurada no conserve un valor anterior.
+set( APPLICATION_UPDATE_URL "https://github.com/CMEDUCATIVA/cm-desktop-connector-releases/" )
 set( APPLICATION_HELP_URL   "https://github.com/CMEDUCATIVA/cm-desktop-connector-releases" CACHE STRING "URL for the help menu" )
 
 # Default macOS builds (Nextcloud + NextcloudDev) use the Icon Composer (.icon)
@@ -114,7 +116,9 @@ option( WITH_PROVIDERS "Build with providers list" OFF )
 set( WIZARD_HIDE_SELF_HOST_BUTTON ON )
 set( WIZARD_HIDE_SIGNUP_BUTTON ON )
 
-option( ENFORCE_VIRTUAL_FILES_SYNC_FOLDER "Enforce use of virtual files sync folder when available" OFF )
+# Solo archivos virtuales: ver todos los proyectos sin ocupar espacio; cada archivo se baja al abrirlo (UI-66 2.7).
+# set() y no option(): la caché de CMake de una compilación anterior guardaba OFF.
+set( ENFORCE_VIRTUAL_FILES_SYNC_FOLDER ON )
 option( DISABLE_VIRTUAL_FILES_SYNC_FOLDER "Disable use of virtual files sync folder even when available" OFF )
 
 option(ENFORCE_SINGLE_ACCOUNT "Enforce use of a single account in desktop client" OFF)

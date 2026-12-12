@@ -100,6 +100,10 @@ class AccountWizardController : public QObject
     Q_PROPERTY(QString clientCertificatePassword READ clientCertificatePassword WRITE setClientCertificatePassword NOTIFY clientCertificateChanged)
     Q_PROPERTY(QString clientCertificateError READ clientCertificateError NOTIFY clientCertificateChanged)
     Q_PROPERTY(bool clientCertificateValid READ clientCertificateValid NOTIFY clientCertificateChanged)
+    // The two options shown on the folder page (UI-66 2.5): applied as soon as they are toggled, like in General/Advanced.
+    Q_PROPERTY(bool launchOnStartup READ launchOnStartup WRITE setLaunchOnStartup NOTIFY startupOptionsChanged)
+    Q_PROPERTY(bool showInExplorerNavigationPane READ showInExplorerNavigationPane WRITE setShowInExplorerNavigationPane NOTIFY startupOptionsChanged)
+    Q_PROPERTY(bool explorerNavigationPaneAvailable READ explorerNavigationPaneAvailable CONSTANT)
 
 public:
     enum Step {
@@ -194,6 +198,12 @@ public:
     void setClientCertificatePassword(const QString &password);
     [[nodiscard]] QString clientCertificateError() const;
     [[nodiscard]] bool clientCertificateValid() const;
+    [[nodiscard]] bool launchOnStartup() const;
+    void setLaunchOnStartup(bool enable);
+    void applyLaunchOnStartup();
+    [[nodiscard]] bool showInExplorerNavigationPane() const;
+    void setShowInExplorerNavigationPane(bool show);
+    [[nodiscard]] bool explorerNavigationPaneAvailable() const;
 
     [[nodiscard]] static QString normalizeServerUrlInput(const QString &serverUrl, const QString &davPath = {});
 
@@ -241,6 +251,7 @@ Q_SIGNALS:
     void localSyncFolderFreeSpaceChanged();
     void localSyncFolderRequiredChanged();
     void syncModeChanged();
+    void startupOptionsChanged();
     void canFinishChanged();
     void needsSyncOptionsChanged();
     void askBeforeLargeFoldersChanged();
@@ -379,6 +390,7 @@ private:
     SyncMode _syncMode = SyncEverything;
     bool _needsSyncOptions = false;
     bool _syncModeChosen = false;
+    bool _launchOnStartup = true;
     bool _askBeforeLargeFolders = true;
     int _largeFolderThresholdMb = 500;
     bool _askBeforeExternalStorage = true;

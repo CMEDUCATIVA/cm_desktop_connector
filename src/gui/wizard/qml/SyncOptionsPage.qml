@@ -20,100 +20,89 @@ Item {
     readonly property color primaryTextColor: Style.wizardPrimaryText
     readonly property color hintTextColor: Style.wizardSecondaryText
 
-    ColumnLayout {
+    Component.onCompleted: {
+        if (root.controller.canUseVirtualFiles && root.controller.syncMode !== AccountWizardController.VirtualFiles) {
+            root.controller.setSyncMode(AccountWizardController.VirtualFiles)
+        }
+    }
+
+    // The options never hide behind the footer buttons: the page scrolls when it does not fit (small window, larger
+    // fonts or Windows display scaling).
+    ScrollView {
+        id: scroller
         anchors.fill: parent
-        anchors.leftMargin: 28
-        anchors.rightMargin: 28
-        anchors.topMargin: 40
-        anchors.bottomMargin: 16
+        clip: true
+        contentWidth: availableWidth
+        contentHeight: pageColumn.implicitHeight + 24 + 16
+
+    ColumnLayout {
+        id: pageColumn
+        x: 28
+        y: 20
+        width: scroller.availableWidth - 56
         spacing: Style.extraSmallSpacing
 
-        Item {
-            Layout.preferredWidth: 80
-            Layout.preferredHeight: 80
-            Layout.alignment: Qt.AlignHCenter
+        // Who is connecting, in one compact row (the window keeps the same size on every step).
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
 
-            Rectangle {
-                anchors.fill: parent
-                radius: width / 2
-                color: Style.wizardAvatarPlaceholder
-                visible: accountAvatar.status !== Image.Ready
+            Item {
+                Layout.preferredWidth: 44
+                Layout.preferredHeight: 44
 
-                EnforcedPlainTextLabel {
-                    anchors.centerIn: parent
-                    text: root.controller.userDisplayName !== "" ? root.controller.userDisplayName.charAt(0).toUpperCase() : ""
-                    color: root.primaryTextColor
-                    font.pixelSize: Style.pixelSize + 22
-                    font.bold: true
+                Rectangle {
+                    anchors.fill: parent
+                    radius: width / 2
+                    color: Style.wizardAvatarPlaceholder
+                    visible: accountAvatar.status !== Image.Ready
+
+                    EnforcedPlainTextLabel {
+                        anchors.centerIn: parent
+                        text: root.controller.userDisplayName !== "" ? root.controller.userDisplayName.charAt(0).toUpperCase() : ""
+                        color: root.primaryTextColor
+                        font.pixelSize: Style.pixelSize + 10
+                        font.bold: true
+                    }
+                }
+
+                Image {
+                    id: accountAvatar
+                    anchors.fill: parent
+                    source: root.controller.avatarUrl
+                    sourceSize.width: 44
+                    sourceSize.height: 44
+                    fillMode: Image.PreserveAspectCrop
+                    cache: false
+                    visible: status === Image.Ready
                 }
             }
 
-            Image {
-                id: accountAvatar
-                anchors.fill: parent
-                source: root.controller.avatarUrl
-                sourceSize.width: 80
-                sourceSize.height: 80
-                fillMode: Image.PreserveAspectCrop
-                cache: false
-                visible: status === Image.Ready
-            }
-        }
-
-        EnforcedPlainTextLabel {
-            text: root.controller.userDisplayName
-            color: root.primaryTextColor
-            font.pixelSize: Style.pixelSize + 6
-            font.bold: true
-            horizontalAlignment: Text.AlignHCenter
-            Layout.fillWidth: true
-            wrapMode: Text.WordWrap
-        }
-
-        EnforcedPlainTextLabel {
-            text: root.serverLabel
-            color: root.hintTextColor
-            font.pixelSize: Style.pixelSize + 2
-            horizontalAlignment: Text.AlignHCenter
-            Layout.fillWidth: true
-            elide: Text.ElideMiddle
-        }
-
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.topMargin: 24
-            spacing: 8
-
-            OptionRow {
+            ColumnLayout {
                 Layout.fillWidth: true
-                visible: root.controller.canUseVirtualFiles
-                title: root.controller.isUsingFileProvider ? qsTr("File Provider") : (Qt.platform.os === "linux" ? qsTr("Virtual files (beta)") : qsTr("Virtual files"))
-                description: Qt.platform.os === "linux"
-                    ? qsTr("Download files on-demand. This feature is in an early preview. Recommended only for testing.")
-                    : qsTr("Download files on-demand")
-                selected: root.controller.syncMode === AccountWizardController.VirtualFiles
-                onClicked: root.controller.setSyncMode(AccountWizardController.VirtualFiles)
-            }
+                spacing: 0
 
-            OptionRow {
-                Layout.fillWidth: true
-                enabled: root.controller.canUseClassicSync
-                title: qsTr("Synchronize everything")
-                description: root.controller.syncEverythingDescription
-                selected: root.controller.syncMode === AccountWizardController.SyncEverything
-                onClicked: root.controller.setSyncMode(AccountWizardController.SyncEverything)
-            }
+                SelectablePlainTextLabel {
+                    text: root.controller.userDisplayName
+                    color: root.primaryTextColor
+                    font.pixelSize: Style.pixelSize + 4
+                    font.bold: true
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                }
 
-            OptionRow {
-                Layout.fillWidth: true
-                enabled: root.controller.canUseClassicSync
-                title: qsTr("Choose what to sync")
-                description: ""
-                selected: root.controller.syncMode === AccountWizardController.SelectiveSync
-                onClicked: root.controller.openSelectiveSync()
+                SelectablePlainTextLabel {
+                    text: root.serverLabel
+                    color: root.hintTextColor
+                    font.pixelSize: Style.pixelSize
+                    Layout.fillWidth: true
+                    wrapMode: TextEdit.Wrap
+                }
             }
         }
 
+        // Only virtual files (UI-66 2.7): no «Synchronize everything» / «Choose what to sync»; the projects are chosen
+        // afterwards in Settings → Projects.
         ColumnLayout {
             Layout.fillWidth: true
             Layout.topMargin: 18
@@ -121,7 +110,7 @@ Item {
             visible: root.controller.localSyncFolderRequired
 
             EnforcedPlainTextLabel {
-                text: qsTr("Local sync folder")
+                text: qsTr("Projects folder")
                 color: root.primaryTextColor
                 font.pixelSize: Style.pixelSize + 1
                 font.bold: true
@@ -156,14 +145,15 @@ Item {
                     text: qsTr("Choose")
                     Layout.minimumWidth: Style.wizardInlineButtonMinimumWidth
                     Layout.preferredHeight: Style.wizardFooterButtonHeight
-                    enabled: root.controller.canUseClassicSync
+                    enabled: !root.controller.busy
                     onClicked: root.controller.chooseLocalSyncFolder()
                 }
             }
 
             EnforcedPlainTextLabel {
-                visible: root.controller.localSyncFolderFreeSpace !== ""
-                text: root.controller.localSyncFolderFreeSpace
+                text: root.controller.localSyncFolderFreeSpace !== ""
+                    ? qsTr("%1 · files are downloaded when you open them").arg(root.controller.localSyncFolderFreeSpace)
+                    : qsTr("Files are downloaded when you open them")
                 color: root.hintTextColor
                 font.pixelSize: Style.pixelSize
                 Layout.fillWidth: true
@@ -181,8 +171,31 @@ Item {
             }
         }
 
-        Item {
-            Layout.fillHeight: true
+        // The options in sight, not in a separate «Advanced» panel (UI-66 2.5).
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.topMargin: 14
+            spacing: 8
+
+            OptionRow {
+                Layout.fillWidth: true
+                checkStyle: true
+                title: qsTr("Start with Windows")
+                description: qsTr("Opens by itself when the computer starts")
+                selected: root.controller.launchOnStartup
+                onClicked: root.controller.launchOnStartup = !root.controller.launchOnStartup
+            }
+
+            OptionRow {
+                Layout.fillWidth: true
+                visible: root.controller.explorerNavigationPaneAvailable
+                checkStyle: true
+                title: qsTr("Show in the Explorer navigation pane")
+                description: qsTr("Your projects, one click away in any window")
+                selected: root.controller.showInExplorerNavigationPane
+                onClicked: root.controller.showInExplorerNavigationPane = !root.controller.showInExplorerNavigationPane
+            }
         }
+    }
     }
 }

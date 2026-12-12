@@ -10,6 +10,11 @@
 <context>
     <name>AccountWizardWindow</name>
     <message>
+        <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="1"/>
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
         <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="135"/>
         <source>Secure connection failed</source>
         <translation>La conexión segura ha fallado</translation>
@@ -54,7 +59,7 @@
     <message>
         <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="262"/>
         <source>Set up later</source>
-        <translation>Configurar más tarde</translation>
+        <translation>Más tarde</translation>
     </message>
     <message>
         <location filename="../src/gui/wizard/qml/AccountWizardWindow.qml" line="273"/>
@@ -114,6 +119,101 @@
         <location filename="../src/gui/activity/qml/ActivitiesWindow.qml" line="136"/>
         <source>New activities</source>
         <translation>Nuevas actividades</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Más opciones</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Cerrar sesión</translation>
+    </message>
+    <message>
+        <source>This computer is not syncing yet</source>
+        <translation>Este equipo todavía no sincroniza</translation>
+    </message>
+    <message>
+        <source>Your account is connected, but the folder where your projects are saved has not been chosen yet.</source>
+        <translation>Tu cuenta está conectada, pero falta elegir la carpeta donde se guardan tus proyectos.</translation>
+    </message>
+    <message>
+        <source>Changes in the CDE do not reach this computer until you resume.</source>
+        <translation>Los cambios del CDE no llegan a este equipo hasta que continúes.</translation>
+    </message>
+    <message>
+        <source>Choose folder</source>
+        <translation>Elegir carpeta</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Reintentar</translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Sincronizar ahora</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Abrir carpeta</translation>
+    </message>
+    <message>
+        <source>No folder yet</source>
+        <translation>Aún no hay carpeta</translation>
+    </message>
+    <message>
+        <source>Manage projects</source>
+        <translation>Gestionar proyectos</translation>
+    </message>
+    <message>
+        <source>Choose which projects this computer downloads</source>
+        <translation>Elige qué proyectos baja este equipo</translation>
+    </message>
+    <message>
+        <source>Open the CDE</source>
+        <translation>Abrir el CDE</translation>
+    </message>
+    <message>
+        <source>Projects on this computer</source>
+        <translation>Proyectos en este equipo</translation>
+    </message>
+    <message>
+        <source>Manage…</source>
+        <translation>Gestionar…</translation>
+    </message>
+    <message>
+        <source>Choose the folder and the projects you mark in the CDE will download.</source>
+        <translation>Elige la carpeta y bajarán los proyectos que marques en el CDE.</translation>
+    </message>
+    <message>
+        <source>No projects yet: mark them in «Manage projects».</source>
+        <translation>Aún no hay proyectos: márcalos en «Gestionar proyectos».</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Recent activity</source>
+        <translation>Actividad reciente</translation>
+    </message>
+    <message>
+        <source>No local folder</source>
+        <translation>Sin carpeta local</translation>
+    </message>
+    <message>
+        <source>Choose</source>
+        <translation>Elegir</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Cambiar</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n project(s) on this computer</source>
+        <translation>
+            <numerusform>%n proyecto en este equipo</numerusform>
+            <numerusform>%n proyectos en este equipo</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -532,7 +632,7 @@
         <location filename="../src/gui/cloudproviders/cloudproviderwrapper.cpp" line="239"/>
         <source>Open %1 Desktop</source>
         <comment>Open Nextcloud main window. Placeholer will be the application name. Please keep it.</comment>
-        <translation>Abrir Escritorio %1 </translation>
+        <translation>Abrir %1</translation>
     </message>
     <message>
         <location filename="../src/gui/cloudproviders/cloudproviderwrapper.cpp" line="246"/>
@@ -962,6 +1062,66 @@ Should the account be imported?</source>
 </context>
 <context>
     <name>OCC::AccountSettings</name>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Computer folder</source>
+        <translation>Carpeta del equipo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Sync now</source>
+        <translation>Sincronizar ahora</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>See projects →</source>
+        <translation>Ver proyectos →</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>This computer has no folder yet.</source>
+        <translation>Este equipo todavía no tiene carpeta.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Resume</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Pause</source>
+        <translation>Pausar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Paused</source>
+        <translation>En pausa</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>⟳ Syncing…</source>
+        <translation>⟳ Sincronizando…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>Some files could not be synced (see Activities)</source>
+        <translation>Algunos archivos no se pudieron sincronizar (mira Actividades)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source>✓ Up to date</source>
+        <translation>✓ Al día</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source> · %1 downloaded of %2 of your projects</source>
+        <translation> · %1 descargados de %2 de tus proyectos</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/accountsettings.cpp" line="1"/>
+        <source> · %1 downloaded</source>
+        <translation> · %1 descargados</translation>
+    </message>
     <message>
         <location filename="../src/gui/accountsettings.ui" line="165"/>
         <source>Classic sync</source>
@@ -6163,10 +6323,15 @@ El servidor respondió con el error: %2</translation>
         <translation>Agregar cuenta</translation>
     </message>
     <message>
+        <location filename="../src/gui/systray.cpp" line="576"/>
+        <source>Manage projects…</source>
+        <translation>Gestionar proyectos…</translation>
+    </message>
+    <message>
         <location filename="../src/gui/systray.cpp" line="573"/>
         <source>Open %1 Desktop</source>
         <comment>Open Nextcloud main window. Placeholer will be the application name. Please keep it.</comment>
-        <translation>Abrir Escritorio %1 </translation>
+        <translation>Abrir %1</translation>
     </message>
     <message>
         <location filename="../src/gui/systray.cpp" line="576"/>
@@ -7701,6 +7866,41 @@ El servidor respondió con el error: %2</translation>
 <context>
     <name>SyncOptionsPage</name>
     <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Projects folder</source>
+        <translation>Carpeta de los proyectos</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>%1 · files are downloaded when you open them</source>
+        <translation>%1 · los archivos se descargan al abrirlos</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Files are downloaded when you open them</source>
+        <translation>Los archivos se descargan al abrirlos</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Start with Windows</source>
+        <translation>Iniciar con Windows</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Opens by itself when the computer starts</source>
+        <translation>Se abre solo al encender el equipo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Show in the Explorer navigation pane</source>
+        <translation>Mostrar en el panel izquierdo del Explorador</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="1"/>
+        <source>Your projects, one click away in any window</source>
+        <translation>Tus proyectos, a un clic en cualquier ventana</translation>
+    </message>
+    <message>
         <location filename="../src/gui/wizard/qml/SyncOptionsPage.qml" line="90"/>
         <source>Virtual files</source>
         <translation>Archivos virtuales</translation>
@@ -8555,6 +8755,227 @@ Se trata de un modo nuevo y experimental. Si decides utilizarlo, te agradecería
         <location filename="../src/gui/guiutility.cpp" line="150"/>
         <source>Stay safe</source>
         <translation>Mantente a salvo</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectsSettings</name>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Show %1 more · %2 left</source>
+        <translation>Mostrar %1 más · quedan %2</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Select all (%1)</source>
+        <translation>Seleccionar todo (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>%1 (%2 with children)</source>
+        <translation>%1 (%2 con hijas)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>In batches: the window keeps responding.</source>
+        <translation>Por tandas: la ventana sigue respondiendo.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Check the %1 projects of the list? They will all appear in your folder (they take no space until you open them).</source>
+        <translation>¿Marcar los %1 proyectos de la lista? Aparecerán todos en tu carpeta (no ocupan espacio hasta abrirlos).</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Uncheck the %1 projects of the list? They disappear from your folder (they stay in the CDE).</source>
+        <translation>¿Quitar los %1 proyectos de la lista? Desaparecen de tu carpeta (siguen en el CDE).</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Checking %1 of %2…</source>
+        <translation>Marcando %1 de %2…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Unchecking %1 of %2…</source>
+        <translation>Quitando %1 de %2…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>%1 projects checked.</source>
+        <translation>%1 proyectos marcados.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>%1 projects unchecked.</source>
+        <translation>%1 proyectos quitados.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>«Save» keeps the choice.</source>
+        <translation>«Guardar» guarda la elección.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Stopped: what was already done stays. «Undo» puts everything back as it was.</source>
+        <translation>Parado: queda lo que ya se había hecho. «Deshacer» lo devuelve todo como estaba.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Saved: %n project(s) in your folder. The choice is kept in your CDE account; the folder changes in about 30 s.</source>
+        <translation>
+            <numerusform>Guardado: %n proyecto en tu carpeta. La elección queda en tu cuenta del CDE; la carpeta cambia en unos 30 s.</numerusform>
+            <numerusform>Guardado: %n proyectos en tu carpeta. La elección queda en tu cuenta del CDE; la carpeta cambia en unos 30 s.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Projects</source>
+        <translation>Proyectos</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Search a project…</source>
+        <translation>Buscar un proyecto…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Select all</source>
+        <translation>Seleccionar todo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Clear all</source>
+        <translation>Quitar todo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Project</source>
+        <translation>Proyecto</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>In the CDE</source>
+        <translation>En el CDE</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>On this computer</source>
+        <translation>En este equipo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Available</source>
+        <translation>Disponible</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Open folder</source>
+        <translation>Abrir carpeta</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Undo</source>
+        <translation>Deshacer</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Connect an account first.</source>
+        <translation>Conecta primero una cuenta.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Loading the projects from the CDE…</source>
+        <translation>Cargando los proyectos del CDE…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Could not load the projects from the CDE (%1). Try again later.</source>
+        <translation>No se pudieron cargar los proyectos del CDE (%1). Inténtalo más tarde.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Added when saved</source>
+        <translation>Se añade al guardar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Removed when saved</source>
+        <translation>Se quita al guardar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Not on this computer</source>
+        <translation>No está en el equipo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>When opened</source>
+        <translation>Al abrir</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Always</source>
+        <translation>Siempre</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>«When opened» downloads each file when you open it. «Always» keeps the whole project on this computer to work offline.</source>
+        <translation>«Al abrir» baja cada archivo al abrirlo. «Siempre» deja todo el proyecto en el equipo para trabajar sin conexión.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>%1 of %2 on this computer</source>
+        <translation>%1 de %2 en este equipo</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source> · %1 in the CDE</source>
+        <translation> · %1 en el CDE</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source> · %1 downloaded</source>
+        <translation> · %1 descargados</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Saving…</source>
+        <translation>Guardando…</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Could not save the choice (%1). Nothing changed.</source>
+        <translation>No se pudo guardar la elección (%1). No ha cambiado nada.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>Could not change «%1».</source>
+        <translation>No se pudo cambiar «%1».</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>«%1» is being downloaded to keep it on this computer.</source>
+        <translation>«%1» se está bajando para dejarlo en este equipo.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/projectssettings.cpp" line="1"/>
+        <source>«%1»: each file is downloaded when you open it.</source>
+        <translation>«%1»: cada archivo se baja al abrirlo.</translation>
     </message>
 </context>
 </TS>

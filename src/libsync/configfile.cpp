@@ -1280,6 +1280,11 @@ bool ConfigFile::monoIcons() const
     // OEM themes are not obliged to ship mono icons
     monoDefault = QByteArrayLiteral("Nextcloud") == QByteArrayLiteral(APPLICATION_NAME);
 #endif
+    // CM Desktop Connector ships its own tray icons (theme/white: dark taskbar, theme/black: light taskbar, both with
+    // the sync state as a badge), so the tray picks the one that matches the taskbar on every platform.
+    if (QByteArrayLiteral("CM Desktop Connector") == QByteArrayLiteral(APPLICATION_NAME)) {
+        monoDefault = true;
+    }
     return settings.value(QLatin1String(monoIconsC), monoDefault).toBool();
 }
 

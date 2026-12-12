@@ -120,6 +120,8 @@ ownCloudGui::ownCloudGui(Application *parent)
     connect(_tray.data(), &Systray::openSettings,
         this, &ownCloudGui::slotShowSettings);
 
+    connect(_tray.data(), &Systray::openProjectsSettings, this, &ownCloudGui::slotShowProjectsSettings);
+
 #ifdef Q_OS_MACOS
     connect(_tray.data(), &Systray::openSettingsForSandboxReapproval,
         this, &ownCloudGui::slotShowSettingsForSandboxReapproval);
@@ -691,6 +693,21 @@ void ownCloudGui::slotShowSettings()
         _settingsDialog->show();
     }
     raiseDialog(_settingsDialog.data());
+}
+
+void ownCloudGui::slotShowProjectsSettings()
+{
+    const auto dialogAlreadyExisted = !_settingsDialog.isNull();
+    slotShowSettings();
+    if (_settingsDialog.isNull()) {
+        return;
+    }
+    if (dialogAlreadyExisted) {
+        _settingsDialog->showProjects();
+    } else {
+        // Its constructor queued showFirstPage(): it opens on Projects instead.
+        _settingsDialog->setInitialProjects();
+    }
 }
 
 void ownCloudGui::slotSettingsDialogActivated()

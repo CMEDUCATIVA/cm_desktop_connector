@@ -64,7 +64,7 @@ Item {
             onAccepted: root.controller.submitBasicAuth()
         }
 
-        EnforcedPlainTextLabel {
+        SelectablePlainTextLabel {
             visible: root.controller.errorText !== ""
             text: root.controller.errorText
             color: Style.wizardErrorText

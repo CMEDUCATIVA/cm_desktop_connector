@@ -116,6 +116,8 @@ set(client_SRCS
     generalsettings.cpp
     infosettings.h
     infosettings.cpp
+    projectssettings.h
+    projectssettings.cpp
     legalnotice.h
     legalnotice.cpp
     ignorelisteditor.h

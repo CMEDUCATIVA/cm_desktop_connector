@@ -72,6 +72,7 @@ public Q_SLOTS:
     void slotUpdateProgress(const QString &folder, const OCC::ProgressInfo &progress);
     void slotShowGuiMessage(const QString &title, const QString &message);
     void slotShowSettings();
+    void slotShowProjectsSettings();
 #ifdef Q_OS_MACOS
     void slotShowSettingsForSandboxReapproval();
 #endif

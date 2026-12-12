@@ -114,6 +114,11 @@ static const char optionsC[] =
             return devTrPath;
         }
 #if defined(Q_OS_WIN)
+        // CM Desktop Connector's Craft installer puts the executable in bin\ and the translations next to bin\.
+        if (const auto besideBin = QApplication::applicationDirPath() + QLatin1String("/../i18n/");
+            !QDir(QApplication::applicationDirPath() + QLatin1String("/i18n/")).exists() && QDir(besideBin).exists()) {
+            return besideBin;
+        }
         return QApplication::applicationDirPath() + QLatin1String("/i18n/");
 #elif defined(Q_OS_MACOS)
         return QApplication::applicationDirPath() + QLatin1String("/../Resources/Translations"); // path defaults to app dir.
@@ -938,9 +943,9 @@ void Application::slotownCloudWizardDone(int res)
         _checkConnectionTimer.start();
         slotCheckConnection();
 
-        Utility::setLaunchOnStartup(_theme->appName(), _theme->appNameGUI(), true);
-
-        Systray::instance()->showTrayPopup();
+        // «Start with Windows» is applied by the wizard (its folder page asks). «Continue» goes on to Settings →
+        // Projects, to choose which projects appear in the folder (UI-66 2.8): the wizard no longer just closes.
+        Q_EMIT Systray::instance()->openProjectsSettings();
     }
 }
 
