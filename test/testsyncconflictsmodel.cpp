@@ -23,7 +23,7 @@ QStringList findConflicts(const FileInfo &dir)
 {
     QStringList conflicts;
     for (const auto &item : dir.children) {
-        if (item.name.contains("(conflicted copy")) {
+        if (item.name.contains("(copia en conflicto")) {
             conflicts.append(item.path());
         }
     }

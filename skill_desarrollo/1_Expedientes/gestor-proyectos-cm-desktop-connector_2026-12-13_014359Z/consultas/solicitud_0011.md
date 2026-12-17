@@ -1,0 +1,42 @@
+---
+version: "0005"
+fecha: "2026-12-16"
+---
+
+# Solicitud 0011 · Los archivos no se descargan como en el Nextcloud clásico; cola cuando no hay servicio
+
+Versión del documento: 0003 (la 0001 recogía el diagnóstico; la 0002, la segunda observación del usuario; la 0003, la barra de porcentaje; la 0004, las dos barras y el plan; esta, el «hazlo»: desarrollado como ajuste 3y del seguimiento 0004)
+
+Pedido del usuario del 16/12/2026: «Los archivos no se están descargando como lo hace el Nextcloud antiguo; ahora solo se sincronizan y debería ser igual que Nextcloud y sus reglas: por ejemplo, si se añade y no hay servicio debería haber cola. Falta ese motor; debe estar adaptado (como dice `skill_functional_0002.md`, reutilizar lo que ya existe en vez de escribir todo el desarrollo). Investiga.»
+
+Lectura del encargo: `skill_functional_0002.md` trata de aplicaciones web con adaptador de API intercambiable; lo que se toma de él para el escritorio es su regla de fondo: **reutilizar el motor original de Nextcloud y adaptarlo con una capa mínima**, no escribir un motor de descargas propio.
+
+Segunda observación del usuario (captura del Explorador): «Cuando abro el archivo, recién se pone a descargar y se marca el estado en Windows, no como nube. No debería ser que al usarlo recién esté en la PC: si yo elegí en el selector es para que esté ya en mi PC. Aún no desarrolles.» Confirma el diagnóstico: los dos archivos con marca verde son los que abrió (descarga bajo demanda); el resto sigue como nube. Opinión dada: de acuerdo; es la sugerencia A.
+
+## Diagnóstico
+
+1. **No falta ningún motor: la carpeta se crea en modo «archivos virtuales» (CfApi) y eso es lo que hace que nada se descargue.** El alta del fork fuerza ese modo cuando está disponible (`src/gui/mainwindow/accountsetuptab.cpp:131-135` y `src/gui/wizard/accountwizardcontroller.cpp:125-129`), sin ofrecer la opción «Sincronizar todo» del asistente de Nextcloud. Con archivos virtuales, cada archivo del proyecto elegido queda como marcador (icono de nube en el Explorador, 0 KB en disco) y se descarga solo al abrirlo. Es lo que muestra la captura: «Archivos descargados 0 KB de 35 MB», «solo en la nube 35 MB», y las tres carpetas con nube en el Explorador. La columna «Sincronizado» de la pestaña Archivos dice la verdad a su manera: «Al día; está en la nube y se descarga cuando lo abres» (`projectfilesmodel.cpp:354-355`).
+2. **El motor de Nextcloud ya tiene las reglas que pide el usuario**, y el fork las usa sin cambios:
+   - **Cola y reintentos sin servicio.** La sincronización es una pasada del `SyncEngine` con descubrimiento, cola de propagación y paralelismo limitado. Si no hay conexión, la pasada falla y `FolderMan` la reprograma: a los 10 s el primer reintento, cada 60 s los siguientes (`folderman.cpp:1346-1365`), y en cuanto la cuenta vuelve a conectar se programan todas sus carpetas (`FolderMan::slotAccountStateChanged`, `folderman.cpp:958-970`). Lo pendiente no se pierde: la siguiente pasada vuelve a descubrir lo que falta y lo descarga.
+   - **Lista negra de errores** (archivo que falla repetidamente se aparta con espera creciente), **conflictos** (copia «conflicted copy» y aviso), **archivos ignorados**, **límite de tamaño**, **papelera local** al borrar en el servidor. Todo esto vive en `src/libsync` y la pestaña Archivos ya muestra los estados Error y Conflicto por archivo (`FileActivityTracker`).
+   - **Estado de fijación (pin state) de los archivos virtuales.** Nextcloud marca cada carpeta o archivo como «Siempre disponible localmente» (`PinState::AlwaysLocal`), «Solo en línea» (`OnlineOnly`) o «Heredado». Con `AlwaysLocal`, el descubrimiento convierte cada marcador en una descarga (`ItemTypeVirtualFileDownload`) y la cola del motor los baja con sus reintentos; es exactamente el menú «Hacer siempre disponible localmente» del Explorador (`socketapi.cpp:1050-1065`: `setPinState(AlwaysLocal)` + `schedulePathForLocalDiscovery` + `scheduleThisFolderSoon`).
+3. **Lo que tiene hoy el fork sobre eso:** al elegir un proyecto solo se quita de la lista negra (sincronización selectiva); no fija ningún estado, así que hereda el de la raíz (solo en línea). El panel del proyecto tiene «Quitar la descarga de este equipo» (`ProjectsTab::freeDownload` → `OnlineOnly`), es decir, el camino de vuelta existe pero el de ida no. El panel del archivo tiene «Mostrar», «Ver en el CDE» y «Versiones»; abrirlo lo descarga (bajo demanda). No hay «Descargar en este equipo» ni para el proyecto ni para el archivo (decisión pendiente desde la entrega 0004: «opción 1»).
+4. **Alternativa «como el Nextcloud antiguo» literal:** crear la carpeta sin archivos virtuales (`Vfs::Off`). Descarga todo lo elegido, sin marcadores ni iconos de nube, con la misma cola y reintentos. Se pierde abrir bajo demanda lo no descargado y «Quitar la descarga» por proyecto; y la carpeta actual del usuario habría que recrearla (Nextcloud sabe desactivar los archivos virtuales de una carpeta, `Folder::setSupportsVirtualFiles`, pero vuelve a bajar todo).
+
+## Sugerencias
+
+- **A (recomendada). Los proyectos elegidos se descargan enteros, con el motor de Nextcloud tal cual.** Al marcar un proyecto (y al arrancar, para los ya marcados que no lo tengan) se fija `AlwaysLocal` en su carpeta y se programa la sincronización, como hace el menú del Explorador; «Quitar la descarga de este equipo» lo devuelve a solo en línea (ya existe). Lo que se ve: las carpetas elegidas bajan enteras al momento (el panel de control muestra el progreso y el proyecto «Sincronizando N %»); sin conexión, queda «Pendiente» y baja cuando vuelve el servicio, con los reintentos del motor; «Archivos descargados» pasa a contar de verdad. Cambio pequeño (`ProjectsTab`, una decena de líneas, más la prueba) sin tocar `libsync`. Se conserva lo bueno de los archivos virtuales: los proyectos no elegidos no ocupan nada y el Explorador sigue integrado.
+- **B. Además de A, «Descargar en este equipo» y «Solo en la nube» por carpeta o archivo** en la pestaña Archivos (`setPinState` sobre la ruta, el mismo camino del Explorador), y que la columna «Sincronizado» distinga «En este equipo» de «En la nube». Es la «opción 1» pendiente; puede ir en una segunda entrega.
+- **C. Sin archivos virtuales (`Vfs::Off`) en el alta.** Idéntico al Nextcloud clásico. Solo si el usuario quiere renunciar a abrir bajo demanda y a «Quitar la descarga»; obliga a recrear la carpeta actual.
+
+Lo que NO se propone: un motor de descargas propio, una cola propia o un planificador propio. Todo eso ya lo hace `SyncEngine` + `FolderMan`, probado y con sus reglas (reintentos, lista negra, conflictos), y la ventana ya lo observa (`ProjectSyncTracker`, `FileActivityTracker`).
+
+## Criterio de aceptación (si se aprueba A)
+
+- Al marcar un proyecto, sus archivos se descargan en la siguiente pasada sin abrirlos; en el Explorador pasan de nube a marca verde; «Archivos descargados» y «en este equipo» suben.
+- Sin conexión al marcar: el proyecto queda pendiente y se descarga solo cuando vuelve la conexión (sin tocar nada), con el estado visible en la ventana.
+- «Quitar la descarga de este equipo» vuelve a dejar los archivos solo en la nube.
+- Los proyectos ya marcados antes de este cambio se descargan al arrancar con la versión nueva.
+- La barra de cada proyecto muestra el avance real de la descarga (bytes), no solo la creación de marcadores: hoy la pasada con archivos virtuales transfiere 0 bytes y la barra pasa de 0 a 100 % al instante (`ProjectsModel::progressOf` mezcla elementos y bytes). Con los proyectos fijados como siempre disponibles, la descarga entra en la pasada y la misma barra la refleja; al implementar, revisar que el peso por bytes domine cuando hay descargas y que las descargas bajo demanda de un proyecto marcado se vean en su fila.
+- Hay dos barras y las dos cuentan: la del proyecto (pestaña Proyectos) mide los bytes bajados del proyecto en la pasada; la del archivo (pestaña Archivos) mide ese archivo, baje dentro de la pasada o al abrirlo desde el Explorador; las carpetas del proyecto muestran el avance de lo que contienen; lo que baja un archivo suma a su carpeta, a su proyecto, al panel derecho y a «Archivos descargados».
+- Pruebas: con carpeta falsa (`FakeFolder`), marcar un proyecto fija `AlwaysLocal` y la pasada siguiente descarga sus marcadores; con el servidor caído, la pasada falla, nada se pierde y al volver el servidor se descarga; quitar la descarga fija `OnlineOnly`.

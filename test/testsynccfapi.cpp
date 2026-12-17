@@ -1810,6 +1810,63 @@ private Q_SLOTS:
         QVERIFY(fakeFolder.syncOnce());
     }
 
+    void keptFolderOnDemandDownloadsItsContents_data()
+    {
+        QTest::addColumn<bool>("readLocalFromDatabase");
+        QTest::newRow("local discovery of the whole folder") << false;
+        QTest::newRow("local discovery read from the database") << true;
+    }
+
+    void keptFolderOnDemandDownloadsItsContents()
+    {
+        QFETCH(bool, readLocalFromDatabase);
+        FakeFolder fakeFolder{FileInfo{}};
+        setupVfs(fakeFolder);
+
+        fakeFolder.remoteModifier().mkdir("kept");
+        fakeFolder.remoteModifier().insert("kept/file1");
+        fakeFolder.remoteModifier().mkdir("kept/sub");
+        fakeFolder.remoteModifier().insert("kept/sub/file2");
+        fakeFolder.remoteModifier().mkdir("cloud");
+        fakeFolder.remoteModifier().insert("cloud/file3");
+        QVERIFY(fakeFolder.syncOnce());
+        QCOMPARE(dbRecord(fakeFolder, "kept")._type, ItemTypeVirtualDirectory);
+        QCOMPARE(dbRecord(fakeFolder, "cloud")._type, ItemTypeVirtualDirectory);
+        QVERIFY(!QFileInfo::exists(fakeFolder.localPath() + "kept/file1"));
+
+        ::setPinState(fakeFolder.localPath() + "kept", PinState::AlwaysLocal, cfapi::NoRecurse);
+        if (readLocalFromDatabase) {
+            // The run that was asked to look at the folder is gone: nothing tells this one to look at it.
+            fakeFolder.syncEngine().setLocalDiscoveryOptions(LocalDiscoveryStyle::DatabaseAndFilesystem, {});
+        }
+        ItemCompletedSpy completeSpy(fakeFolder);
+        QVERIFY(fakeFolder.syncOnce());
+
+        QCOMPARE(dbRecord(fakeFolder, "kept")._type, ItemTypeDirectory);
+        QCOMPARE(dbRecord(fakeFolder, "kept/file1")._type, ItemTypeFile);
+        QCOMPARE(dbRecord(fakeFolder, "kept/sub")._type, ItemTypeDirectory);
+        QCOMPARE(dbRecord(fakeFolder, "kept/sub/file2")._type, ItemTypeFile);
+        auto localState = fakeFolder.currentLocalState();
+        auto remoteState = fakeFolder.currentRemoteState();
+        QVERIFY(localState.find("kept/file1"));
+        const auto *localFile2 = localState.find("kept/sub/file2");
+        QVERIFY(localFile2);
+        const auto *remoteFile2 = remoteState.find("kept/sub/file2");
+        QVERIFY(remoteFile2);
+        QCOMPARE(localFile2->size, remoteFile2->size);
+        QCOMPARE(completeSpy.findItem("kept/file1")->_instruction, CSYNC_INSTRUCTION_NEW);
+
+        // A folder on demand that is not to be kept here stays on demand, with nothing downloaded.
+        QCOMPARE(dbRecord(fakeFolder, "cloud")._type, ItemTypeVirtualDirectory);
+        QVERIFY(!QFileInfo::exists(fakeFolder.localPath() + "cloud/file3"));
+        QVERIFY(completeSpy.findItem("cloud/file3")->_file.isEmpty());
+
+        // Once it is a normal folder, the next run has nothing left to do in it.
+        completeSpy.clear();
+        QVERIFY(fakeFolder.syncOnce());
+        QVERIFY(completeSpy.isEmpty());
+    }
+
     void syncFoldersOnDemandFromSubFolder()
     {
         FileInfo localRoot{u"first folder"_s, {}};

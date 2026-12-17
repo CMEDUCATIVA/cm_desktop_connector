@@ -2032,6 +2032,9 @@ UserModel::UserModel(QObject *parent)
         this, &UserModel::addAccsToUserList);
     connect(AccountManager::instance(), &AccountManager::accountListInitialized,
         this, &UserModel::setInitialUser);
+    // CM Desktop Connector removes accounts from its own window, not through removeAccount(): without this, the
+    // user kept here would keep the AccountState alive, checking the connection and asking for credentials.
+    connect(AccountManager::instance(), &AccountManager::accountRemoved, this, &UserModel::removeUserOfAccount);
 }
 
 void UserModel::buildUserList()
@@ -2309,10 +2312,18 @@ void UserModel::removeAccount(const int id)
         return;
     }
 
-    _users[id]->removeAccount();
+    _users[id]->removeAccount(); // accountRemoved → removeUserOfAccount()
+}
+
+void UserModel::removeUserOfAccount(AccountState *account)
+{
+    const auto id = findUserIdForAccount(account);
+    if (id < 0) {
+        return;
+    }
 
     beginRemoveRows(QModelIndex(), id, id);
-    _users.removeAt(id);
+    _users.takeAt(id)->deleteLater(); // the user holds the last reference to the AccountState
     endRemoveRows();
     Q_EMIT countChanged();
 

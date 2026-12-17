@@ -35,7 +35,7 @@ QStringList findConflicts(const FileInfo &dir)
 {
     QStringList conflicts;
     for (const auto &item : dir.children) {
-        if (item.name.contains("(conflicted copy")) {
+        if (item.name.contains("(copia en conflicto")) {
             conflicts.append(item.path());
         }
     }
@@ -50,7 +50,7 @@ bool expectAndWipeConflict(FileModifier &local, FileInfo state, const QString pa
         return false;
     }
     for (const auto &item : std::as_const(base->children)) {
-        if (item.name.startsWith(pathComponents.fileName()) && item.name.contains("(conflicted copy")) {
+        if (item.name.startsWith(pathComponents.fileName()) && item.name.contains("(copia en conflicto")) {
             local.remove(item.path());
             return true;
         }
@@ -142,7 +142,7 @@ private Q_SLOTS:
         QCOMPARE(Utility::conflictFileBaseNameFromPattern(conflictMap[a1FileId].toUtf8()), QByteArray("A/a1"));
 
         // Check that the conflict file contains the username
-        QVERIFY(conflictMap[a1FileId].contains(QStringLiteral("(conflicted copy %1 ").arg(fakeFolder.syncEngine().account()->davDisplayName())));
+        QVERIFY(conflictMap[a1FileId].contains(QStringLiteral("(copia en conflicto %1 ").arg(fakeFolder.syncEngine().account()->davDisplayName())));
 
         QCOMPARE(remote.find(conflictMap[a1FileId])->contentChar, 'L');
         QCOMPARE(remote.find("A/a1")->contentChar, 'R');
@@ -402,6 +402,29 @@ private Q_SLOTS:
         QTest::newRow("double5")
             << "a/b/foo_conflict-123 (conflicted copy 456).txt"
             << "a/b/foo_conflict-123.txt";
+
+        // the tag this client writes
+        QTest::newRow("spanish1") << "a/b/plano (copia en conflicto Ana López 2026-12-17 101500).dwg"
+                                  << "a/b/plano.dwg";
+        QTest::newRow("spanish2") << "a/b/plano (copia en conflicto 2026-12-17 101500)"
+                                  << "a/b/plano";
+        QTest::newRow("spanish-after-old") << "a/b/foo (conflicted copy 123) (copia en conflicto 456).txt"
+                                           << "a/b/foo (conflicted copy 123).txt";
+        QTest::newRow("old-after-spanish") << "a/b/foo (copia en conflicto 123) (conflicted copy 456).txt"
+                                           << "a/b/foo (copia en conflicto 123).txt";
+    }
+
+    // New conflict copies are named in Spanish; those named by Nextcloud are still recognised.
+    void testConflictFileNameIsInSpanish()
+    {
+        const auto when = QDateTime(QDate(2026, 12, 17), QTime(10, 15, 0));
+        const auto name = Utility::makeConflictFileName(QStringLiteral("a/plano.dwg"), when, QStringLiteral("Ana (obra)"));
+        QCOMPARE(name, QStringLiteral("a/plano (copia en conflicto Ana _obra_ 2026-12-17 101500).dwg"));
+        QCOMPARE(Utility::makeConflictFileName(QStringLiteral("a/notas"), when, {}), QStringLiteral("a/notas (copia en conflicto 2026-12-17 101500)"));
+        QVERIFY(Utility::isConflictFile(name));
+        QVERIFY(Utility::isConflictFile(QStringLiteral("a/plano (conflicted copy Ana 2026-12-17 101500).dwg")));
+        QVERIFY(!Utility::isConflictFile(QStringLiteral("a/copia en conflicto.dwg")));
+        QCOMPARE(Utility::conflictFileBaseNameFromPattern(name.toUtf8()), QByteArrayLiteral("a/plano.dwg"));
     }
 
     void testConflictFileBaseName()
@@ -565,8 +588,8 @@ private Q_SLOTS:
         auto conflicts = findConflicts(fakeFolder.currentLocalState());
         std::sort(conflicts.begin(), conflicts.end());
         QVERIFY(conflicts.size() == 2);
-        QVERIFY(conflicts[0].contains("A (conflicted copy"));
-        QVERIFY(conflicts[1].contains("B (conflicted copy"));
+        QVERIFY(conflicts[0].contains("A (copia en conflicto"));
+        QVERIFY(conflicts[1].contains("B (copia en conflicto"));
         for (const auto &conflict : std::as_const(conflicts)) {
             QDir(fakeFolder.localPath() + conflict).removeRecursively();
         }
@@ -605,7 +628,7 @@ private Q_SLOTS:
         // inside of them!
         auto conflicts = findConflicts(fakeFolder.currentLocalState());
         QVERIFY(conflicts.size() == 1);
-        QVERIFY(conflicts[0].contains("A (conflicted copy"));
+        QVERIFY(conflicts[0].contains("A (copia en conflicto"));
         for (const auto &conflict : std::as_const(conflicts)) {
             QDir(fakeFolder.localPath() + conflict).removeRecursively();
         }

@@ -29,6 +29,7 @@
 #include "common/vfs.h"
 
 #include <deque>
+#include <functional>
 
 namespace OCC {
 
@@ -498,6 +499,20 @@ public:
     /* the maximum number of jobs using bandwidth (uploads or downloads, in parallel) */
     int maximumActiveTransferJob();
 
+    /** How many files download, and how many upload, at the same time (at least one each). Raised during a sync,
+     *  the files waiting their turn start at once. */
+    void setParallelTransfers(int downloads, int uploads);
+
+    /** A file about to transfer in @p direction asks for its turn. True: it goes now, and holds its place until
+     *  releaseTransferPlace() (done() and the destructor do it). False: it waits behind the files that asked before
+     *  it, and @p resume is called when its turn comes. */
+    bool takeTransferPlace(OCC::PropagateItemJob *job, OCC::SyncFileItem::Direction direction, std::function<void()> resume);
+    void releaseTransferPlace(OCC::PropagateItemJob *job);
+    /** Files waiting their turn: the scheduler counts them as running, so that it does not start every file. */
+    [[nodiscard]] int waitingTransfers() const;
+    /** How many files upload at the same time; also the most jobs running while chunks of one upload go together. */
+    [[nodiscard]] int parallelUploads() const;
+
     /** The size to use for upload chunks.
      *
      * Will be dynamically adjusted after each chunk upload finishes
@@ -554,6 +569,9 @@ public:
         }
 
         _abortRequested = true;
+        // The files waiting their turn do not start: they end with the abort of their directories.
+        _waitingDownloads.clear();
+        _waitingUploads.clear();
         if (_rootJob) {
             // Connect to abortFinished  which signals that abort has been asynchronously finished
             connect(_rootJob.data(), &PropagateDirectory::abortFinished, this, &OwncloudPropagator::emitFinished);
@@ -707,6 +725,22 @@ private:
 
     std::deque<SyncFileItemPtr> _delayedTasks;
     bool _scheduleDelayedTasks = false;
+
+    /** A file waiting its turn to transfer, and what starts it. */
+    struct WaitingTransfer {
+        QPointer<PropagateItemJob> job;
+        std::function<void()> resume;
+    };
+    [[nodiscard]] int parallelTransfers(SyncFileItem::Direction direction) const;
+    [[nodiscard]] std::deque<WaitingTransfer> &waitingFor(SyncFileItem::Direction direction);
+    /** Gives the free places to the files waiting, in the order they asked. */
+    void startWaitingTransfers();
+
+    int _parallelDownloads = SyncOptions::defaultParallelTransfers;
+    int _parallelUploads = SyncOptions::defaultParallelTransfers;
+    QHash<const PropagateItemJob *, SyncFileItem::Direction> _transferPlaces; // the files transferring now
+    std::deque<WaitingTransfer> _waitingDownloads;
+    std::deque<WaitingTransfer> _waitingUploads;
 
     QSet<QString> &_bulkUploadBlackList;
 

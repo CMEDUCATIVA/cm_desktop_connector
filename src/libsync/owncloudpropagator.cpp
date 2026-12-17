@@ -39,6 +39,7 @@
 #include <QStack>
 #include <QTimer>
 #include <QTimerEvent>
+#include <algorithm>
 #include <qmath.h>
 #include <ranges>
 
@@ -80,13 +81,11 @@ OwncloudPropagator::~OwncloudPropagator() = default;
 
 int OwncloudPropagator::maximumActiveTransferJob()
 {
-    if (_downloadLimit != 0
-        || _uploadLimit != 0
-        || !_syncOptions._parallelNetworkJobs) {
-        // disable parallelism when there is a network limit.
+    if (!_syncOptions._parallelNetworkJobs) {
         return 1;
     }
-    return qMin(3, qCeil(_syncOptions._parallelNetworkJobs / 2.));
+    // Each direction keeps to its own count (takeTransferPlace()); a speed limit is shared among the files.
+    return _parallelDownloads + _parallelUploads;
 }
 
 /* The maximum number of active jobs in parallel  */
@@ -95,7 +94,84 @@ int OwncloudPropagator::hardMaximumActiveJob()
     if (!_syncOptions._parallelNetworkJobs) {
         return 1;
     }
-    return _syncOptions._parallelNetworkJobs;
+    return qMax(_syncOptions._parallelNetworkJobs, maximumActiveTransferJob());
+}
+
+void OwncloudPropagator::setParallelTransfers(int downloads, int uploads)
+{
+    _parallelDownloads = qBound(1, downloads, SyncOptions::maximumParallelTransfers);
+    _parallelUploads = qBound(1, uploads, SyncOptions::maximumParallelTransfers);
+    startWaitingTransfers();
+    if (_rootJob) {
+        scheduleNextJob();
+    }
+}
+
+int OwncloudPropagator::parallelTransfers(SyncFileItem::Direction direction) const
+{
+    return direction == SyncFileItem::Down ? _parallelDownloads : _parallelUploads;
+}
+
+std::deque<OwncloudPropagator::WaitingTransfer> &OwncloudPropagator::waitingFor(SyncFileItem::Direction direction)
+{
+    return direction == SyncFileItem::Down ? _waitingDownloads : _waitingUploads;
+}
+
+bool OwncloudPropagator::takeTransferPlace(PropagateItemJob *job, SyncFileItem::Direction direction, std::function<void()> resume)
+{
+    if (_transferPlaces.contains(job)) {
+        return true; // its turn came
+    }
+    auto &waiting = waitingFor(direction);
+    const auto taken = static_cast<int>(std::count(_transferPlaces.cbegin(), _transferPlaces.cend(), direction));
+    if (waiting.empty() && taken < parallelTransfers(direction)) {
+        _transferPlaces.insert(job, direction);
+        return true;
+    }
+    waiting.push_back({job, std::move(resume)});
+    return false;
+}
+
+void OwncloudPropagator::releaseTransferPlace(PropagateItemJob *job)
+{
+    for (auto *waiting : {&_waitingDownloads, &_waitingUploads}) {
+        std::erase_if(*waiting, [job](const WaitingTransfer &entry) {
+            return entry.job == job;
+        });
+    }
+    if (_transferPlaces.remove(job)) {
+        startWaitingTransfers();
+    }
+}
+
+int OwncloudPropagator::parallelUploads() const
+{
+    return _syncOptions._parallelNetworkJobs ? _parallelUploads : 1;
+}
+
+int OwncloudPropagator::waitingTransfers() const
+{
+    return static_cast<int>(_waitingDownloads.size() + _waitingUploads.size());
+}
+
+void OwncloudPropagator::startWaitingTransfers()
+{
+    if (_abortRequested) {
+        return;
+    }
+    for (const auto direction : {SyncFileItem::Down, SyncFileItem::Up}) {
+        auto &waiting = waitingFor(direction);
+        while (!waiting.empty() && std::count(_transferPlaces.cbegin(), _transferPlaces.cend(), direction) < parallelTransfers(direction)) {
+            auto next = std::move(waiting.front());
+            waiting.pop_front();
+            if (!next.job) {
+                continue;
+            }
+            _transferPlaces.insert(next.job.data(), direction);
+            // Not from inside the done() of the file that left the place.
+            QTimer::singleShot(0, next.job.data(), std::move(next.resume));
+        }
+    }
 }
 
 PropagateItemJob::~PropagateItemJob()
@@ -105,6 +181,7 @@ PropagateItemJob::~PropagateItemJob()
         // needed. But if a job has a bug or is deleted before the network jobs signal get received,
         // we might risk end up with dangling pointer in the list which may cause crashes.
         p->_activeJobList.removeAll(this);
+        p->releaseTransferPlace(this);
     }
 }
 
@@ -280,6 +357,7 @@ void PropagateItemJob::done(const SyncFileItem::Status statusArg, const QString 
         break;
     }
 
+    propagator()->releaseTransferPlace(this); // the next file waiting in its direction goes
     propagator()->emitItemCompleted(_item, category);
     Q_EMIT finished(_item->_status);
 
@@ -630,7 +708,16 @@ void OwncloudPropagator::startDirectoryPropagation(const SyncFileItemPtr &item,
                                                    QString &removedDirectory,
                                                    const SyncFileItemVector &items)
 {
-    auto directoryPropagationJob = std::make_unique<PropagateDirectory>(this, item);
+    // A folder that leaves this computer because it is no longer chosen (selective sync) is not removed in one go:
+    // what it holds is removed item by item, queued like any other change, so its progress can be followed. The
+    // folder itself goes at the end with the other removed folders, once emptied.
+    const auto leavesThisComputer = item->_instruction == CSYNC_INSTRUCTION_REMOVE && item->_isSelectiveSync && item->_direction == SyncFileItem::Down;
+    auto contents = item;
+    if (leavesThisComputer) {
+        contents = SyncFileItemPtr::create(*item);
+        contents->_instruction = CSYNC_INSTRUCTION_NONE;
+    }
+    auto directoryPropagationJob = std::make_unique<PropagateDirectory>(this, contents);
 
     if (item->_instruction == CSYNC_INSTRUCTION_TYPE_CHANGE
         && item->_direction == SyncFileItem::Up) {
@@ -650,8 +737,13 @@ void OwncloudPropagator::startDirectoryPropagation(const SyncFileItemPtr &item,
     if (item->_instruction == CSYNC_INSTRUCTION_REMOVE) {
         // We do the removal of directories at the end, because there might be moves from
         // these directories that will happen later.
-        directoriesToRemove.prepend(directoryPropagationJob.get());
-        removedDirectory = item->_file + "/";
+        if (leavesThisComputer) {
+            directoriesToRemove.prepend(createJob(item));
+            directories.top().second->appendJob(directoryPropagationJob.get());
+        } else {
+            directoriesToRemove.prepend(directoryPropagationJob.get());
+            removedDirectory = item->_file + "/";
+        }
 
         // We should not update the etag of parent directories of the removed directory
         // since it would be done before the actual remove (issue #1845)
@@ -916,11 +1008,13 @@ void OwncloudPropagator::scheduleNextJobImpl()
 
     _jobScheduled = false;
 
-    if (_activeJobList.count() < maximumActiveTransferJob()) {
+    // The files waiting their turn to transfer count as running: otherwise every file would start and wait.
+    const auto busy = _activeJobList.count() + waitingTransfers();
+    if (busy < maximumActiveTransferJob()) {
         if (_rootJob->scheduleSelfOrChild()) {
             scheduleNextJob();
         }
-    } else if (_activeJobList.count() < hardMaximumActiveJob()) {
+    } else if (busy < hardMaximumActiveJob()) {
         int likelyFinishedQuicklyCount = 0;
         // NOTE: Only counts the first 3 jobs! Then for each
         // one that is likely finished quickly, we can launch another one.
@@ -931,7 +1025,7 @@ void OwncloudPropagator::scheduleNextJobImpl()
                 likelyFinishedQuicklyCount++;
             }
         }
-        if (_activeJobList.count() < maximumActiveTransferJob() + likelyFinishedQuicklyCount) {
+        if (busy < maximumActiveTransferJob() + likelyFinishedQuicklyCount) {
             qCDebug(lcPropagator) << "Can pump in another request! activeJobs =" << _activeJobList.count();
             if (_rootJob->scheduleSelfOrChild()) {
                 scheduleNextJob();

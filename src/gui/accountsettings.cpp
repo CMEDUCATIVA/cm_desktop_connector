@@ -28,10 +28,10 @@
 #include "folderwizard.h"
 #include "guiutility.h"
 #include "ignorelisttablewidget.h"
+#include "mainwindow/mainwindowutils.h"
 #include "networkjobs.h"
 #include "networksettings.h"
 #include "owncloudsetupwizard.h"
-#include "projectssettings.h"
 #include "syncresult.h"
 #include "systray.h"
 #include "theme.h"
@@ -2281,16 +2281,16 @@ void AccountSettings::setupComputerFolderPanel()
             state = tr("✓ Up to date");
         }
         if (*downloaded >= 0 && *inCde >= 0) {
-            state += tr(" · %1 downloaded of %2 of your projects").arg(ProjectsSettings::sizeText(*downloaded), ProjectsSettings::sizeText(*inCde));
+            state += tr(" · %1 downloaded of %2 of your projects").arg(MainWindowUtils::sizeText(*downloaded), MainWindowUtils::sizeText(*inCde));
         } else if (*downloaded >= 0) {
-            state += tr(" · %1 downloaded").arg(ProjectsSettings::sizeText(*downloaded));
+            state += tr(" · %1 downloaded").arg(MainWindowUtils::sizeText(*downloaded));
         }
         stateLabel->setText(state);
     };
     const auto measure = [=]() {
         if (auto *folder = folderOf()) {
-            ProjectsSettings::localSizes(panel, folder->path(), {QString()}, [=](const QHash<QString, qint64> &sizes) {
-                *downloaded = sizes.value(QString());
+            MainWindowUtils::scanFolders(panel, folder->path(), {QString()}, [=](const QHash<QString, MainWindowUtils::LocalUsage> &usage) {
+                *downloaded = usage.value(QString()).bytes;
                 refresh();
             });
         }

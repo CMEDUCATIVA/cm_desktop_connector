@@ -175,6 +175,8 @@ private:
     /// processFile helper for common final processing
     void processFileFinalize(const SyncFileItemPtr &item, PathTuple, bool recurse, QueryMode recurseQueryLocal, QueryMode recurseQueryServer);
 
+    /// Whether a folder on demand is to be kept on this computer, so the discovery makes it a normal folder and goes into it
+    [[nodiscard]] bool isVirtualFolderKeptOnThisComputer(const SyncFileItem &item, const PathTuple &path) const;
 
     /** Checks the permission for this item, if needed, change the item to a restoration item.
      * @return false indicate that this is an error and if it is a directory, one should not recurse

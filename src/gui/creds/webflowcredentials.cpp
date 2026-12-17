@@ -5,14 +5,15 @@
 
 #include "webflowcredentials.h"
 
-#include "creds/httpcredentials.h"
-#include "creds/keychainchunk.h"
 #include "accessmanager.h"
 #include "account.h"
 #include "configfile.h"
+#include "creds/credentialsprompt.h"
+#include "creds/httpcredentials.h"
+#include "creds/keychainchunk.h"
+#include "networkjobs.h"
 #include "theme.h"
 #include "wizard/browserreauthwindow.h"
-#include "networkjobs.h"
 
 #include <QAuthenticator>
 #include <QNetworkAccessManager>
@@ -147,6 +148,11 @@ void WebFlowCredentials::askFromUser() {
         return;
     }
 
+    // CM Desktop Connector asks in the body of its main window when it can.
+    if (auto *prompt = CredentialsPrompt::current(); prompt && prompt->askBrowserSignIn(_account, this)) {
+        return;
+    }
+
     _reAuthWindow = new BrowserReAuthWindow(_account, this);
 
     QString msg = tr("You have been logged out of your account %1 at %2. Please login again.")
@@ -168,13 +174,25 @@ void WebFlowCredentials::slotAskFromUserCredentialsProvided(const QString &user,
     }
     _reAuthWindow = nullptr;
 
+    setCredentialsFromUser(user, pass);
+}
+
+void WebFlowCredentials::setCredentialsFromUser(const QString &user, const QString &appPassword)
+{
     qCInfo(lcWebFlowCredentials()) << "Obtained a new password";
 
     _user = user;
-    _password = pass;
+    _password = appPassword;
     _ready = true;
     _credentialsValid = true;
     persist();
+    Q_EMIT asked();
+}
+
+void WebFlowCredentials::giveUpAsking()
+{
+    qCDebug(lcWebFlowCredentials()) << "User gave up reauth";
+
     Q_EMIT asked();
 }
 

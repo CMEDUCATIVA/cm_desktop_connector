@@ -17,6 +17,12 @@
 *.dwl
 *.dwl2
 
+# Temporary and backup files written next to a document: generic temporary files,
+# AutoCAD backups (.bak) and AutoCAD autosaves (.sv$). They do not belong in the CDE.
+*.tmp
+*.bak
+*.sv$
+
 # Affinity by Canva lock files (~lock~ suffix) created when opening a document.
 # e.g., Screenshot.afphoto~lock~ guards Screenshot.afphoto.
 *~lock~

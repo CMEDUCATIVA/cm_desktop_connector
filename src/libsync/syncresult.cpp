@@ -154,6 +154,10 @@ void SyncResult::processCompletedItem(const SyncFileItemPtr &item)
                 }
                 break;
             case CSYNC_INSTRUCTION_REMOVE:
+                // Left this computer because its folder is no longer chosen: still in the server, not deleted.
+                if (item->_isSelectiveSync) {
+                    break;
+                }
                 _numRemovedItems++;
                 if (!_firstItemDeleted) {
                     _firstItemDeleted = item;

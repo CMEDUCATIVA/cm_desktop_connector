@@ -6,9 +6,11 @@
 #include "urischemehandler.h"
 
 #include "accountmanager.h"
+#include "application.h"
 #include "config.h"
 #include "configfile.h"
 #include "editlocallymanager.h"
+#include "owncloudgui.h"
 #include "owncloudsetupwizard.h"
 #include "systray.h"
 #include "theme.h"
@@ -193,7 +195,12 @@ bool UriSchemeHandler::handleUri(const QUrl &url)
             return false;
         }
 #endif
-        OwncloudSetupWizard::runWizardForLoginFlow(qApp, SLOT(slotownCloudWizardDone(int)), parsedUri.serverUrl);
+        if (auto *app = qobject_cast<Application *>(qApp); app && app->gui()) {
+            // CM Desktop Connector (UI-87): in the «New account» tab of the main window.
+            app->gui()->slotNewAccountWizardForLoginFlow(parsedUri.serverUrl);
+        } else {
+            OwncloudSetupWizard::runWizardForLoginFlow(qApp, SLOT(slotownCloudWizardDone(int)), parsedUri.serverUrl);
+        }
         return true;
     case Action::Invalid:
         qCWarning(lcUriSchemeHandler) << "Could not handle URI scheme request:" << parsedUri.error;

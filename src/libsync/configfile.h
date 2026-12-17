@@ -160,6 +160,11 @@ public:
     [[nodiscard]] int downloadLimit() const;
     void setUploadLimit(int kbytes);
     void setDownloadLimit(int kbytes);
+    /** How many files download, and how many upload, at the same time: from 1 to SyncOptions::maximumParallelTransfers. */
+    [[nodiscard]] int parallelDownloads() const;
+    [[nodiscard]] int parallelUploads() const;
+    void setParallelDownloads(int files);
+    void setParallelUploads(int files);
     /** [checked, size in MB] **/
     [[nodiscard]] QPair<bool, qint64> newBigFolderSizeLimit() const;
     void setNewBigFolderSizeLimit(bool isChecked, qint64 mbytes);
@@ -309,6 +314,12 @@ public:
     /// Add the system and user exclude file path to the ExcludedFiles instance.
     static void setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles);
 
+    /**
+     * The same with the three lists given. In a branded client the system list replaces the user's copy,
+     * so patterns added by a new version apply to an existing installation too.
+     */
+    static void setupExcludeFilePaths(ExcludedFiles &excludedFiles, const QString &systemList, const QString &userList, const QString &legacyList);
+
     /// File Provider Domain UUID to Account ID mapping
 
     /**
@@ -364,6 +375,8 @@ public:
     static constexpr char useDownloadLimitC[] = "BWLimit/useDownloadLimit";
     static constexpr char uploadLimitC[] = "BWLimit/uploadLimit";
     static constexpr char downloadLimitC[] = "BWLimit/downloadLimit";
+    static constexpr char parallelDownloadsC[] = "Transfers/parallelDownloads";
+    static constexpr char parallelUploadsC[] = "Transfers/parallelUploads";
 
 protected:
     void storeData(const QString &group, const QString &key, const QVariant &value);

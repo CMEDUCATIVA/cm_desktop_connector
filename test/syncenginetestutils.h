@@ -723,7 +723,7 @@ inline const FileInfo *findConflict(FileInfo &dir, const QString &filename)
     if (!parentDir) {
         return nullptr;
     }
-    QString start = info.baseName() + " (conflicted copy";
+    QString start = info.baseName() + " (copia en conflicto";
     for (const auto &item : parentDir->children) {
         if (item.name.startsWith(start)) {
             return &item;

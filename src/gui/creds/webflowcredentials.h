@@ -54,6 +54,11 @@ public:
     void fetchFromKeychain(const QString &appName = {}) override;
     void askFromUser() override;
 
+    /** The answer of a CredentialsPrompt to askFromUser(): the user and app password the login flow gave. */
+    void setCredentialsFromUser(const QString &user, const QString &appPassword);
+    /** The answer of a CredentialsPrompt to askFromUser() when the user gave up: the account stays logged out. */
+    void giveUpAsking();
+
     bool stillValid(QNetworkReply *reply) override;
     void persist() override;
     void invalidateToken() override;

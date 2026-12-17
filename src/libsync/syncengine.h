@@ -136,6 +136,8 @@ public Q_SLOTS:
     void abort();
 
     void setNetworkLimits(int upload, int download);
+    /** How many files download, and how many upload, at the same time; a running sync follows it at once. */
+    void setParallelTransfers(int downloads, int uploads);
     void setSyncOptions(const OCC::SyncOptions &options) { _syncOptions = options; }
     void setIgnoreHiddenFiles(bool ignore) { _ignore_hidden_files = ignore; }
 
@@ -383,6 +385,8 @@ private:
 
     int _uploadLimit = 0;
     int _downloadLimit = 0;
+    int _parallelDownloads = SyncOptions::defaultParallelTransfers;
+    int _parallelUploads = SyncOptions::defaultParallelTransfers;
     SyncOptions _syncOptions;
 
     AnotherSyncNeeded _anotherSyncNeeded = NoFollowUpSync;

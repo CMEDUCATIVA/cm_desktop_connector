@@ -7,9 +7,10 @@
 #ifndef OWNCLOUDGUI_H
 #define OWNCLOUDGUI_H
 
-#include "systray.h"
 #include "connectionvalidator.h"
+#include "creds/credentialsprompt.h"
 #include "progressdispatcher.h"
+#include "systray.h"
 
 #include <QObject>
 #include <QPointer>
@@ -26,6 +27,7 @@ namespace OCC {
 class Folder;
 
 class SettingsDialog;
+class MainWindow;
 class ShareDialog;
 class Application;
 class LogBrowser;
@@ -40,11 +42,16 @@ enum class ShareDialogStartPage {
  * @brief The ownCloudGui class
  * @ingroup gui
  */
-class ownCloudGui : public QObject
+class ownCloudGui : public QObject, public CredentialsPrompt
 {
     Q_OBJECT
 public:
     explicit ownCloudGui(Application *parent = nullptr);
+    ~ownCloudGui() override;
+
+    // CM Desktop Connector: the credentials of an account are asked in the body of the main window (UI-87).
+    bool askPassword(Account *account, HttpCredentialsGui *credentials) override;
+    bool askBrowserSignIn(Account *account, WebFlowCredentials *credentials) override;
 
     bool checkAccountExists(bool openSettings);
 
@@ -73,6 +80,7 @@ public Q_SLOTS:
     void slotShowGuiMessage(const QString &title, const QString &message);
     void slotShowSettings();
     void slotShowProjectsSettings();
+    void slotShowMainWindow(); // the main window (UI-87): double click on the icon, «Open CM Desktop Connector»
 #ifdef Q_OS_MACOS
     void slotShowSettingsForSandboxReapproval();
 #endif
@@ -134,6 +142,8 @@ public Q_SLOTS:
     void slotCopyInternalLinkFromFileProvider(const QString &fileId, const QString &remoteItemPath, const QString &fileProviderDomainIdentifier);
 #endif
     void slotNewAccountWizard();
+    /** The account wizard for the login flow of @p serverUrl (a login link), in the main window like any other. */
+    void slotNewAccountWizardForLoginFlow(const QUrl &serverUrl);
 
 private Q_SLOTS:
     void slotLogin();
@@ -142,6 +152,7 @@ private Q_SLOTS:
 private:
     QPointer<Systray> _tray;
     QPointer<SettingsDialog> _settingsDialog;
+    QPointer<MainWindow> _mainWindow;
     QPointer<LogBrowser> _logBrowser;
 
 #ifdef WITH_LIBCLOUDPROVIDERS

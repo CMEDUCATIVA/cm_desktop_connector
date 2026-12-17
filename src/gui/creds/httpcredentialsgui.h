@@ -31,6 +31,11 @@ public:
 
     void askFromUser() override;
 
+    /** The answer of a CredentialsPrompt to askFromUser(): the password the user typed. */
+    void setPasswordFromUser(const QString &password);
+    /** The answer of a CredentialsPrompt to askFromUser() when the user gave up: the account stays logged out. */
+    void giveUpAsking();
+
     static QString requestAppPasswordText(const Account *account);
 private Q_SLOTS:
     void showDialog();

@@ -11,6 +11,7 @@
 
 #include <QLineEdit>
 #include <QRadioButton>
+#include <QSpinBox>
 #include <QWidget>
 
 #include "account.h"
@@ -22,6 +23,7 @@
 #include "testhelper.h"
 
 #include "networksettings.h"
+#include "syncoptions.h"
 
 using namespace OCC;
 using namespace Qt::StringLiterals;
@@ -157,6 +159,43 @@ private Q_SLOTS:
         QVERIFY(systemProxyRadioButton->isChecked());
         QVERIFY(!manualProxyRadioButton->isChecked());
         QVERIFY(hostLineEdit->text().isEmpty());
+    }
+
+    // «Files at the same time»: it shows what is saved, saves what is changed, and keeps to 1…maximum.
+    void testFilesAtTheSameTimeAreSavedApartFromTheSpeed()
+    {
+        ConfigFile cfg;
+        cfg.setParallelDownloads(2);
+        cfg.setParallelUploads(4);
+        auto account = Account::create();
+        account->setUrl(QUrl(u"https://example.com"_s));
+        account->setCredentials(new FakeCredentials{new FakeQNAM({})});
+
+        NetworkSettings settings(account);
+
+        auto *downloads = settings.findChild<QSpinBox *>(u"parallelDownloadsSpinBox"_s);
+        auto *uploads = settings.findChild<QSpinBox *>(u"parallelUploadsSpinBox"_s);
+        QVERIFY(downloads && uploads);
+        QCOMPARE(downloads->value(), 2);
+        QCOMPARE(uploads->value(), 4);
+        QCOMPARE(downloads->minimum(), 1);
+        QCOMPARE(downloads->maximum(), SyncOptions::maximumParallelTransfers);
+
+        downloads->setValue(1);
+        uploads->setValue(SyncOptions::maximumParallelTransfers + 1); // the box keeps to its maximum
+        QCOMPARE(ConfigFile().parallelDownloads(), 1);
+        QCOMPARE(ConfigFile().parallelUploads(), SyncOptions::maximumParallelTransfers);
+        // The speed limits are left as they were.
+        QCOMPARE(account->downloadLimitSetting(), Account::AccountNetworkTransferLimitSetting::NoLimit);
+
+        // Out of range in the file: read back within range.
+        {
+            QSettings file(cfg.configFile(), QSettings::IniFormat);
+            file.setValue(QString::fromLatin1(ConfigFile::parallelDownloadsC), 0);
+            file.setValue(QString::fromLatin1(ConfigFile::parallelUploadsC), SyncOptions::maximumParallelTransfers + 1);
+        }
+        QCOMPARE(ConfigFile().parallelDownloads(), 1);
+        QCOMPARE(ConfigFile().parallelUploads(), SyncOptions::maximumParallelTransfers);
     }
 };
 

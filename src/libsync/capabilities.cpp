@@ -394,7 +394,9 @@ bool Capabilities::uploadConflictFiles() const
         return envValue != 0;
     }
 
-    return _capabilities[QStringLiteral("uploadConflictFiles")].toBool();
+    // CM Desktop Connector: always, so both sides keep both versions of a file changed in both places and the person
+    // chooses in the CDE. The server does not announce the capability; Nextcloud would keep the copy on this computer.
+    return true;
 }
 
 bool Capabilities::groupFoldersAvailable() const

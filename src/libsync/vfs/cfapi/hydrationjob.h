@@ -75,12 +75,15 @@ public:
 
 Q_SIGNALS:
     void finished(HydrationJob *job);
+    /// What arrived of the file so far: @p received of @p total bytes (the size in the journal if the server gives none)
+    void progress(OCC::HydrationJob *job, qint64 received, qint64 total);
 
 private Q_SLOTS:
     void slotFetchMetadataJobFinished(int statusCode, const QString &message);
 
 private:
     void emitFinished(Status status);
+    void followProgress();
 
     void onNewConnection();
     void onCancellationServerNewConnection();

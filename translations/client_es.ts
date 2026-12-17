@@ -4713,6 +4713,18 @@ Nótese que usar cualquier opción de recolección de registros a través de lí
         <source>SOCKS5 proxy</source>
         <translation>Proxy SOCKS5</translation>
     </message>
+    <message>
+        <source>Files at the same time</source>
+        <translation>Archivos a la vez</translation>
+    </message>
+    <message>
+        <source>Downloads</source>
+        <translation>Descargas</translation>
+    </message>
+    <message>
+        <source>Uploads</source>
+        <translation>Subidas</translation>
+    </message>
 </context>
 <context>
     <name>OCC::OCUpdater</name>
@@ -5668,6 +5680,10 @@ Nótese que usar cualquier opción de recolección de registros a través de lí
         <extracomment>Name of the account settings entry shown when only one account is allowed.</extracomment>
         <translation>Cuenta</translation>
     </message>
+    <message>
+        <source>Projects</source>
+        <translation>Proyectos</translation>
+    </message>
 </context>
 <context>
     <name>OCC::ShareManager</name>
@@ -6376,6 +6392,14 @@ El servidor respondió con el error: %2</translation>
     <message>
         <location filename="../src/gui/trayaccountpopup_qt.cpp" line="923"/>
         <source>Quit</source>
+        <translation>Salir</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Abrir %1</translation>
+    </message>
+    <message>
+        <source>Exit</source>
         <translation>Salir</translation>
     </message>
 </context>
@@ -8976,6 +9000,1243 @@ Se trata de un modo nuevo y experimental. Si decides utilizarlo, te agradecería
         <location filename="../src/gui/projectssettings.cpp" line="1"/>
         <source>«%1»: each file is downloaded when you open it.</source>
         <translation>«%1»: cada archivo se baja al abrirlo.</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::AccountPanel</name>
+    <message>
+        <source>Account</source>
+        <translation>Cuenta</translation>
+    </message>
+    <message>
+        <source>No account</source>
+        <translation>Sin cuenta</translation>
+    </message>
+    <message>
+        <source>+ Add account…</source>
+        <translation>+ Añadir cuenta…</translation>
+    </message>
+    <message>
+        <source>Go to the folder</source>
+        <translation>Ir a la carpeta</translation>
+    </message>
+    <message>
+        <source>Open the CDE</source>
+        <translation>Abrir el CDE</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Cerrar sesión</translation>
+    </message>
+    <message>
+        <source>Logged out</source>
+        <translation>Sesión cerrada</translation>
+    </message>
+    <message>
+        <source>New account</source>
+        <translation>Nueva cuenta</translation>
+    </message>
+    <message>
+        <source>Log out of %1?</source>
+        <translation>¿Cerrar la sesión de %1?</translation>
+    </message>
+    <message>
+        <source>The account is removed from this computer with its choice of projects. The files already downloaded stay in the folder.</source>
+        <translation>La cuenta se quita de este equipo con su selección de proyectos. Los archivos ya descargados se quedan en la carpeta.</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::MainTabs</name>
+    <message>
+        <source>Close %1</source>
+        <translation>Cerrar %1</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::MainWindow</name>
+    <message>
+        <source>&amp;File</source>
+        <translation>&amp;Archivo</translation>
+    </message>
+    <message>
+        <source>&amp;Sync</source>
+        <translation>&amp;Sincronización</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Ver</translation>
+    </message>
+    <message>
+        <source>&amp;Options</source>
+        <translation>&amp;Opciones</translation>
+    </message>
+    <message>
+        <source>&amp;Help</source>
+        <translation>A&amp;yuda</translation>
+    </message>
+    <message>
+        <source>Go to the folder</source>
+        <translation>Ir a la carpeta</translation>
+    </message>
+    <message>
+        <source>Open the CDE in the browser</source>
+        <translation>Abrir el CDE en el navegador</translation>
+    </message>
+    <message>
+        <source>Add account…</source>
+        <translation>Añadir cuenta…</translation>
+    </message>
+    <message>
+        <source>Exit</source>
+        <translation>Salir</translation>
+    </message>
+    <message>
+        <source>Sync now</source>
+        <translation>Sincronizar ahora</translation>
+    </message>
+    <message>
+        <source>Pause sync</source>
+        <translation>Pausar la sincronización</translation>
+    </message>
+    <message>
+        <source>Recent activity</source>
+        <translation>Actividad reciente</translation>
+    </message>
+    <message>
+        <source>Projects</source>
+        <translation>Proyectos</translation>
+    </message>
+    <message>
+        <source>General</source>
+        <translation>General</translation>
+    </message>
+    <message>
+        <source>Network and proxy</source>
+        <translation>Red y proxy</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Avanzado</translation>
+    </message>
+    <message>
+        <source>Show the program log</source>
+        <translation>Ver el registro del programa</translation>
+    </message>
+    <message>
+        <source>About %1</source>
+        <translation>Acerca de %1</translation>
+    </message>
+    <message>
+        <source>Changes are saved right away</source>
+        <translation>Los cambios se guardan al momento</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n project(s) visible</source>
+        <translation>
+            <numerusform>%n proyecto visible</numerusform>
+            <numerusform>%n proyectos visibles</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s)</source>
+        <translation>
+            <numerusform>%n archivo</numerusform>
+            <numerusform>%n archivos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Project contents</source>
+        <translation>Contenido del proyecto</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n item(s) in the project</source>
+        <translation>
+            <numerusform>%n elemento en el proyecto</numerusform>
+            <numerusform>%n elementos en el proyecto</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>New account</source>
+        <translation>Nueva cuenta</translation>
+    </message>
+    <message>
+        <source>Cancel the new account</source>
+        <translation>Cancelar la cuenta nueva</translation>
+    </message>
+    <message>
+        <source>Logged out of %1</source>
+        <translation>Sesión cerrada en %1</translation>
+    </message>
+    <message>
+        <source>Minimize</source>
+        <translation>Minimizar</translation>
+    </message>
+    <message>
+        <source>Log out</source>
+        <translation>Cerrar sesión</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::StatsPanel</name>
+    <message>
+        <source>Disk %1</source>
+        <translation>Disco %1</translation>
+    </message>
+    <message>
+        <source>Downloaded files</source>
+        <translation>Archivos descargados</translation>
+    </message>
+    <message>
+        <source>My projects</source>
+        <translation>Mis proyectos</translation>
+    </message>
+    <message>
+        <source>Little space left</source>
+        <translation>Queda poco espacio</translation>
+    </message>
+    <message>
+        <source>CM Desktop Connector: %1</source>
+        <translation>CM Desktop Connector: %1</translation>
+    </message>
+    <message>
+        <source>CM Desktop Connector %1</source>
+        <translation>CM Desktop Connector %1</translation>
+    </message>
+    <message>
+        <source>Other programs: %1</source>
+        <translation>Otros programas: %1</translation>
+    </message>
+    <message>
+        <source>other programs</source>
+        <translation>otros programas</translation>
+    </message>
+    <message>
+        <source>free</source>
+        <translation>libre</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; of %2</source>
+        <comment>%1 downloaded bytes of %2 bytes in the CDE</comment>
+        <translation>&lt;b&gt;%1&lt;/b&gt; de %2</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; of %2</source>
+        <comment>%1 chosen projects of %2 projects in the CDE</comment>
+        <translation>&lt;b&gt;%1&lt;/b&gt; de %2</translation>
+    </message>
+    <message>
+        <source>On this computer: %1</source>
+        <translation>En este equipo: %1</translation>
+    </message>
+    <message>
+        <source>Only in the cloud: %1</source>
+        <translation>Solo en la nube: %1</translation>
+    </message>
+    <message>
+        <source>on this computer %1</source>
+        <translation>en este equipo %1</translation>
+    </message>
+    <message>
+        <source>only in the cloud %1</source>
+        <translation>solo en la nube %1</translation>
+    </message>
+    <message>
+        <source>up to date</source>
+        <translation>al día</translation>
+    </message>
+    <message>
+        <source>syncing</source>
+        <translation>sincronizando</translation>
+    </message>
+    <message>
+        <source>with errors</source>
+        <translation>con errores</translation>
+    </message>
+    <message>
+        <source>paused</source>
+        <translation>en pausa</translation>
+    </message>
+    <message>
+        <source>&lt;b style=&quot;color:%1&quot;&gt;%2&lt;/b&gt; free of %3</source>
+        <comment>%2 free bytes, %3 disk size, e.g. 158 GB free of 477 GB</comment>
+        <translation>&lt;b style=&quot;color:%1&quot;&gt;%2&lt;/b&gt; libres de %3</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::SyncControlPanel</name>
+    <message>
+        <source>Pause (Ctrl+P)</source>
+        <translation>Pausar (Ctrl+P)</translation>
+    </message>
+    <message>
+        <source>Resume (Ctrl+P)</source>
+        <translation>Reanudar (Ctrl+P)</translation>
+    </message>
+    <message>
+        <source>Sync now (F5)</source>
+        <translation>Sincronizar ahora (F5)</translation>
+    </message>
+    <message>
+        <source>Pause for…</source>
+        <translation>Pausar durante…</translation>
+    </message>
+    <message>
+        <source>30 minutes</source>
+        <translation>30 minutos</translation>
+    </message>
+    <message>
+        <source>2 hours</source>
+        <translation>2 horas</translation>
+    </message>
+    <message>
+        <source>8 hours</source>
+        <translation>8 horas</translation>
+    </message>
+    <message>
+        <source>Until tomorrow</source>
+        <translation>Hasta mañana</translation>
+    </message>
+    <message>
+        <source>Resume now</source>
+        <translation>Reanudar ahora</translation>
+    </message>
+    <message>
+        <source>Light mode: limits the speed</source>
+        <translation>Modo ligero: limita la velocidad</translation>
+    </message>
+    <message>
+        <source>light mode</source>
+        <translation>modo ligero</translation>
+    </message>
+    <message>
+        <source>No account</source>
+        <translation>Sin cuenta</translation>
+    </message>
+    <message>
+        <source>No folder yet</source>
+        <translation>Aún no hay carpeta</translation>
+    </message>
+    <message>
+        <source>Up to date</source>
+        <translation>Al día</translation>
+    </message>
+    <message>
+        <source>Syncing</source>
+        <translation>Sincronizando</translation>
+    </message>
+    <message>
+        <source>With errors</source>
+        <translation>Con errores</translation>
+    </message>
+    <message>
+        <source>Paused</source>
+        <translation>En pausa</translation>
+    </message>
+    <message>
+        <source>Checking for changes…</source>
+        <translation>Buscando cambios…</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>%1 min %2 s</source>
+        <translation>%1 min %2 s</translation>
+    </message>
+    <message>
+        <source>Last sync: %1</source>
+        <translation>Última sinc.: %1</translation>
+    </message>
+    <message>
+        <source>Resumes %1</source>
+        <translation>Se reanuda %1</translation>
+    </message>
+    <message>
+        <source>%1/s · %2 left</source>
+        <translation>%1/s · quedan %2</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) with errors · &lt;a href=&quot;errors&quot;&gt;Show&lt;/a&gt;</source>
+        <translation>
+            <numerusform>%n archivo con errores · &lt;a href=&quot;errors&quot;&gt;Mostrar&lt;/a&gt;</numerusform>
+            <numerusform>%n archivos con errores · &lt;a href=&quot;errors&quot;&gt;Mostrar&lt;/a&gt;</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not synced because of the name</source>
+        <translation>
+            <numerusform>%n sin sincronizar por su nombre</numerusform>
+            <numerusform>%n sin sincronizar por su nombre</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rename them in the CDE to sync them:</source>
+        <translation>Cámbiales el nombre en el CDE para que se sincronicen:</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Apply the checked projects and sync (F5)</source>
+        <translation>Aplicar los proyectos marcados y sincronizar (F5)</translation>
+    </message>
+    <message>
+        <source>Logged out</source>
+        <translation>Sesión cerrada</translation>
+    </message>
+    <message>
+        <source>Waiting for the list of projects of the CDE</source>
+        <translation>Esperando la lista de proyectos del CDE</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::MainWindowUtils</name>
+    <message>
+        <source>today %1</source>
+        <translation>hoy %1</translation>
+    </message>
+    <message>
+        <source>tomorrow %1</source>
+        <translation>mañana %1</translation>
+    </message>
+    <message>
+        <source>yesterday %1</source>
+        <translation>ayer %1</translation>
+    </message>
+    <message>
+        <source>Show the password</source>
+        <translation>Mostrar la contraseña</translation>
+    </message>
+    <message>
+        <source>Hide the password</source>
+        <translation>Ocultar la contraseña</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectsModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Synced</source>
+        <translation>Sincronizado</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamaño</translation>
+    </message>
+    <message>
+        <source>On this computer</source>
+        <translation>En el equipo</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Pendiente</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Does not sync</source>
+        <translation>No sincroniza</translation>
+    </message>
+    <message>
+        <source>Not in your folder</source>
+        <translation>No está en tu carpeta</translation>
+    </message>
+    <message>
+        <source>Up to date</source>
+        <translation>Al día</translation>
+    </message>
+    <message>
+        <source>Syncing</source>
+        <translation>Sincronizando</translation>
+    </message>
+    <message>
+        <source>Paused</source>
+        <translation>En pausa</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) with errors</source>
+        <translation>
+            <numerusform>%n archivo con errores</numerusform>
+            <numerusform>%n archivos con errores</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n not synced</source>
+        <translation>
+            <numerusform>%n sin sincronizar</numerusform>
+            <numerusform>%n sin sincronizar</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n file(s) or folder(s) not synced: the name is not valid on this computer or in the CDE. Rename them in the CDE.</source>
+        <translation>
+            <numerusform>%n archivo o carpeta sin sincronizar: su nombre no es válido en este equipo o en el CDE. Cámbiale el nombre en el CDE.</numerusform>
+            <numerusform>%n archivos o carpetas sin sincronizar: su nombre no es válido en este equipo o en el CDE. Cámbiales el nombre en el CDE.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Syncing %1 %</source>
+        <translation>Sincronizando %1 %</translation>
+    </message>
+    <message>
+        <source>With errors</source>
+        <translation>Con errores</translation>
+    </message>
+    <message>
+        <source>No.</source>
+        <translation>N.º</translation>
+    </message>
+    <message>
+        <source>It is being added to your folder</source>
+        <translation>Se está añadiendo a tu carpeta</translation>
+    </message>
+    <message>
+        <source>It is being removed from your folder</source>
+        <translation>Se está quitando de tu carpeta</translation>
+    </message>
+    <message>
+        <source>Synced 100 %</source>
+        <translation>Sincronizado 100 %</translation>
+    </message>
+    <message>
+        <source>Removing…</source>
+        <translation>Quitando…</translation>
+    </message>
+    <message>
+        <source>Removing %1 %</source>
+        <translation>Quitando %1 %</translation>
+    </message>
+    <message>
+        <source>It is leaving your folder</source>
+        <translation>Está saliendo de tu carpeta</translation>
+    </message>
+    <message>
+        <source>Adding… %1 s</source>
+        <translation>Añadiendo… %1 s</translation>
+    </message>
+    <message>
+        <source>Removing… %1 s</source>
+        <translation>Quitando… %1 s</translation>
+    </message>
+    <message numerus="yes">
+        <source>Exploring… %n found</source>
+        <translation>
+            <numerusform>Explorando… %n encontrado</numerusform>
+            <numerusform>Explorando… %n encontrados</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Exploring…</source>
+        <translation>Explorando…</translation>
+    </message>
+    <message>
+        <source>Waiting for the sync…</source>
+        <translation>Esperando a la sincronización…</translation>
+    </message>
+    <message>
+        <source>Checking…</source>
+        <translation>Comprobando…</translation>
+    </message>
+    <message>
+        <source>Checking %1 %</source>
+        <translation>Comprobando %1 %</translation>
+    </message>
+    <message>
+        <source>Checking for changes since the last sync</source>
+        <translation>Comprobando si hay cambios desde la última sincronización</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectsTab</name>
+    <message>
+        <source>Search project</source>
+        <translation>Buscar proyecto</translation>
+    </message>
+    <message>
+        <source>All projects</source>
+        <translation>Todos los proyectos</translation>
+    </message>
+    <message>
+        <source>In my folder</source>
+        <translation>En mi carpeta</translation>
+    </message>
+    <message>
+        <source>With changes to sync</source>
+        <translation>Con cambios por sincronizar</translation>
+    </message>
+    <message>
+        <source>Downloaded on this computer</source>
+        <translation>Descargados en este equipo</translation>
+    </message>
+    <message>
+        <source>Select all</source>
+        <translation>Seleccionar todo</translation>
+    </message>
+    <message>
+        <source>Clear all</source>
+        <translation>Quitar todo</translation>
+    </message>
+    <message>
+        <source>Connect an account first.</source>
+        <translation>Primero conecta una cuenta.</translation>
+    </message>
+    <message>
+        <source>Loading the projects from the CDE…</source>
+        <translation>Cargando los proyectos del CDE…</translation>
+    </message>
+    <message>
+        <source>Check the %1 projects of the list? They will all appear in your folder (they take no space until you open them).</source>
+        <translation>¿Marcar los %1 proyectos de la lista? Aparecerán todos en tu carpeta (no ocupan espacio hasta que los abras).</translation>
+    </message>
+    <message>
+        <source>Uncheck the %1 projects of the list? They disappear from your folder (they stay in the CDE).</source>
+        <translation>¿Desmarcar los %1 proyectos de la lista? Desaparecen de tu carpeta (siguen en el CDE).</translation>
+    </message>
+    <message>
+        <source>Applying the choice…</source>
+        <translation>Aplicando la elección…</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n project(s) in your folder: syncing.</source>
+        <translation>
+            <numerusform>%n proyecto en tu carpeta: sincronizando.</numerusform>
+            <numerusform>%n proyectos en tu carpeta: sincronizando.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Updating the list from the CDE…</source>
+        <translation>Actualizando la lista desde el CDE…</translation>
+    </message>
+    <message numerus="yes">
+        <source>no answer in %n second(s)</source>
+        <translation>
+            <numerusform>sin respuesta en %n segundo</numerusform>
+            <numerusform>sin respuesta en %n segundos</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Could not update the list from the CDE (%1); this is the last one received.</source>
+        <translation>No se pudo actualizar la lista desde el CDE (%1); se muestra la última recibida.</translation>
+    </message>
+    <message>
+        <source>Could not load the projects from the CDE (%1).</source>
+        <translation>No se pudieron cargar los proyectos del CDE (%1).</translation>
+    </message>
+    <message>
+        <source>%1 (%2 s)</source>
+        <translation>%1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Reintentar</translation>
+    </message>
+    <message>
+        <source>Could not load the projects from the CDE (%1). Try again later.</source>
+        <translation>No se pudieron cargar los proyectos del CDE (%1). Inténtalo más tarde.</translation>
+    </message>
+    <message>
+        <source>Check the projects you want on this computer: they start syncing right away.</source>
+        <translation>Marca los proyectos que quieres en este equipo: empiezan a sincronizarse al momento.</translation>
+    </message>
+    <message>
+        <source>Could not save the choice (%1); the checks are not applied yet.</source>
+        <translation>No se pudo guardar la elección (%1); las marcas aún no se han aplicado.</translation>
+    </message>
+    <message>
+        <source>Could not save the choice (%1). Nothing changed.</source>
+        <translation>No se pudo guardar la elección (%1). No cambió nada.</translation>
+    </message>
+    <message>
+        <source>Connecting to the CDE to ask for the list of projects…</source>
+        <translation>Conectando con el CDE para pedir la lista de proyectos…</translation>
+    </message>
+    <message>
+        <source>Updating the list of projects to choose from: waiting for the CDE to answer…</source>
+        <translation>Actualizando la lista de proyectos para elegir: esperando la respuesta del CDE…</translation>
+    </message>
+    <message>
+        <source>Asking the CDE for the list of projects to choose from: waiting for its answer…</source>
+        <translation>Pidiendo al CDE la lista de proyectos para elegir: esperando su respuesta…</translation>
+    </message>
+    <message>
+        <source>Receiving the list of projects from the CDE: %1</source>
+        <translation>Recibiendo la lista de proyectos del CDE: %1</translation>
+    </message>
+    <message>
+        <source>the connection with the CDE was restarted</source>
+        <translation>la conexión con el CDE se reinició</translation>
+    </message>
+    <message>
+        <source>The CDE does not answer yet (%1): the list of projects is asked for as soon as it connects.</source>
+        <translation>El CDE aún no responde (%1): la lista de proyectos se pedirá en cuanto conecte.</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectDetailPanel</name>
+    <message>
+        <source>Select a project</source>
+        <translation>Selecciona un proyecto</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::FileActivityModel</name>
+    <message>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Proyecto</translation>
+    </message>
+    <message>
+        <source>Synced</source>
+        <translation>Sincronizado</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamaño</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Eliminado</translation>
+    </message>
+    <message>
+        <source>Deleted from the folder and from the CDE</source>
+        <translation>Eliminado de la carpeta y del CDE</translation>
+    </message>
+    <message>
+        <source>100 %</source>
+        <translation>100 %</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Completado</translation>
+    </message>
+    <message>
+        <source>%1 %</source>
+        <translation>%1 %</translation>
+    </message>
+    <message>
+        <source>Downloading</source>
+        <translation>Descargando</translation>
+    </message>
+    <message>
+        <source>Uploading</source>
+        <translation>Subiendo</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Could not be completed</source>
+        <translation>No se pudo completar</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>Conflicto</translation>
+    </message>
+    <message>
+        <source>Changed here and in the CDE: both copies were kept</source>
+        <translation>Cambiado aquí y en el CDE: se guardaron las dos copias</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectFilesModel</name>
+    <message>
+        <source>No.</source>
+        <translation>N.º</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nombre</translation>
+    </message>
+    <message>
+        <source>Synced</source>
+        <translation>Sincronizado</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamaño</translation>
+    </message>
+    <message>
+        <source>Modified</source>
+        <translation>Modificado</translation>
+    </message>
+    <message>
+        <source>Does not sync</source>
+        <translation>No sincroniza</translation>
+    </message>
+    <message>
+        <source>Not on this computer</source>
+        <translation>No está en este equipo</translation>
+    </message>
+    <message>
+        <source>Up to date on this computer</source>
+        <translation>Al día en este equipo</translation>
+    </message>
+    <message>
+        <source>Syncing %1 %</source>
+        <translation>Sincronizando %1 %</translation>
+    </message>
+    <message>
+        <source>Pending</source>
+        <translation>Pendiente</translation>
+    </message>
+    <message>
+        <source>Syncing</source>
+        <translation>Sincronizando</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Could not be synced</source>
+        <translation>No se pudo sincronizar</translation>
+    </message>
+    <message>
+        <source>Conflict</source>
+        <translation>Conflicto</translation>
+    </message>
+    <message>
+        <source>Changed here and in the CDE: both copies were kept</source>
+        <translation>Cambiado aquí y en el CDE: se guardaron las dos copias</translation>
+    </message>
+    <message>
+        <source>Up to date; it is in the cloud and downloads when you open it</source>
+        <translation>Al día; está en la nube y se descarga al abrirlo</translation>
+    </message>
+    <message>
+        <source>Up to date and downloaded on this computer</source>
+        <translation>Al día y descargado en este equipo</translation>
+    </message>
+    <message>
+        <source>Downloading %1 %</source>
+        <translation>Descargando %1 %</translation>
+    </message>
+    <message>
+        <source>Downloading</source>
+        <translation>Descargando</translation>
+    </message>
+    <message>
+        <source>Checking for changes since the last sync</source>
+        <translation>Comprobando si hay cambios desde la última sincronización</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Versión</translation>
+    </message>
+    <message>
+        <source>V%1</source>
+        <translation>V%1</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::ProjectFilesTab</name>
+    <message>
+        <source>You cannot see the contents of this project in the CDE.</source>
+        <translation>No puedes ver el contenido de este proyecto en el CDE.</translation>
+    </message>
+    <message>
+        <source>This project does not sync on this computer yet. Check what you want on this computer: it starts syncing at once.</source>
+        <translation>Este proyecto aún no se sincroniza en este equipo. Marca lo que quieras tener en este equipo: empieza a sincronizarse al momento.</translation>
+    </message>
+    <message>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <translation>Archivos</translation>
+    </message>
+    <message>
+        <source>Select a project in «Projects» to see its contents</source>
+        <translation>Selecciona un proyecto en «Proyectos» para ver su contenido</translation>
+    </message>
+    <message>
+        <source>no answer</source>
+        <translation>sin respuesta</translation>
+    </message>
+    <message>
+        <source>Could not read the contents of the project (%1). &lt;a href=&quot;retry&quot;&gt;Retry&lt;/a&gt;</source>
+        <translation>No se pudo leer el contenido del proyecto (%1). &lt;a href=&quot;retry&quot;&gt;Reintentar&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Select a project in «Projects» to see its folders and files.</source>
+        <translation>Selecciona un proyecto en «Proyectos» para ver sus carpetas y archivos.</translation>
+    </message>
+    <message>
+        <source>Connect an account first.</source>
+        <translation>Conecta primero una cuenta.</translation>
+    </message>
+    <message>
+        <source>Loading the contents of the project…</source>
+        <translation>Cargando el contenido del proyecto…</translation>
+    </message>
+    <message>
+        <source>Loading the contents of the project… The CDE has not answered yet: the connection may be busy with the sync in progress.</source>
+        <translation>Cargando el contenido del proyecto… El CDE aún no ha respondido: puede que la conexión esté ocupada con la sincronización en curso.</translation>
+    </message>
+    <message>
+        <source>This project has no files.</source>
+        <translation>Este proyecto no tiene archivos.</translation>
+    </message>
+    <message>
+        <source>This project does not sync on this computer: check it in «Projects» to have it in your folder.</source>
+        <translation>Este proyecto no se sincroniza en este equipo: márcalo en «Proyectos» para tenerlo en tu carpeta.</translation>
+    </message>
+    <message>
+        <source>This project is not in your folder of the CDE: check it in «Projects» to see its folders and files.</source>
+        <translation>Este proyecto no está en tu carpeta del CDE: márcalo en «Proyectos» para ver sus carpetas y archivos.</translation>
+    </message>
+    <message>
+        <source>The CDE is still preparing the folder of this project; its contents appear here when it is ready.</source>
+        <translation>El CDE aún está preparando la carpeta de este proyecto; su contenido aparecerá aquí cuando esté lista.</translation>
+    </message>
+    <message>
+        <source>Could not open «%1» (%2).</source>
+        <translation>No se pudo abrir «%1» (%2).</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::FileDetailPanel</name>
+    <message>
+        <source>Select a file</source>
+        <translation>Selecciona un archivo</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Shows it in its folder of this computer, in the File Explorer</source>
+        <translation>Lo muestra en su carpeta de este equipo, en el Explorador de archivos</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::AccountSetupTab</name>
+    <message>
+        <source>Back</source>
+        <translation>Atrás</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <source>Open the browser</source>
+        <translation>Abrir el navegador</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <translation>Terminar</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>Iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Folder and options</source>
+        <translation>Carpeta y opciones</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2 · %3</source>
+        <translation>Paso %1 de %2 · %3</translation>
+    </message>
+    <message>
+        <source>Connect to your CDE</source>
+        <translation>Conecta con tu CDE</translation>
+    </message>
+    <message>
+        <source>Type the address of the CDE you use in the browser.</source>
+        <translation>Escribe la dirección del CDE que usas en el navegador.</translation>
+    </message>
+    <message>
+        <source>CDE address</source>
+        <translation>Dirección del CDE</translation>
+    </message>
+    <message>
+        <source>Advanced options (proxy, certificate)</source>
+        <translation>Opciones avanzadas (proxy, certificado)</translation>
+    </message>
+    <message>
+        <source>Hide the advanced options</source>
+        <translation>Ocultar las opciones avanzadas</translation>
+    </message>
+    <message>
+        <source>Proxy</source>
+        <translation>Proxy</translation>
+    </message>
+    <message>
+        <source>Use the system proxy</source>
+        <translation>Usar el proxy del sistema</translation>
+    </message>
+    <message>
+        <source>No proxy</source>
+        <translation>Sin proxy</translation>
+    </message>
+    <message>
+        <source>Specify the proxy manually</source>
+        <translation>Indicar el proxy a mano</translation>
+    </message>
+    <message>
+        <source>HTTP(S) proxy</source>
+        <translation>Proxy HTTP(S)</translation>
+    </message>
+    <message>
+        <source>SOCKS5 proxy</source>
+        <translation>Proxy SOCKS5</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Proxy server</source>
+        <translation>Servidor proxy</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Puerto</translation>
+    </message>
+    <message>
+        <source>The proxy asks for a user and password</source>
+        <translation>El proxy pide usuario y contraseña</translation>
+    </message>
+    <message>
+        <source>User</source>
+        <translation>Usuario</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <source>The proxy is not used with a CDE on this computer (localhost).</source>
+        <translation>El proxy no se usa con un CDE en este mismo equipo (localhost).</translation>
+    </message>
+    <message>
+        <source>Client certificate</source>
+        <translation>Certificado de cliente</translation>
+    </message>
+    <message>
+        <source>Certificate file (PKCS#12)</source>
+        <translation>Archivo del certificado (PKCS#12)</translation>
+    </message>
+    <message>
+        <source>Choose…</source>
+        <translation>Elegir…</translation>
+    </message>
+    <message>
+        <source>Certificate password</source>
+        <translation>Contraseña del certificado</translation>
+    </message>
+    <message>
+        <source>Use this certificate</source>
+        <translation>Usar este certificado</translation>
+    </message>
+    <message>
+        <source>Sign in to the CDE</source>
+        <translation>Inicia sesión en el CDE</translation>
+    </message>
+    <message>
+        <source>Your browser opens the page of the CDE. Sign in there and come back here.</source>
+        <translation>Se abre tu navegador con la página del CDE. Inicia sesión allí y vuelve aquí.</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;copy&quot;&gt;Copy the link&lt;/a&gt; if the browser did not open.</source>
+        <translation>&lt;a href=&quot;copy&quot;&gt;Copiar el enlace&lt;/a&gt; si no se abrió el navegador.</translation>
+    </message>
+    <message>
+        <source>Waiting for you to sign in in the browser…</source>
+        <translation>Esperando a que inicies sesión en el navegador…</translation>
+    </message>
+    <message>
+        <source>Connect a shared link</source>
+        <translation>Conectar un enlace compartido</translation>
+    </message>
+    <message>
+        <source>Type your user and password</source>
+        <translation>Escribe tu usuario y contraseña</translation>
+    </message>
+    <message>
+        <source>Type the password of the link if it has one.</source>
+        <translation>Escribe la contraseña del enlace, si la tiene.</translation>
+    </message>
+    <message>
+        <source>Type the user and password of this CDE.</source>
+        <translation>Escribe el usuario y la contraseña de este CDE.</translation>
+    </message>
+    <message>
+        <source>Where to keep your projects</source>
+        <translation>Dónde guardar tus proyectos</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Carpeta</translation>
+    </message>
+    <message>
+        <source>This computer</source>
+        <translation>Este equipo</translation>
+    </message>
+    <message>
+        <source>Start with Windows</source>
+        <translation>Iniciar con Windows</translation>
+    </message>
+    <message>
+        <source>Show in the Explorer navigation pane</source>
+        <translation>Mostrar en el panel del Explorador</translation>
+    </message>
+    <message>
+        <source>Before syncing</source>
+        <translation>Antes de sincronizar</translation>
+    </message>
+    <message>
+        <source>Ask before syncing folders larger than</source>
+        <translation>Preguntar antes de sincronizar carpetas de más de</translation>
+    </message>
+    <message>
+        <source> MB</source>
+        <translation> MB</translation>
+    </message>
+    <message>
+        <source>Size limit</source>
+        <translation>Límite de tamaño</translation>
+    </message>
+    <message>
+        <source>Ask before syncing external storage</source>
+        <translation>Preguntar antes de sincronizar almacenamiento externo</translation>
+    </message>
+    <message>
+        <source>Connect to %1?</source>
+        <translation>¿Conectar con %1?</translation>
+    </message>
+    <message>
+        <source>The secure connection failed. You can retry without encryption, or add a client certificate and try again.</source>
+        <translation>La conexión segura falló. Puedes reintentar sin cifrado, o añadir un certificado de cliente y volver a probar.</translation>
+    </message>
+    <message>
+        <source>The secure connection failed. You can add a client certificate and try again.</source>
+        <translation>La conexión segura falló. Puedes añadir un certificado de cliente y volver a probar.</translation>
+    </message>
+    <message>
+        <source>Connect without TLS</source>
+        <translation>Conectar sin TLS</translation>
+    </message>
+    <message>
+        <source>Use a client certificate</source>
+        <translation>Usar un certificado de cliente</translation>
+    </message>
+    <message>
+        <source>The projects you check download to this computer; the others take no space.</source>
+        <translation>Los proyectos que marques se descargan en este equipo; los demás no ocupan espacio.</translation>
+    </message>
+    <message>
+        <source>This folder already has files: they are kept and compared with the CDE. What is the same is in sync; what is only here uploads when you check its project; a file changed in both places keeps both versions.</source>
+        <translation>Esta carpeta ya tiene archivos: se conservan y se comparan con el CDE. Lo que esté igual se da por sincronizado; lo que solo esté aquí se sube cuando marques su proyecto; un archivo cambiado en los dos sitios conserva las dos versiones.</translation>
+    </message>
+</context>
+<context>
+    <name>OCC::SignInPage</name>
+    <message>
+        <source>User</source>
+        <translation>Usuario</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Contraseña</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;copy&quot;&gt;Copy the link&lt;/a&gt; if the browser did not open.</source>
+        <translation>&lt;a href=&quot;copy&quot;&gt;Copia el enlace&lt;/a&gt; si el navegador no se abrió.</translation>
+    </message>
+    <message>
+        <source>Session closed</source>
+        <translation>Sesión cerrada</translation>
+    </message>
+    <message>
+        <source>Sign in again</source>
+        <translation>Vuelve a iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Your browser opens the page of the CDE. Sign in there and come back here.</source>
+        <translation>Tu navegador abre la página del CDE. Inicia sesión allí y vuelve aquí.</translation>
+    </message>
+    <message>
+        <source>Type the password of your user in the CDE.</source>
+        <translation>Escribe la contraseña de tu usuario en el CDE.</translation>
+    </message>
+    <message>
+        <source>Sign in</source>
+        <translation>Iniciar sesión</translation>
+    </message>
+    <message>
+        <source>Open the browser</source>
+        <translation>Abrir el navegador</translation>
+    </message>
+    <message>
+        <source>Type the password.</source>
+        <translation>Escribe la contraseña.</translation>
+    </message>
+    <message>
+        <source>The CDE did not accept the user or password.</source>
+        <translation>El CDE no aceptó el usuario o la contraseña.</translation>
+    </message>
+    <message>
+        <source>Checking the password…</source>
+        <translation>Comprobando la contraseña…</translation>
+    </message>
+    <message>
+        <source>Connecting to the CDE…</source>
+        <translation>Conectando con el CDE…</translation>
+    </message>
+    <message>
+        <source>Waiting for you to sign in in the browser…</source>
+        <translation>Esperando a que inicies sesión en el navegador…</translation>
+    </message>
+    <message>
+        <source>Link copied.</source>
+        <translation>Enlace copiado.</translation>
+    </message>
+    <message>
+        <source>The browser could not be opened: copy the link and open it yourself.</source>
+        <translation>No se pudo abrir el navegador: copia el enlace y ábrelo tú.</translation>
     </message>
 </context>
 </TS>

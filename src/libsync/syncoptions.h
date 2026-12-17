@@ -58,6 +58,11 @@ public:
     /** The maximum number of active jobs in parallel  */
     int _parallelNetworkJobs = 6;
 
+    /** How many files download, and how many upload, at the same time unless the settings say otherwise. */
+    static constexpr auto defaultParallelTransfers = 3;
+    /** The most files one direction (downloads or uploads) transfers at the same time. */
+    static constexpr auto maximumParallelTransfers = 6;
+
     static constexpr auto chunkV2MinChunkSize = 5LL * 1000LL * 1000LL; // 5 MB
     static constexpr auto chunkV2MaxChunkSize = 5LL * 1000LL * 1000LL * 1000LL; // 5 GB
 

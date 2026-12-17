@@ -1258,6 +1258,14 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
         return;
     }
 
+    // CM Desktop Connector: nothing is created on demand either until the list of projects has come and the
+    // projects not chosen are excluded (Folder::isWaitingForProjects); before that, every folder would be created.
+    if (journalForFolder->isWaitingForProjects()) {
+        qCInfo(lcAccount()) << "ls col job" << subPath << "skipped: the folder waits for the list of projects";
+        promise->finish();
+        return;
+    }
+
     auto listFolderJob = new OCC::LsColJob{sharedFromThis(), subPath};
 
     const auto props = LsColJob::defaultProperties(LsColJob::FolderType::ChildFolder, sharedFromThis());
@@ -1294,43 +1302,59 @@ void Account::listRemoteFolder(QPromise<OCC::PlaceholderCreateInfo> *promise, co
         syncRootPath = syncRootPath.mid(baseRemotePath.size());
     }
 
-    QObject::connect(listFolderJob, &OCC::LsColJob::directoryListingIterated, this, [promise, remoteSyncRootPath, syncRootPath, journalForFolder, this](const QString &completeDavPath, const QMap<QString, QString> &properties) {
-        if (!sender()->property("ignoredFirst").toBool()) {
-            qCDebug(lcAccount()) << "skip first item";
-            sender()->setProperty("ignoredFirst", true);
-            return;
-        }
+    // What «choose what to sync» excludes is not created on demand either, as the discovery does not create it.
+    auto blackListOk = false;
+    auto blackList = journalForFolder->getSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, &blackListOk);
+    blackList.sort(); // findPathInSelectiveSyncList() searches a sorted list
 
-        qCInfo(lcAccount()) << "ls col job" << syncRootPath << "new file" << completeDavPath << properties.count();
+    QObject::connect(
+        listFolderJob,
+        &OCC::LsColJob::directoryListingIterated,
+        this,
+        [promise, remoteSyncRootPath, syncRootPath, journalForFolder, blackList, this](const QString &completeDavPath,
+                                                                                       const QMap<QString, QString> &properties) {
+            if (!sender()->property("ignoredFirst").toBool()) {
+                qCDebug(lcAccount()) << "skip first item";
+                sender()->setProperty("ignoredFirst", true);
+                return;
+            }
 
-        const auto slash = completeDavPath.lastIndexOf('/');
-        const auto itemFileName = completeDavPath.mid(slash + 1);
-        const auto absoluteItemPathName = syncRootPath.isEmpty() ? itemFileName : Utility::noTrailingSlashPath(syncRootPath) + '/' + itemFileName;
+            qCInfo(lcAccount()) << "ls col job" << syncRootPath << "new file" << completeDavPath << properties.count();
 
-        auto currentItemDbRecord = SyncJournalFileRecord{};
-        if (journalForFolder->getFileRecord(absoluteItemPathName, &currentItemDbRecord) && currentItemDbRecord.isValid()) {
-            qCWarning(lcAccount()) << "skip existing item" << absoluteItemPathName;
-            return;
-        }
+            const auto slash = completeDavPath.lastIndexOf('/');
+            const auto itemFileName = completeDavPath.mid(slash + 1);
+            const auto absoluteItemPathName = syncRootPath.isEmpty() ? itemFileName : Utility::noTrailingSlashPath(syncRootPath) + '/' + itemFileName;
 
-        auto newEntry = RemoteInfo{};
-        newEntry.name = itemFileName;
-        newEntry.size = -1;
+            auto currentItemDbRecord = SyncJournalFileRecord{};
+            if (journalForFolder->getFileRecord(absoluteItemPathName, &currentItemDbRecord) && currentItemDbRecord.isValid()) {
+                qCWarning(lcAccount()) << "skip existing item" << absoluteItemPathName;
+                return;
+            }
 
-        LsColJob::propertyMapToRemoteInfo(properties,
-                                          serverHasMountRootProperty() ? RemotePermissions::MountedPermissionAlgorithm::UseMountRootProperty : RemotePermissions::MountedPermissionAlgorithm::WildGuessMountedSubProperty,
-                                          newEntry);
-        if (newEntry.isDirectory) {
-            newEntry.size = 0;
-        }
+            if (SyncJournalDb::findPathInSelectiveSyncList(blackList, absoluteItemPathName)) {
+                qCInfo(lcAccount()) << "skip item excluded by the selective sync" << absoluteItemPathName;
+                return;
+            }
 
-        if (!newEntry.remotePerm.isNull() && !newEntry.remotePerm.hasPermission(RemotePermissions::CanRead)) {
-            qCWarning(lcAccount()) << "skip non-readable item" << absoluteItemPathName;
-            return;
-        }
+            auto newEntry = RemoteInfo{};
+            newEntry.name = itemFileName;
+            newEntry.size = -1;
 
-        promise->emplaceResult(itemFileName, itemFileName.toStdWString(), absoluteItemPathName, newEntry);
-    });
+            LsColJob::propertyMapToRemoteInfo(properties,
+                                              serverHasMountRootProperty() ? RemotePermissions::MountedPermissionAlgorithm::UseMountRootProperty
+                                                                           : RemotePermissions::MountedPermissionAlgorithm::WildGuessMountedSubProperty,
+                                              newEntry);
+            if (newEntry.isDirectory) {
+                newEntry.size = 0;
+            }
+
+            if (!newEntry.remotePerm.isNull() && !newEntry.remotePerm.hasPermission(RemotePermissions::CanRead)) {
+                qCWarning(lcAccount()) << "skip non-readable item" << absoluteItemPathName;
+                return;
+            }
+
+            promise->emplaceResult(itemFileName, itemFileName.toStdWString(), absoluteItemPathName, newEntry);
+        });
 
     promise->start();
     listFolderJob->start();

@@ -13,6 +13,7 @@
 #include "configfile.h"
 #include "folderman.h"
 #include "settingspanelstyle.h"
+#include "syncoptions.h"
 #include "theme.h"
 
 #include <QShowEvent>
@@ -109,6 +110,16 @@ NetworkSettings::NetworkSettings(const AccountPtr &account, QWidget *parent)
     connect(_ui->noDownloadLimitRadioButton, &QAbstractButton::clicked, this, &NetworkSettings::saveBWLimitSettings);
     connect(_ui->downloadSpinBox, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged), this, &NetworkSettings::saveBWLimitSettings);
     connect(_ui->uploadSpinBox, static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged), this, &NetworkSettings::saveBWLimitSettings);
+
+    // How many files at the same time, apart from the speed: one each is a strict queue.
+    for (auto *spinBox : {_ui->parallelDownloadsSpinBox, _ui->parallelUploadsSpinBox}) {
+        spinBox->setRange(1, SyncOptions::maximumParallelTransfers);
+    }
+    ConfigFile cfg;
+    _ui->parallelDownloadsSpinBox->setValue(cfg.parallelDownloads());
+    _ui->parallelUploadsSpinBox->setValue(cfg.parallelUploads());
+    connect(_ui->parallelDownloadsSpinBox, &QSpinBox::valueChanged, this, &NetworkSettings::saveParallelTransfers);
+    connect(_ui->parallelUploadsSpinBox, &QSpinBox::valueChanged, this, &NetworkSettings::saveParallelTransfers);
 }
 
 NetworkSettings::~NetworkSettings()
@@ -251,6 +262,14 @@ void NetworkSettings::saveBWLimitSettings()
     }
 
     FolderMan::instance()->setDirtyNetworkLimits(_account);
+}
+
+void NetworkSettings::saveParallelTransfers()
+{
+    ConfigFile cfg;
+    cfg.setParallelDownloads(_ui->parallelDownloadsSpinBox->value());
+    cfg.setParallelUploads(_ui->parallelUploadsSpinBox->value());
+    FolderMan::instance()->setDirtyNetworkLimits(); // every account: the counts are the same for all
 }
 
 void NetworkSettings::checkEmptyProxyHost()

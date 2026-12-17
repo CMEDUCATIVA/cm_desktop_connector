@@ -159,6 +159,71 @@ private Q_SLOTS:
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
     }
 
+    // A folder the server created ("201 Created") must not carry an error text: a non-empty
+    // _errorString makes hasErrorStatus() true and the folder is counted as failed.
+    void testDirUploadLeavesNoErrorText()
+    {
+        FakeFolder fakeFolder{FileInfo::A12_B12_C12_S12()};
+        ItemCompletedSpy completeSpy(fakeFolder);
+        fakeFolder.localModifier().mkdir("Y");
+        fakeFolder.localModifier().mkdir("Y/Z");
+        fakeFolder.localModifier().insert("Y/Z/d0");
+        QVERIFY(fakeFolder.syncOnce());
+
+        for (const auto &path : {u"Y"_s, u"Y/Z"_s}) {
+            const auto item = completeSpy.findItem(path);
+            QCOMPARE(item->_status, SyncFileItem::Success);
+            QCOMPARE(item->_httpErrorCode, 201);
+            QVERIFY2(item->_errorString.isEmpty(), qPrintable(item->_errorString));
+            QVERIFY(!item->hasErrorStatus());
+        }
+        QVERIFY(itemDidCompleteSuccessfully(completeSpy, "Y/Z/d0"));
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
+    // "405": the folder already exists on the server, which is no error either.
+    void testDirUploadAlreadyExistingLeavesNoErrorText()
+    {
+        FakeFolder fakeFolder{FileInfo::A12_B12_C12_S12()};
+        QObject parent;
+        fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (request.attribute(QNetworkRequest::CustomVerbAttribute).toString() == u"MKCOL"_s) {
+                fakeFolder.remoteModifier().mkdir(u"Y"_s);
+                return new FakeErrorReply(op, request, &parent, 405);
+            }
+            return nullptr;
+        });
+        ItemCompletedSpy completeSpy(fakeFolder);
+        fakeFolder.localModifier().mkdir("Y");
+        QVERIFY(fakeFolder.syncOnce());
+
+        const auto item = completeSpy.findItem(u"Y"_s);
+        QCOMPARE(item->_status, SyncFileItem::Success);
+        QVERIFY2(item->_errorString.isEmpty(), qPrintable(item->_errorString));
+        QVERIFY(!item->hasErrorStatus());
+    }
+
+    // A refused folder creation still reports why.
+    void testDirUploadRefusedKeepsErrorText()
+    {
+        FakeFolder fakeFolder{FileInfo::A12_B12_C12_S12()};
+        QObject parent;
+        fakeFolder.setServerOverride([&parent](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *) -> QNetworkReply * {
+            if (request.attribute(QNetworkRequest::CustomVerbAttribute).toString() == u"MKCOL"_s) {
+                return new FakeErrorReply(op, request, &parent, 403);
+            }
+            return nullptr;
+        });
+        ItemCompletedSpy completeSpy(fakeFolder);
+        fakeFolder.localModifier().mkdir("Y");
+        QVERIFY(!fakeFolder.syncOnce());
+
+        const auto item = completeSpy.findItem(u"Y"_s);
+        QCOMPARE(item->_httpErrorCode, 403);
+        QVERIFY(item->_status != SyncFileItem::Success);
+        QVERIFY(!item->_errorString.isEmpty());
+    }
+
     void testDirUploadWithDelayedAlgorithm() {
         QSKIP("bulk upload is disabled");
 
@@ -2570,6 +2635,124 @@ private Q_SLOTS:
         }
         QVERIFY(itemDidCompleteSuccessfully(itemCompleteSpy, "changeme"));
         QVERIFY(!fakeFolder.syncEngine().isAnotherSyncNeeded());
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
+private:
+    /** A fake download that also says it is finished, as a real reply does: a download under a speed limit reads
+     *  its quota after the answer came, and ends only when the reply is finished. */
+    class FinishedGetReply : public FakeGetReply
+    {
+    public:
+        using FakeGetReply::FakeGetReply;
+        void respondFinished()
+        {
+            setFinished(true);
+            respond();
+        }
+    };
+
+    /** Six files to download («d0»…) and six to upload («u0»…). The answers of the server take a while, so that the
+     *  files of each direction overlap as much as they are allowed to. */
+    struct TransferCount {
+        int running = 0;
+        int most = 0;
+    };
+    static constexpr auto transferDelay = std::chrono::milliseconds(50);
+    static constexpr auto filesEachWay = 6;
+
+    static void countTransfers(FakeFolder &fakeFolder, TransferCount &gets, TransferCount &puts, const std::function<void()> &onFirstGet = {})
+    {
+        for (auto i = 0; i < filesEachWay; ++i) {
+            fakeFolder.remoteModifier().insert(u"d%1"_s.arg(i));
+            fakeFolder.localModifier().insert(u"u%1"_s.arg(i));
+        }
+        const auto track = [](QNetworkReply *reply, TransferCount &count) {
+            count.most = qMax(count.most, ++count.running);
+            QObject::connect(reply, &QNetworkReply::finished, reply, [&count] {
+                --count.running;
+            });
+            return reply;
+        };
+        fakeFolder.setServerOverride(
+            [&, track, onFirstGet](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *outgoingData) -> QNetworkReply * {
+                if (op == QNetworkAccessManager::GetOperation) {
+                    if (gets.most == 0 && onFirstGet) {
+                        QTimer::singleShot(0, &fakeFolder.syncEngine(), onFirstGet);
+                    }
+                    auto *reply = new FinishedGetReply(fakeFolder.remoteModifier(), op, request, &fakeFolder.syncEngine(), false);
+                    QTimer::singleShot(transferDelay, reply, [reply] {
+                        reply->respondFinished();
+                    });
+                    return track(reply, gets);
+                }
+                if (op == QNetworkAccessManager::PutOperation) {
+                    return track(new DelayedReply<FakePutReply>(transferDelay.count(),
+                                                                fakeFolder.remoteModifier(),
+                                                                op,
+                                                                request,
+                                                                outgoingData->readAll(),
+                                                                &fakeFolder.syncEngine()),
+                                 puts);
+                }
+                return nullptr;
+            });
+    }
+
+private Q_SLOTS:
+    void testParallelTransfersKeepToTheCountOfEachDirection_data()
+    {
+        QTest::addColumn<int>("downloads");
+        QTest::addColumn<int>("uploads");
+        QTest::addColumn<bool>("speedLimit");
+
+        QTest::newRow("one at a time: a strict queue") << 1 << 1 << false;
+        QTest::newRow("two down, three up") << 2 << 3 << false;
+        QTest::newRow("a download speed limit does not make it one at a time") << 2 << 2 << true;
+    }
+
+    void testParallelTransfersKeepToTheCountOfEachDirection()
+    {
+        QFETCH(int, downloads);
+        QFETCH(int, uploads);
+        QFETCH(bool, speedLimit);
+        FakeFolder fakeFolder{FileInfo{}};
+        fakeFolder.syncEngine().setParallelTransfers(downloads, uploads);
+        if (speedLimit) {
+            // A download limit (any limit used to mean one file at a time). The fake uploads read the whole body at
+            // once, which a limited upload does not hand over: they are left without a limit.
+            constexpr auto bytesPerSecond = 10 * 1000 * 1000;
+            fakeFolder.syncEngine().setNetworkLimits(0, bytesPerSecond);
+        }
+        TransferCount gets;
+        TransferCount puts;
+        countTransfers(fakeFolder, gets, puts);
+
+        QVERIFY(fakeFolder.syncOnce());
+
+        QCOMPARE(gets.most, downloads);
+        QCOMPARE(puts.most, uploads);
+        QCOMPARE(gets.running, 0);
+        QCOMPARE(puts.running, 0);
+        QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
+    // Raised while the files wait their turn: the waiting ones start without a new sync.
+    void testParallelTransfersRaisedDuringASyncStartTheWaitingFiles()
+    {
+        FakeFolder fakeFolder{FileInfo{}};
+        fakeFolder.syncEngine().setParallelTransfers(1, 1);
+        TransferCount gets;
+        TransferCount puts;
+        constexpr auto raisedDownloads = 3;
+        countTransfers(fakeFolder, gets, puts, [&fakeFolder] {
+            fakeFolder.syncEngine().setParallelTransfers(raisedDownloads, 1);
+        });
+
+        QVERIFY(fakeFolder.syncOnce());
+
+        QCOMPARE(gets.most, raisedDownloads);
+        QCOMPARE(puts.most, 1);
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
     }
 };

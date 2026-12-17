@@ -20,6 +20,7 @@
 
 #include <QDesktopServices>
 #include <QDialog>
+#include <QFile>
 #include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardPaths>
@@ -90,6 +91,11 @@ public:
     static void initialiseLocalSyncFolder(AccountWizardController &controller)
     {
         controller.initialiseLocalSyncFolder();
+    }
+
+    static bool localSyncFolderValid(const AccountWizardController &controller)
+    {
+        return controller._localSyncFolderValid;
     }
 };
 
@@ -168,6 +174,41 @@ private Q_SLOTS:
         const auto definition = AccountWizardControllerTestAccess::syncFolderDefinition(controller);
         QCOMPARE(definition.localPath, FolderDefinition::prepareLocalPath(dir.path()));
         QCOMPARE(definition.securityScopedBookmarkData, bookmarkData);
+    }
+
+    void folderWithContentIsKeptAndSaid()
+    {
+        // CM Desktop Connector: a folder that already has files is not refused; it is said, and the sync merges it.
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        QFile file(dir.filePath(QStringLiteral("plano.dwg")));
+        QVERIFY(file.open(QIODevice::WriteOnly));
+        file.write("dwg");
+        file.close();
+
+        AccountWizardController controller;
+        QSignalSpy contentSpy(&controller, &AccountWizardController::localSyncFolderHasContentChanged);
+        auto chosen = dir.path();
+        AccountWizardControllerTestAccess::setLocalSyncFolderPicker(controller, [&](const QString &, const QString &, const auto &completion) {
+            completion(chosen, QByteArray());
+        });
+        controller.chooseLocalSyncFolder();
+
+        QVERIFY(controller.localSyncFolderRequired());
+        QVERIFY(controller.localSyncFolderError().isEmpty());
+        QVERIFY(controller.localSyncFolderHasContent());
+        QVERIFY(AccountWizardControllerTestAccess::localSyncFolderValid(controller));
+        QCOMPARE(contentSpy.count(), 1);
+
+        // An empty folder: nothing to say.
+        QTemporaryDir empty;
+        QVERIFY(empty.isValid());
+        chosen = empty.path();
+        controller.chooseLocalSyncFolder();
+        QVERIFY(controller.localSyncFolderError().isEmpty());
+        QVERIFY(!controller.localSyncFolderHasContent());
+        QVERIFY(AccountWizardControllerTestAccess::localSyncFolderValid(controller));
+        QCOMPARE(contentSpy.count(), 2);
     }
 
     void cancellingLocalSyncFolderPickerKeepsTheChosenFolder()

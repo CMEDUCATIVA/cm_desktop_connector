@@ -2104,7 +2104,18 @@ void ProcessDirectoryJob::processFileFinalize(
         recurse = false;
     }
 
-    if (item->_type == ItemTypeVirtualDirectory) {
+    if (recurse && isVirtualFolderKeptOnThisComputer(*item, path)) {
+        // A folder on demand that is to be kept on this computer («Always keep on this device») is not on demand any
+        // more: it becomes a normal folder and the discovery goes into it, so that its files download.
+        qCInfo(lcDisco()) << "folder on demand kept on this computer, its contents download" << item->_file;
+        item->_type = ItemTypeDirectory;
+        if (item->_instruction == CSYNC_INSTRUCTION_NONE) {
+            item->_instruction = CSYNC_INSTRUCTION_UPDATE_METADATA;
+            item->_direction = SyncFileItem::Down;
+        }
+        recurseQueryLocal = NormalQuery;
+        recurseQueryServer = NormalQuery;
+    } else if (item->_type == ItemTypeVirtualDirectory) {
         qCDebug(lcDisco()) << "do not recurse inside a virtual folder" << item->_file;
         recurse = false;
     }
@@ -2613,6 +2624,22 @@ void ProcessDirectoryJob::startAsyncLocalQuery()
 bool ProcessDirectoryJob::isVfsWithSuffix() const
 {
     return _discoveryData->_syncOptions._vfs->mode() == Vfs::WithSuffix;
+}
+
+bool ProcessDirectoryJob::isVirtualFolderKeptOnThisComputer(const SyncFileItem &item, const PathTuple &path) const
+{
+    if (item._type != ItemTypeVirtualDirectory || item.isEncrypted()
+        || (item._instruction != CSYNC_INSTRUCTION_NONE && item._instruction != CSYNC_INSTRUCTION_UPDATE_METADATA)) {
+        return false;
+    }
+    const auto &vfs = _discoveryData->_syncOptions._vfs;
+    if (!vfs || vfs->mode() != Vfs::WindowsCfApi || !FileSystem::fileExists(_discoveryData->_localDir + path._local)) {
+        return false;
+    }
+    // Its own pin state, or the one it inherits from this folder.
+    const auto ownPinState = vfs->pinState(path._local);
+    const auto pinState = ownPinState && *ownPinState != PinState::Inherited ? *ownPinState : _pinState;
+    return pinState == PinState::AlwaysLocal;
 }
 
 void ProcessDirectoryJob::computePinState(PinState parentState)

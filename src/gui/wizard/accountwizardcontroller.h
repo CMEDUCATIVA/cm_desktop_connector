@@ -65,6 +65,7 @@ class AccountWizardController : public QObject
     Q_PROPERTY(QString localSyncFolder READ localSyncFolder NOTIFY localSyncFolderChanged)
     Q_PROPERTY(QString localSyncFolderDisplay READ localSyncFolderDisplay NOTIFY localSyncFolderChanged)
     Q_PROPERTY(QString localSyncFolderError READ localSyncFolderError NOTIFY localSyncFolderErrorChanged)
+    Q_PROPERTY(bool localSyncFolderHasContent READ localSyncFolderHasContent NOTIFY localSyncFolderHasContentChanged)
     Q_PROPERTY(QString localSyncFolderFreeSpace READ localSyncFolderFreeSpace NOTIFY localSyncFolderFreeSpaceChanged)
     Q_PROPERTY(bool localSyncFolderRequired READ localSyncFolderRequired NOTIFY localSyncFolderRequiredChanged)
     Q_PROPERTY(SyncMode syncMode READ syncMode NOTIFY syncModeChanged)
@@ -153,6 +154,8 @@ public:
     [[nodiscard]] QString localSyncFolder() const;
     [[nodiscard]] QString localSyncFolderDisplay() const;
     [[nodiscard]] QString localSyncFolderError() const;
+    /** The chosen folder already has files: kept, and merged with the server by the sync (not an error). */
+    [[nodiscard]] bool localSyncFolderHasContent() const;
     [[nodiscard]] QString localSyncFolderFreeSpace() const;
     [[nodiscard]] bool localSyncFolderRequired() const;
     [[nodiscard]] SyncMode syncMode() const;
@@ -248,6 +251,7 @@ Q_SIGNALS:
     void syncEverythingDescriptionChanged();
     void localSyncFolderChanged();
     void localSyncFolderErrorChanged();
+    void localSyncFolderHasContentChanged();
     void localSyncFolderFreeSpaceChanged();
     void localSyncFolderRequiredChanged();
     void syncModeChanged();
@@ -383,6 +387,7 @@ private:
     QString _localSyncFolderError;
     QString _localSyncFolderFreeSpace;
     bool _localSyncFolderValid = false;
+    bool _localSyncFolderHasContent = false;
     bool _localSyncFolderSelected = false;
     bool _localSyncFolderOverride = false;
     bool _initialLocalSyncFolderPromptShown = false;

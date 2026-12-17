@@ -113,6 +113,7 @@ Q_SIGNALS:
     void openSettings();
     void openSettingsForSandboxReapproval();
     void openProjectsSettings(); // Settings → Projects (CM Desktop Connector)
+    void openMainWindow(); // the main window of CM Desktop Connector (UI-87)
     void openHelp();
     void shutdown();
 

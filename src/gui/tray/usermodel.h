@@ -368,6 +368,8 @@ private:
     void buildUserList();
     void addAccsToUserList();
     void setInitialUser();
+    /** Drops the user of @p account, removed from the AccountManager by whichever path, so that nothing keeps it. */
+    void removeUserOfAccount(AccountState *account);
 };
 
 class ImageProvider : public QQuickAsyncImageProvider

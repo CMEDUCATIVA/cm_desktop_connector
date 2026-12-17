@@ -68,6 +68,14 @@ public:
     [[nodiscard]] qint64 keyValueStoreGetInt(const QString &key, qint64 defaultValue);
     void keyValueStoreDelete(const QString &key);
 
+    /**
+     * CM Desktop Connector: the folder waits for the list of projects of the CDE before anything is created in it,
+     * by a sync (Folder::canSync) or on demand by Windows (Account::listRemoteFolder). Kept here so that both read
+     * the same state, and so that a restart keeps waiting.
+     */
+    [[nodiscard]] bool isWaitingForProjects();
+    void setWaitingForProjects(bool waiting);
+
     [[nodiscard]] bool deleteFileRecord(const QString &filename, bool recursively = false);
     [[nodiscard]] bool updateFileRecordChecksum(
         const QString &filename,

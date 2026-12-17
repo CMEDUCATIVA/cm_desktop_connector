@@ -20,6 +20,7 @@
 #include "folderman.h"
 #include "guiutility.h"
 #include "localnetworkpermission.h"
+#include "mainwindow/projectstab.h"
 #include "networkjobs.h"
 #include "owncloudpropagator_p.h"
 #include "selectivesyncdialog.h"
@@ -343,6 +344,11 @@ QString AccountWizardController::localSyncFolderDisplay() const
 QString AccountWizardController::localSyncFolderError() const
 {
     return _localSyncFolderError;
+}
+
+bool AccountWizardController::localSyncFolderHasContent() const
+{
+    return _localSyncFolderHasContent;
 }
 
 QString AccountWizardController::localSyncFolderFreeSpace() const
@@ -1550,11 +1556,11 @@ void AccountWizardController::validateLocalSyncFolder()
         localSyncFolderError = tr("Please choose a local sync folder.");
     }
 #endif
-    if (folderRequired && _localSyncFolderSelected && !_localSyncFolderOverride && localSyncFolderError.isEmpty()) {
-        if (localFolderContainsData(_localSyncFolder)) {
-            localSyncFolderError = tr("Please choose an empty local sync folder.");
-        }
-    }
+    // CM Desktop Connector: a folder with content is kept and said, not refused (as «Keep local data» of the classic
+    // wizard). The sync merges it with the server: what is the same is in sync, what is only here uploads with its
+    // project, what differs keeps both versions.
+    const auto localSyncFolderHasContent =
+        folderRequired && _localSyncFolderSelected && !_localSyncFolderOverride && localSyncFolderError.isEmpty() && localFolderContainsData(_localSyncFolder);
     const auto localSyncFolderValid = !folderRequired
         || (!_localSyncFolderPickerOpen && localSyncFolderError.isEmpty());
 
@@ -1566,6 +1572,11 @@ void AccountWizardController::validateLocalSyncFolder()
     if (_localSyncFolderError != localSyncFolderError) {
         _localSyncFolderError = localSyncFolderError;
         Q_EMIT localSyncFolderErrorChanged();
+    }
+
+    if (_localSyncFolderHasContent != localSyncFolderHasContent) {
+        _localSyncFolderHasContent = localSyncFolderHasContent;
+        Q_EMIT localSyncFolderHasContentChanged();
     }
 
     if (_localSyncFolderValid != localSyncFolderValid) {
@@ -1787,6 +1798,8 @@ bool AccountWizardController::createSyncFolder(AccountState *accountState)
     folder->journalDb()->setSelectiveSyncList(
         SyncJournalDb::SelectiveSyncWhiteList,
         preWhitelistRoot ? QStringList() << QLatin1String("/") : QStringList());
+    // CM Desktop Connector: no project folder is created until the person chooses them in the «Projects» tab.
+    ProjectsTab::holdUntilFirstChoice(folder);
     folderMan->scheduleAllFolders();
     return true;
 }

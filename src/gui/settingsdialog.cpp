@@ -13,10 +13,10 @@
 #include "folderman.h"
 #include "generalsettings.h"
 #include "infosettings.h"
+#include "mainwindow/projectstab.h"
 #include "networksettings.h"
 #include "owncloudgui.h"
 #include "progressdispatcher.h"
-#include "projectssettings.h"
 #include "theme.h"
 
 #include <QLabel>
@@ -184,7 +184,7 @@ SettingsDialog::SettingsDialog(ownCloudGui *gui, QWidget *parent)
     _toolBar->addWidget(accountSpacer);
 
     // CM Desktop Connector: which projects of the CDE appear in the folder (UI-68), chosen here, never in a web page.
-    _projectsAction = addSettingsPage(QLatin1String(":/client/theme/files.svg"), ProjectsSettings::tr("Projects"), new ProjectsSettings(this));
+    addSettingsPage(QLatin1String(":/client/theme/files.svg"), tr("Projects"), new ProjectsTab(this));
     //: Name of the General settings page.
     addSettingsPage(QLatin1String(":/client/theme/settings.svg"), tr("General"), new GeneralSettings(this));
     //: Name of the Advanced settings feature.
@@ -309,11 +309,6 @@ void SettingsDialog::slotSwitchPage(QAction *action)
 
 void SettingsDialog::showFirstPage()
 {
-    if (_initialProjects) {
-        _initialProjects = false;
-        showProjects();
-        return;
-    }
     if (_initialAccount) {
         showAccount(_initialAccount);
         _initialAccount = nullptr;
@@ -331,18 +326,6 @@ void SettingsDialog::showFirstPage()
 void SettingsDialog::setInitialAccount(AccountState *account)
 {
     _initialAccount = account;
-}
-
-void SettingsDialog::showProjects()
-{
-    if (_projectsAction) {
-        _projectsAction->trigger();
-    }
-}
-
-void SettingsDialog::setInitialProjects()
-{
-    _initialProjects = true;
 }
 
 void SettingsDialog::showAccount(AccountState *account)

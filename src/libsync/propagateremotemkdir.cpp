@@ -118,6 +118,7 @@ void PropagateRemoteMkdir::finalizeMkColJob(QNetworkReply::NetworkError err, con
     if (_item->_httpErrorCode == 405) {
         // This happens when the directory already exists. Nothing to do.
         qDebug(lcPropagateRemoteMkdir) << "Folder" << jobPath << "already exists.";
+        _item->_errorString.clear();
     } else if (err != QNetworkReply::NoError) {
         SyncFileItem::Status status = classifyError(err, _item->_httpErrorCode,
             &propagator()->_anotherSyncNeeded);
@@ -235,8 +236,11 @@ void PropagateRemoteMkdir::slotMkcolJobFinished()
 
     _item->_fileId = _job->reply()->rawHeader("OC-FileId");
 
-    qCInfo(lcPropagateRemoteMkdir()) << "mkcol job error string:" << _item->_errorString << _job->errorString();
-    _item->_errorString = _job->errorString();
+    // errorString() is never empty: for a reply without error it is a generic "unexpected error" text.
+    if (err != QNetworkReply::NoError) {
+        qCInfo(lcPropagateRemoteMkdir()) << "mkcol job error string:" << _item->_errorString << _job->errorString();
+        _item->_errorString = _job->errorString();
+    }
 
     const auto jobHttpReasonPhraseString = _job->reply()->attribute(QNetworkRequest::HttpReasonPhraseAttribute).toString();
 

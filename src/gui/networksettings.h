@@ -34,6 +34,8 @@ public:
 private Q_SLOTS:
     void saveProxySettings();
     void saveBWLimitSettings();
+    /** «Files at the same time»: how many download and how many upload, for every account. */
+    void saveParallelTransfers();
 
     /// Red marking of host field if empty and enabled
     void checkEmptyProxyHost();

@@ -20,6 +20,7 @@
 #include "settings/servermanagedsettings.h"
 #include "settings/settingpriorities.h"
 #include "settings/settingsources.h"
+#include "syncoptions.h"
 #include "theme.h"
 #include "updatechannel.h"
 #include "version.h"
@@ -1180,6 +1181,26 @@ void ConfigFile::setDownloadLimit(int kbytes)
     setValue(downloadLimitC, kbytes);
 }
 
+int ConfigFile::parallelDownloads() const
+{
+    return qBound(1, getValue(parallelDownloadsC, QString(), SyncOptions::defaultParallelTransfers).toInt(), SyncOptions::maximumParallelTransfers);
+}
+
+int ConfigFile::parallelUploads() const
+{
+    return qBound(1, getValue(parallelUploadsC, QString(), SyncOptions::defaultParallelTransfers).toInt(), SyncOptions::maximumParallelTransfers);
+}
+
+void ConfigFile::setParallelDownloads(int files)
+{
+    setValue(parallelDownloadsC, qBound(1, files, SyncOptions::maximumParallelTransfers));
+}
+
+void ConfigFile::setParallelUploads(int files)
+{
+    setValue(parallelUploadsC, qBound(1, files, SyncOptions::maximumParallelTransfers));
+}
+
 QPair<bool, qint64> ConfigFile::newBigFolderSizeLimit() const
 {
     const auto themeDefault = QVariant::fromValue<qint64>(Theme::instance()->newBigFolderSizeLimit());
@@ -1503,11 +1524,17 @@ std::unique_ptr<QSettings> ConfigFile::settingsWithGroup(const QString &group, Q
 void ConfigFile::setupDefaultExcludeFilePaths(ExcludedFiles &excludedFiles)
 {
     ConfigFile cfg;
-    const auto systemList = cfg.excludeFile(ConfigFile::SystemScope);
-    const auto userList = cfg.excludeFile(ConfigFile::UserScope);
-    const auto legacyList = cfg.excludeFile(ConfigFile::LegacyScope);
+    setupExcludeFilePaths(excludedFiles,
+                          cfg.excludeFile(ConfigFile::SystemScope),
+                          cfg.excludeFile(ConfigFile::UserScope),
+                          cfg.excludeFile(ConfigFile::LegacyScope));
+}
 
-    if (Theme::instance()->isBranded() && QFile::exists(systemList) && QFile::copy(systemList, userList)) {
+void ConfigFile::setupExcludeFilePaths(ExcludedFiles &excludedFiles, const QString &systemList, const QString &userList, const QString &legacyList)
+{
+    // QFile::copy() does not overwrite: the user's copy goes first.
+    if (Theme::instance()->isBranded() && QFile::exists(systemList) && (!QFile::exists(userList) || QFile::remove(userList))
+        && QFile::copy(systemList, userList)) {
         qCInfo(lcConfigFile) << "Overwriting user list" << userList << "with system list" << systemList;
         excludedFiles.addExcludeFilePath(systemList);
         return;

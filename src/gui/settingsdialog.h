@@ -47,8 +47,6 @@ public Q_SLOTS:
     void showFirstPage();
     void showAccount(OCC::AccountState *account);
     void setInitialAccount(OCC::AccountState *account);
-    void showProjects(); // Settings → Projects (CM Desktop Connector)
-    void setInitialProjects(); // open on Projects when the dialog was just created
     void showIssuesList(OCC::AccountState *account);
     /** @brief Requests the Online status window for the user associated with @p account. */
     void showUserStatus(OCC::AccountState *account);
@@ -107,8 +105,6 @@ private:
     bool _styleUpdatePending = false;
     bool _updatingStyle = false;
     OCC::AccountState *_initialAccount = nullptr;
-    bool _initialProjects = false;
-    QAction *_projectsAction = nullptr;
 
     void setupUi();
 };

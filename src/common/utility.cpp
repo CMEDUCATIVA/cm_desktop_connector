@@ -521,7 +521,7 @@ QString Utility::makeConflictFileName(
         dotLocation = conflictFileName.size();
     }
 
-    QString conflictMarker = QStringLiteral(" (conflicted copy ");
+    QString conflictMarker = QStringLiteral(" (copia en conflicto ");
     if (!user.isEmpty()) {
         // Don't allow parens in the user name, to ensure
         // we can find the beginning and end of the conflict tag.
@@ -542,7 +542,8 @@ bool Utility::isConflictFile(const QString &name)
         return true;
     }
 
-    if (bname.contains(QStringLiteral("(conflicted copy"))) {
+    // "(copia en conflicto" is the tag this client writes; "(conflicted copy" the one of Nextcloud and of earlier versions.
+    if (bname.contains(QStringLiteral("(copia en conflicto")) || bname.contains(QStringLiteral("(conflicted copy"))) {
         return true;
     }
 
@@ -560,8 +561,8 @@ QByteArray Utility::conflictFileBaseNameFromPattern(const QByteArray &conflictNa
     // strip only that to generate the conflict file base name.
     auto startOld = conflictName.lastIndexOf("_conflict-");
 
-    // A single space before "(conflicted copy" is considered part of the tag
-    auto startNew = conflictName.lastIndexOf("(conflicted copy");
+    // A single space before "(copia en conflicto" or "(conflicted copy" is considered part of the tag
+    auto startNew = qMax(conflictName.lastIndexOf("(copia en conflicto"), conflictName.lastIndexOf("(conflicted copy"));
     if (startNew > 0 && conflictName[startNew - 1] == ' ') {
         startNew -= 1;
     }

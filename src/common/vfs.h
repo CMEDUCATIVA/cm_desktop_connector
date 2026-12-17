@@ -319,6 +319,10 @@ Q_SIGNALS:
     void doneHydrating();
     // Emitted when hydration fails
     void failureHydrating(int errorCode, int statusCode, const QString &errorString, const QString &fileName);
+    /// Emitted when a file was downloaded on opening it: @p fileName relative to the sync folder, @p size in bytes
+    void fileHydrated(const QString &fileName, qint64 size);
+    /// Emitted while a file is downloaded on opening it: @p received of @p total bytes so far
+    void hydrationProgress(const QString &fileName, qint64 received, qint64 total);
 
     /// we encountered an error
     void error(const QString &error);

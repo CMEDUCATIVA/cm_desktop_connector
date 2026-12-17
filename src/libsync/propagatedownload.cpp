@@ -639,6 +639,12 @@ void PropagateDownloadFile::startDownload()
     if (propagator()->_abortRequested) {
         return;
     }
+    // Waits its turn behind the downloads that asked before it.
+    if (!propagator()->takeTransferPlace(this, SyncFileItem::Down, [this] {
+            startDownload();
+        })) {
+        return;
+    }
 
     // do a klaas' case clash check.
     if (propagator()->localFileNameClash(_item->_file) && _item->_type != ItemTypeVirtualFile) {

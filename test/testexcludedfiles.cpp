@@ -11,10 +11,13 @@
 #include <QtTest>
 #include <QTemporaryDir>
 
+#include "configfile.h"
 #include "csync_exclude.h"
 #include "logger.h"
+#include "theme.h"
 
 using namespace OCC;
+using namespace Qt::StringLiterals;
 
 #define EXCLUDE_LIST_FILE SOURCEDIR "/../../sync-exclude.lst"
 
@@ -37,7 +40,7 @@ static void setup_init() {
     excludedFiles->addManualExclude("пятницы.*");
     excludedFiles->addManualExclude("*/*.out");
     excludedFiles->addManualExclude("latex*/*.run.xml");
-    excludedFiles->addManualExclude("latex/*/*.tex.tmp");
+    excludedFiles->addManualExclude("latex/*/*.tex.aux");
 
     QVERIFY(excludedFiles->reloadExcludeFiles());
 }
@@ -97,6 +100,59 @@ private Q_SLOTS:
         QVERIFY(excluded.isExcluded("/a/foo_conflict-bar", "/a", keepHidden));
         QVERIFY(excluded.isExcluded("/a/foo (conflicted copy bar)", "/a", keepHidden));
         QVERIFY(excluded.isExcluded("/a/.b", "/a", excludeHidden));
+    }
+
+    // A branded client keeps the user's copy of the exclude list in step with the list it is installed with,
+    // so patterns added in a new version apply to an existing installation too.
+    void testBrandedSystemListReplacesAnOldUserList()
+    {
+        if (!Theme::instance()->isBranded()) {
+            QSKIP("Only a branded client replaces the user's list");
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto systemList = dir.filePath(u"system/sync-exclude.lst"_s);
+        const auto userList = dir.filePath(u"user/sync-exclude.lst"_s);
+        const auto legacyList = dir.filePath(u"legacy/sync-exclude.lst"_s);
+        QVERIFY(QDir(dir.path()).mkpath(u"system"_s));
+        QVERIFY(QDir(dir.path()).mkpath(u"user"_s));
+        QVERIFY(QFile::copy(EXCLUDE_LIST_FILE, systemList));
+        const auto writeOldUserList = [&userList] {
+            QFile old(userList);
+            QVERIFY(old.open(QIODevice::WriteOnly));
+            old.write("*.old\n");
+        };
+        const auto contentsOf = [](const QString &path) {
+            QFile file(path);
+            return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+        };
+
+        // An installation whose copy was taken from an older list.
+        writeOldUserList();
+        ExcludedFiles excluded;
+        ConfigFile::setupExcludeFilePaths(excluded, systemList, userList, legacyList);
+        QVERIFY(excluded.reloadExcludeFiles());
+        QVERIFY(excluded.isExcluded("/a/plano.bak", "/a", false));
+        QVERIFY(excluded.isExcluded("/a/temporal.tmp", "/a", false));
+        QVERIFY(!excluded.isExcluded("/a/plano.dwg", "/a", false));
+        QCOMPARE(contentsOf(userList), contentsOf(systemList));
+
+        // A first start, without a copy yet.
+        QVERIFY(QFile::remove(userList));
+        ExcludedFiles firstStart;
+        ConfigFile::setupExcludeFilePaths(firstStart, systemList, userList, legacyList);
+        QVERIFY(firstStart.reloadExcludeFiles());
+        QVERIFY(firstStart.isExcluded("/a/plano.bak", "/a", false));
+        QCOMPARE(contentsOf(userList), contentsOf(systemList));
+
+        // Without a system list, the user's list is kept and used.
+        writeOldUserList();
+        QVERIFY(QFile::remove(systemList));
+        ExcludedFiles noSystemList;
+        ConfigFile::setupExcludeFilePaths(noSystemList, systemList, userList, legacyList);
+        QVERIFY(noSystemList.reloadExcludeFiles());
+        QVERIFY(noSystemList.isExcluded("/a/plano.old", "/a", false));
+        QCOMPARE(contentsOf(userList), QByteArrayLiteral("*.old\n"));
     }
 
     void check_csync_exclude_add()
@@ -205,6 +261,16 @@ private Q_SLOTS:
         QCOMPARE(check_dir_full("Archive"), CSYNC_NOT_EXCLUDED);
         QCOMPARE(check_file_full("Archive.kextraction.txt"), CSYNC_NOT_EXCLUDED);
 
+        /* Temporary and backup files that programs write next to a document are excluded */
+        QCOMPARE(check_file_full("temporal.tmp"), CSYNC_FILE_EXCLUDE_LIST);
+        QCOMPARE(check_file_full("subdir/plano.bak"), CSYNC_FILE_EXCLUDE_LIST);
+        QCOMPARE(check_file_full("plano_1_1_1234.sv$"), CSYNC_FILE_EXCLUDE_LIST);
+
+        /* Documents whose name only contains those words are NOT excluded */
+        QCOMPARE(check_file_full("plano.dwg"), CSYNC_NOT_EXCLUDED);
+        QCOMPARE(check_file_full("informe.bak.pdf"), CSYNC_NOT_EXCLUDED);
+        QCOMPARE(check_file_full("tmp.xlsx"), CSYNC_NOT_EXCLUDED);
+
         /* Not excluded because the pattern .netscape/cache requires directory. */
         QCOMPARE(check_file_full(".netscape/cache"), CSYNC_NOT_EXCLUDED);
 
@@ -220,11 +286,11 @@ private Q_SLOTS:
 
         QCOMPARE(check_file_full("word_tmp/my_manuscript.run.xml"), CSYNC_NOT_EXCLUDED);
 
-        QCOMPARE(check_file_full("latex/my_manuscript.tex.tmp"), CSYNC_NOT_EXCLUDED);
+        QCOMPARE(check_file_full("latex/my_manuscript.tex.aux"), CSYNC_NOT_EXCLUDED);
 
-        QCOMPARE(check_file_full("latex/songbook/my_manuscript.tex.tmp"), CSYNC_FILE_EXCLUDE_LIST);
+        QCOMPARE(check_file_full("latex/songbook/my_manuscript.tex.aux"), CSYNC_FILE_EXCLUDE_LIST);
 
-    #ifdef _WIN32
+#ifdef _WIN32
         QCOMPARE(check_file_full(" file_leading_space"), CSYNC_NOT_EXCLUDED);
         QCOMPARE(check_file_full("file_trailing_space "), CSYNC_NOT_EXCLUDED);
         QCOMPARE(check_file_full(" file_leading_and_trailing_space "), CSYNC_NOT_EXCLUDED);
@@ -312,9 +378,9 @@ private Q_SLOTS:
         QCOMPARE(check_file_traversal("/"), CSYNC_NOT_EXCLUDED);
 
         /* path wildcards */
-        excludedFiles->addManualExclude("*/*.tex.tmp", "/latex/");
-        QCOMPARE(check_file_traversal("latex/my_manuscript.tex.tmp"), CSYNC_NOT_EXCLUDED);
-        QCOMPARE(check_file_traversal("latex/songbook/my_manuscript.tex.tmp"), CSYNC_FILE_EXCLUDE_LIST);
+        excludedFiles->addManualExclude("*/*.tex.aux", "/latex/");
+        QCOMPARE(check_file_traversal("latex/my_manuscript.tex.aux"), CSYNC_NOT_EXCLUDED);
+        QCOMPARE(check_file_traversal("latex/songbook/my_manuscript.tex.aux"), CSYNC_FILE_EXCLUDE_LIST);
     }
 
     void check_csync_excluded_traversal()
@@ -377,10 +443,10 @@ private Q_SLOTS:
         QCOMPARE(check_file_traversal("foobar/my_manuscript.out"), CSYNC_FILE_EXCLUDE_LIST);
         QCOMPARE(check_file_traversal("latex_tmp/my_manuscript.run.xml"), CSYNC_FILE_EXCLUDE_LIST);
         QCOMPARE(check_file_traversal("word_tmp/my_manuscript.run.xml"), CSYNC_NOT_EXCLUDED);
-        QCOMPARE(check_file_traversal("latex/my_manuscript.tex.tmp"), CSYNC_NOT_EXCLUDED);
-        QCOMPARE(check_file_traversal("latex/songbook/my_manuscript.tex.tmp"), CSYNC_FILE_EXCLUDE_LIST);
+        QCOMPARE(check_file_traversal("latex/my_manuscript.tex.aux"), CSYNC_NOT_EXCLUDED);
+        QCOMPARE(check_file_traversal("latex/songbook/my_manuscript.tex.aux"), CSYNC_FILE_EXCLUDE_LIST);
 
-    #ifdef _WIN32
+#ifdef _WIN32
         QCOMPARE(check_file_traversal(" file_leading_space"), CSYNC_NOT_EXCLUDED);
         QCOMPARE(check_file_traversal("file_trailing_space "), CSYNC_NOT_EXCLUDED);
         QCOMPARE(check_file_traversal(" file_leading_and_trailing_space "), CSYNC_NOT_EXCLUDED);

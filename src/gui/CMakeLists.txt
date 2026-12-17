@@ -116,8 +116,49 @@ set(client_SRCS
     generalsettings.cpp
     infosettings.h
     infosettings.cpp
-    projectssettings.h
-    projectssettings.cpp
+    mainwindow/accountpanel.h
+    mainwindow/accountpanel.cpp
+    mainwindow/accountsetuptab.h
+    mainwindow/accountsetuptab.cpp
+    mainwindow/fileactivity.h
+    mainwindow/fileactivity.cpp
+    mainwindow/fileactivitymodel.h
+    mainwindow/fileactivitymodel.cpp
+    mainwindow/fileactivitytracker.h
+    mainwindow/fileactivitytracker.cpp
+    mainwindow/maintabs.h
+    mainwindow/maintabs.cpp
+    mainwindow/mainwindow.h
+    mainwindow/mainwindow.cpp
+    mainwindow/mainwindowutils.h
+    mainwindow/mainwindowutils.cpp
+    mainwindow/segmentedbar.h
+    mainwindow/segmentedbar.cpp
+    mainwindow/signinpage.h
+    mainwindow/signinpage.cpp
+    mainwindow/statspanel.h
+    mainwindow/statspanel.cpp
+    mainwindow/synccontrolpanel.h
+    mainwindow/synccontrolpanel.cpp
+    mainwindow/mainwindowmetrics.h
+    mainwindow/projectfilesmodel.h
+    mainwindow/projectfilesmodel.cpp
+    mainwindow/projectfilestab.h
+    mainwindow/projectfilestab.cpp
+    mainwindow/projectdetailpanel.h
+    mainwindow/projectdetailpanel.cpp
+    mainwindow/filedetailpanel.h
+    mainwindow/filedetailpanel.cpp
+    mainwindow/projectsfiltermodel.h
+    mainwindow/projectsfiltermodel.cpp
+    mainwindow/projectsmodel.h
+    mainwindow/projectsmodel.cpp
+    mainwindow/projectstab.h
+    mainwindow/projectstab.cpp
+    mainwindow/projectsynctracker.h
+    mainwindow/projectsynctracker.cpp
+    mainwindow/syncedbardelegate.h
+    mainwindow/syncedbardelegate.cpp
     legalnotice.h
     legalnotice.cpp
     ignorelisteditor.h
@@ -256,6 +297,8 @@ set(client_SRCS
     creds/credentialsfactory.h
     activity/talkreply.cpp
     creds/credentialsfactory.cpp
+    creds/credentialsprompt.h
+    creds/credentialsprompt.cpp
     creds/httpcredentialsgui.h
     creds/httpcredentialsgui.cpp
     creds/flow2auth.h

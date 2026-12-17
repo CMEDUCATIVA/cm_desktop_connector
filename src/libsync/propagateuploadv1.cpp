@@ -193,8 +193,7 @@ void PropagateUploadFileV1::startNextChunk()
         parallelChunkUpload = false;
     }
 
-    if (parallelChunkUpload && (propagator()->_activeJobList.count() < propagator()->maximumActiveTransferJob())
-        && _currentChunk < _chunkCount) {
+    if (parallelChunkUpload && (propagator()->_activeJobList.count() < propagator()->parallelUploads()) && _currentChunk < _chunkCount) {
         startNextChunk();
     }
     if (!parallelChunkUpload || _chunkCount - _currentChunk <= 0) {

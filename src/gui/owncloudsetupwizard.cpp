@@ -123,6 +123,36 @@ void OwncloudSetupWizard::runWizardForLoginFlow(QObject *obj, const char *amembe
     owncloudSetupWizard.clear();
 }
 
+AccountWizardController *OwncloudSetupWizard::runInPage(QObject *obj, const char *amember, const QUrl &loginFlowServerUrl)
+{
+    if (!owncloudSetupWizard.isNull()) {
+        const auto inPage = !owncloudSetupWizard->_qmlWizardWindow && owncloudSetupWizard->_qmlController;
+        if (inPage && !owncloudSetupWizard->_finished && loginFlowServerUrl.isEmpty()) {
+            return owncloudSetupWizard->_qmlController;
+        }
+        owncloudSetupWizard->finish(QDialog::Rejected);
+    }
+
+    owncloudSetupWizard = new OwncloudSetupWizard;
+    connect(owncloudSetupWizard, SIGNAL(ownCloudWizardDone(int)), obj, amember);
+    auto *controller = new AccountWizardController(owncloudSetupWizard);
+    if (!loginFlowServerUrl.isEmpty()) {
+        if (!controller->setServerUrlForLoginFlow(loginFlowServerUrl)) {
+            qCWarning(lcWizard) << "Cannot start the account wizard for URI login flow with an unconfigured server URL.";
+            Q_EMIT owncloudSetupWizard->ownCloudWizardDone(QDialog::Rejected);
+            owncloudSetupWizard->deleteLater();
+            owncloudSetupWizard.clear();
+            return nullptr;
+        }
+        controller->submitServerUrl();
+    }
+
+    FolderMan::instance()->setSyncEnabled(false);
+    owncloudSetupWizard->_qmlController = controller;
+    connect(controller, &AccountWizardController::finished, owncloudSetupWizard, &OwncloudSetupWizard::finish);
+    return controller;
+}
+
 bool OwncloudSetupWizard::bringWizardToFrontIfVisible()
 {
     if (owncloudSetupWizard.isNull()

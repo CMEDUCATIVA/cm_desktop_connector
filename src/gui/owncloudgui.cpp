@@ -25,7 +25,6 @@
 #include "filedetails/sharemodel.h"
 #include "filedetails/sortedsharemodel.h"
 #include "folderman.h"
-#include "tray/usermodel.h"
 #include "governance/applygovernancelabel.h"
 #include "governance/deletegovernancelabel.h"
 #include "governance/getavailablegovernancelabels.h"
@@ -35,6 +34,7 @@
 #include "integration/fileactionsmodel.h"
 #include "logbrowser.h"
 #include "logger.h"
+#include "mainwindow/mainwindow.h"
 #include "notificationsoundplayer.h"
 #include "openfilemanager.h"
 #include "owncloudsetupwizard.h"
@@ -45,6 +45,7 @@
 #include "theme.h"
 #include "tray/trayaccountappsmodel.h"
 #include "tray/trayactivationpolicy.h"
+#include "tray/usermodel.h"
 #include "wheelhandler.h"
 #include "wizard/accountwizardcontroller.h"
 
@@ -121,6 +122,8 @@ ownCloudGui::ownCloudGui(Application *parent)
         this, &ownCloudGui::slotShowSettings);
 
     connect(_tray.data(), &Systray::openProjectsSettings, this, &ownCloudGui::slotShowProjectsSettings);
+    connect(_tray.data(), &Systray::openMainWindow, this, &ownCloudGui::slotShowMainWindow);
+    CredentialsPrompt::setCurrent(this);
 
 #ifdef Q_OS_MACOS
     connect(_tray.data(), &Systray::openSettingsForSandboxReapproval,
@@ -249,34 +252,16 @@ void ownCloudGui::slotOpenMainDialog()
 
 void ownCloudGui::slotTrayClicked(QSystemTrayIcon::ActivationReason reason)
 {
-    const auto currentUser = UserModel::instance()->currentUser();
-    if (reason == QSystemTrayIcon::DoubleClick && currentUser && currentUser->hasLocalFolder()) {
-        currentUser->openLocalFolder();
-    } else if (TrayActivationPolicy::opensPrimaryPopup(reason)) {
-#ifdef Q_OS_MACOS
-        // Focus loss can hide the popup before Qt emits the icon activation.
-        if (macOSTrayPopupWasVisibleAtCurrentMouseDown()) {
-            _tray->hideWindow();
-            return;
-        }
-#endif
-        if (AccountManager::instance()->accounts().isEmpty()) {
-            // Without a configured account the tray icon drives the setup wizard
-            // directly: open it, or bring the existing one back to front instead
-            // of opening a second wizard.
-            if (!OwncloudSetupWizard::bringWizardToFrontIfVisible()) {
-                slotNewAccountWizard();
-            }
-        } else if (_tray->raiseDialogs()) {
-            // Brings dialogs hidden by other apps to front, returns true if any raised
-        } else if (_tray->isOpen()) {
-            _tray->hideWindow();
-        } else {
-            _tray->showTrayPopup();
-        }
+    // CM Desktop Connector (UI-87): only a double click acts. It opens the main window, or the account wizard while
+    // there is no account. A single click does nothing; the right click shows the two-item menu of the icon.
+    if (reason != QSystemTrayIcon::DoubleClick) {
+        return;
     }
-    // FIXME: Also make sure that any auto updater dialogue https://github.com/owncloud/client/issues/5613
-    // or SSL error dialog also comes to front.
+    if (AccountManager::instance()->accounts().isEmpty()) {
+        slotNewAccountWizard();
+        return;
+    }
+    slotShowMainWindow();
 }
 
 void ownCloudGui::slotSyncStateChange(Folder *folder)
@@ -662,7 +647,19 @@ void ownCloudGui::slotNewAccountWizard()
         return;
     }
 #endif
-    OwncloudSetupWizard::runWizard(qApp, SLOT(slotownCloudWizardDone(int)), nullptr, true);
+    // CM Desktop Connector (UI-87): the wizard is the «New account» tab of the main window, not a window of its own.
+    // Asking again while it is open shows it as it was.
+    slotNewAccountWizardForLoginFlow({});
+}
+
+void ownCloudGui::slotNewAccountWizardForLoginFlow(const QUrl &serverUrl)
+{
+    auto *controller = OwncloudSetupWizard::runInPage(qApp, SLOT(slotownCloudWizardDone(int)), serverUrl);
+    if (!controller) {
+        return;
+    }
+    slotShowMainWindow();
+    _mainWindow->showAccountSetup(controller);
 }
 
 void ownCloudGui::slotShowGuiMessage(const QString &title, const QString &message)
@@ -697,17 +694,40 @@ void ownCloudGui::slotShowSettings()
 
 void ownCloudGui::slotShowProjectsSettings()
 {
-    const auto dialogAlreadyExisted = !_settingsDialog.isNull();
-    slotShowSettings();
-    if (_settingsDialog.isNull()) {
-        return;
+    // The projects are chosen in the «Projects» tab of the main window (UI-87).
+    slotShowMainWindow();
+    _mainWindow->tabs()->open(MainTabs::Tab::Projects);
+}
+
+ownCloudGui::~ownCloudGui()
+{
+    if (CredentialsPrompt::current() == this) {
+        CredentialsPrompt::setCurrent(nullptr);
     }
-    if (dialogAlreadyExisted) {
-        _settingsDialog->showProjects();
-    } else {
-        // Its constructor queued showFirstPage(): it opens on Projects instead.
-        _settingsDialog->setInitialProjects();
+}
+
+void ownCloudGui::slotShowMainWindow()
+{
+    if (_mainWindow.isNull()) {
+        _mainWindow = new MainWindow;
+        _mainWindow->setAttribute(Qt::WA_DeleteOnClose, false);
+        connect(_mainWindow, &MainWindow::addAccountRequested, this, &ownCloudGui::slotNewAccountWizard);
+        connect(_mainWindow, &MainWindow::showLogRequested, this, &ownCloudGui::slotToggleLogBrowser);
+        connect(_mainWindow, &MainWindow::quitRequested, this, &QCoreApplication::quit);
     }
+    _mainWindow->showAndRaise();
+}
+
+bool ownCloudGui::askPassword(Account *account, HttpCredentialsGui *credentials)
+{
+    slotShowMainWindow(); // the window is created the first time it is needed
+    return _mainWindow->askPassword(account, credentials);
+}
+
+bool ownCloudGui::askBrowserSignIn(Account *account, WebFlowCredentials *credentials)
+{
+    slotShowMainWindow();
+    return _mainWindow->askBrowserSignIn(account, credentials);
 }
 
 void ownCloudGui::slotSettingsDialogActivated()
@@ -760,6 +780,9 @@ void ownCloudGui::slotShutdown()
     }
     if (!_logBrowser.isNull()) {
         _logBrowser->deleteLater();
+    }
+    if (!_mainWindow.isNull()) {
+        _mainWindow->deleteLater();
     }
 }
 

@@ -915,6 +915,15 @@ void SyncEngine::setNetworkLimits(int upload, int download)
     }
 }
 
+void SyncEngine::setParallelTransfers(int downloads, int uploads)
+{
+    _parallelDownloads = downloads;
+    _parallelUploads = uploads;
+    if (_propagator) {
+        _propagator->setParallelTransfers(downloads, uploads);
+    }
+}
+
 void SyncEngine::slotItemCompleted(const SyncFileItemPtr &item, const ErrorCategory category)
 {
     _progressInfo->setProgressComplete(*item);
@@ -1115,6 +1124,7 @@ void SyncEngine::finishSync()
 
     // apply the network limits to the propagator
     setNetworkLimits(_uploadLimit, _downloadLimit);
+    setParallelTransfers(_parallelDownloads, _parallelUploads);
 
     deleteStaleDownloadInfos(_syncItems);
     deleteStaleUploadInfos(_syncItems);

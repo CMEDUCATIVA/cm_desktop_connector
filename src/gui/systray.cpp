@@ -163,18 +163,8 @@ Systray::Systray()
     connect(UserModel::instance(), &UserModel::addAccount,
             this, &Systray::openAccountWizard);
 
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
-    connect(AccountManager::instance(), &AccountManager::accountAdded,
-        this, [this]{ showTrayPopup(); });
-#else
-    // Since the positioning of the QSystemTrayIcon is borked on non-Windows and non-macOS desktop environments,
-    // we hardcode the position of the tray to be in the center when we add a new account from somewhere like
-    // the wizard. Otherwise with the conventional method we end up with the tray appearing wherever the cursor
-    // is placed
-
-    connect(AccountManager::instance(), &AccountManager::accountAdded,
-        this, [this]{ showTrayPopup(WindowPosition::Center); });
-#endif
+    // CM Desktop Connector: Nextcloud opened its account popup next to the tray icon after every account added.
+    // The main window takes its place and already opens when the wizard finishes, so nothing opens here.
 }
 
 void Systray::create()
@@ -569,36 +559,17 @@ void Systray::setupContextMenu()
     // will not work on GNOME, as the old menu will not be correctly replaced.
     setContextMenu(_contextMenu);
 
+    // CM Desktop Connector (UI-87): only two items, so as not to confuse; everything else is in the main window.
+    QAction *open = nullptr;
     if (AccountManager::instance()->accounts().isEmpty()) {
-        _contextMenu->addAction(tr("Add account"), this, &Systray::openAccountWizard);
+        open = _contextMenu->addAction(tr("Add account"), this, &Systray::openAccountWizard);
     } else {
-        _contextMenu->addAction(tr("Open %1 Desktop", "Open Nextcloud main window. Placeholer will be the application name. Please keep it.").arg(APPLICATION_NAME), this, [this]{ showActivitiesWindow(); });
-        // CM Desktop Connector: the CDE's «Proyectos del escritorio» panel (which projects this computer syncs). The
-        // account URL is the CDE's desktop gateway (<CDE>/almacenamiento/escritorio); the panel lives at /proyectos.
-        _contextMenu->addAction(tr("Manage projects…"), this, &Systray::openManageProjects);
+        //: %1 is the application name, «CM Desktop Connector»
+        open = _contextMenu->addAction(tr("Open %1").arg(Theme::instance()->appNameGUI()), this, &Systray::openMainWindow);
     }
-
-    auto pauseAction = _contextMenu->addAction(tr("Pause sync"), this, &Systray::slotPauseAllFolders);
-    auto resumeAction = _contextMenu->addAction(tr("Resume sync"), this, &Systray::slotUnpauseAllFolders);
-    _contextMenu->addAction(tr("Settings"), this, &Systray::openSettings);
-    _contextMenu->addAction(tr("Help"), this, &Systray::openHelp);
-    _contextMenu->addAction(tr("Exit %1").arg(Theme::instance()->appNameGUI()), this, &Systray::shutdown);
-
-    connect(_contextMenu, &QMenu::aboutToShow, [=] {
-        const auto folders = FolderMan::instance()->map();
-
-        const auto allPaused = std::all_of(std::cbegin(folders), std::cend(folders), [](Folder *f) { return f->syncPaused(); });
-        const auto pauseText = folders.size() > 1 ? tr("Pause sync for all") : tr("Pause sync");
-        pauseAction->setText(pauseText);
-        pauseAction->setVisible(!allPaused);
-        pauseAction->setEnabled(!allPaused);
-
-        const auto anyPaused = std::any_of(std::cbegin(folders), std::cend(folders), [](Folder *f) { return f->syncPaused(); });
-        const auto resumeText = folders.size() > 1 ? tr("Resume sync for all") : tr("Resume sync");
-        resumeAction->setText(resumeText);
-        resumeAction->setVisible(anyPaused);
-        resumeAction->setEnabled(anyPaused);
-    });
+    _contextMenu->setDefaultAction(open);
+    _contextMenu->addSeparator();
+    _contextMenu->addAction(tr("Exit"), this, &Systray::shutdown);
 }
 
 void Systray::destroyDialog(QQuickWindow *dialog) const

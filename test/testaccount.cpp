@@ -8,9 +8,9 @@
  * any purpose.
  */
 
-#include <qglobal.h>
 #include <QTemporaryDir>
 #include <QtTest>
+#include <qglobal.h>
 
 #include "account.h"
 #include "accountstate.h"
@@ -20,7 +20,7 @@
 using namespace OCC;
 using namespace Qt::StringLiterals;
 
-class TestAccount: public QObject
+class TestAccount : public QObject
 {
     Q_OBJECT
 
@@ -145,17 +145,25 @@ private Q_SLOTS:
         QTest::addColumn<QString>("remotePath");
         QTest::addColumn<QString>("subPath");
         QTest::addColumn<QStringList>("expectedPaths");
+        QTest::addColumn<QStringList>("blackList");
 
-        QTest::newRow("root = /; requesting ''") << "" << "" << QStringList{ "A", "B", "C", "S" };
-        QTest::newRow("root = /; requesting A/") << "" << "A/" << QStringList{ "A/a1", "A/a2", "A/sub1" };
-        QTest::newRow("root = /; requesting A/sub1/") << "" << "A/sub1/" << QStringList{ "A/sub1/sub2" };
-        QTest::newRow("root = /; requesting A/sub1/sub2") << "" << "A/sub1/sub2/" << QStringList{};
-        QTest::newRow("root = /; requesting A/sub_nodownload/") << "" << "A/sub_nodownload/" << QStringList{};
-        QTest::newRow("root = /A; requesting A/") << "/A" << "A/" << QStringList{ "a1", "a2", "sub1" };
-        QTest::newRow("root = /A; requesting A/sub1") << "/A" << "A/sub1/" << QStringList{ "sub1/sub2" };
-        QTest::newRow("root = /A; requesting A/sub1/sub2") << "/A" << "A/sub1/sub2/" << QStringList{};
-        QTest::newRow("root = /A; requesting A/sub_nodownload/") << "/A" << "A/sub_nodownload/" << QStringList{};
-        QTest::newRow("root = /shared_nodownload; requesting shared_nodownload/") << "/shared_nodownload" << "shared_nodownload/" << QStringList{};
+        QTest::newRow("root = /; requesting ''") << "" << "" << QStringList{"A", "B", "C", "S"} << QStringList{};
+        QTest::newRow("root = /; requesting A/") << "" << "A/" << QStringList{"A/a1", "A/a2", "A/sub1"} << QStringList{};
+        QTest::newRow("root = /; requesting A/sub1/") << "" << "A/sub1/" << QStringList{"A/sub1/sub2"} << QStringList{};
+        QTest::newRow("root = /; requesting A/sub1/sub2") << "" << "A/sub1/sub2/" << QStringList{} << QStringList{};
+        QTest::newRow("root = /; requesting A/sub_nodownload/") << "" << "A/sub_nodownload/" << QStringList{} << QStringList{};
+        QTest::newRow("root = /A; requesting A/") << "/A" << "A/" << QStringList{"a1", "a2", "sub1"} << QStringList{};
+        QTest::newRow("root = /A; requesting A/sub1") << "/A" << "A/sub1/" << QStringList{"sub1/sub2"} << QStringList{};
+        QTest::newRow("root = /A; requesting A/sub1/sub2") << "/A" << "A/sub1/sub2/" << QStringList{} << QStringList{};
+        QTest::newRow("root = /A; requesting A/sub_nodownload/") << "/A" << "A/sub_nodownload/" << QStringList{} << QStringList{};
+        QTest::newRow("root = /shared_nodownload; requesting shared_nodownload/")
+            << "/shared_nodownload" << "shared_nodownload/" << QStringList{} << QStringList{};
+        // Excluded by «choose what to sync»: not created on demand (paths of the list are relative to the sync root).
+        QTest::newRow("root = /; requesting ''; B excluded") << "" << "" << QStringList{"A", "C", "S"} << QStringList{"B/"};
+        QTest::newRow("root = /; requesting A/; A/sub1 excluded") << "" << "A/" << QStringList{"A/a1", "A/a2"} << QStringList{"A/sub1/"};
+        QTest::newRow("root = /; requesting A/; A excluded") << "" << "A/" << QStringList{} << QStringList{"A/"};
+        QTest::newRow("root = /A; requesting A/; sub1 excluded") << "/A" << "A/" << QStringList{"a1", "a2"} << QStringList{"sub1/"};
+        QTest::newRow("root = /; requesting ''; a sibling with a longer name excluded") << "" << "" << QStringList{"A", "B", "C", "S"} << QStringList{"AB/"};
     }
 
     void testAccount_listRemoteFolder()
@@ -163,6 +171,7 @@ private Q_SLOTS:
         QFETCH(QString, remotePath);
         QFETCH(QString, subPath);
         QFETCH(QStringList, expectedPaths);
+        QFETCH(QStringList, blackList);
 
         FakeFolder fakeFolder{FileInfo::A12_B12_C12_S12()};
         fakeFolder.remoteModifier().mkdir("A/sub1");
@@ -178,9 +187,9 @@ private Q_SLOTS:
                 makeSharedNoDownload(subItem);
             }
         };
-        FileInfo sharedNoDownload { "shared_nodownload"_L1, { { "file1"_L1, 32 }, { "file2"_L1, 32 } } };
-        FileInfo sharedNoDownloadSub { "subdir"_L1, { { "file3"_L1, 32 }, { "file4"_L1, 32 } } };
-        FileInfo aSubSharedNoDownload { "sub_nodownload"_L1, { { "file4"_L1, 32 }, { "file5"_L1, 32 } } };
+        FileInfo sharedNoDownload{"shared_nodownload"_L1, {{"file1"_L1, 32}, {"file2"_L1, 32}}};
+        FileInfo sharedNoDownloadSub{"subdir"_L1, {{"file3"_L1, 32}, {"file4"_L1, 32}}};
+        FileInfo aSubSharedNoDownload{"sub_nodownload"_L1, {{"file4"_L1, 32}, {"file5"_L1, 32}}};
         sharedNoDownload.children.insert(sharedNoDownloadSub.name, std::move(sharedNoDownloadSub));
         makeSharedNoDownload(sharedNoDownload);
         makeSharedNoDownload(aSubSharedNoDownload);
@@ -197,20 +206,22 @@ private Q_SLOTS:
 
         QList<QString> receivedPaths;
 
-        QObject::connect(&lsPropFutureWatcher, &QFutureWatcher<QStringList>::finished,
-                            &localEventLoop, [&localEventLoop] () {
-                                qInfo() << "ls prop finished";
-                                localEventLoop.quit();
-                            });
+        QObject::connect(&lsPropFutureWatcher, &QFutureWatcher<QStringList>::finished, &localEventLoop, [&localEventLoop]() {
+            qInfo() << "ls prop finished";
+            localEventLoop.quit();
+        });
 
-        QObject::connect(&lsPropFutureWatcher, &QFutureWatcher<QStringList>::resultReadyAt,
-                            &localEventLoop, [&receivedPaths, &lsPropFutureWatcher] (int resultIndex) {
-                                qInfo() << "ls prop result at index" << resultIndex;
-                                const auto &newResultEntries = lsPropFutureWatcher.resultAt(resultIndex);
-                                receivedPaths.append(newResultEntries.fullPath);
-                            });
+        QObject::connect(&lsPropFutureWatcher,
+                         &QFutureWatcher<QStringList>::resultReadyAt,
+                         &localEventLoop,
+                         [&receivedPaths, &lsPropFutureWatcher](int resultIndex) {
+                             qInfo() << "ls prop result at index" << resultIndex;
+                             const auto &newResultEntries = lsPropFutureWatcher.resultAt(resultIndex);
+                             receivedPaths.append(newResultEntries.fullPath);
+                         });
 
         fakeFolder.syncJournal().clearFileTable(); // pretend we only need to fetch placeholders
+        fakeFolder.syncJournal().setSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, blackList);
 
         account->listRemoteFolder(&lsPropPromise, remotePath, subPath, &fakeFolder.syncJournal());
         localEventLoop.exec();
@@ -218,6 +229,40 @@ private Q_SLOTS:
         receivedPaths.sort();
         expectedPaths.sort();
         QCOMPARE_EQ(receivedPaths, expectedPaths);
+    }
+
+    void testAccount_listRemoteFolder_nothingWhileTheFolderWaitsForTheProjects()
+    {
+        FakeFolder fakeFolder{FileInfo::A12_B12_C12_S12()};
+        fakeFolder.syncJournal().clearFileTable(); // pretend we only need to fetch placeholders
+        const auto list = [&fakeFolder] {
+            QEventLoop localEventLoop;
+            auto lsPropPromise = QPromise<OCC::PlaceholderCreateInfo>{};
+            auto lsPropFutureWatcher = QFutureWatcher<OCC::PlaceholderCreateInfo>{};
+            lsPropFutureWatcher.setFuture(lsPropPromise.future());
+            QList<QString> receivedPaths;
+            QObject::connect(&lsPropFutureWatcher, &QFutureWatcher<QStringList>::finished, &localEventLoop, [&localEventLoop] {
+                localEventLoop.quit();
+            });
+            QObject::connect(&lsPropFutureWatcher,
+                             &QFutureWatcher<QStringList>::resultReadyAt,
+                             &localEventLoop,
+                             [&receivedPaths, &lsPropFutureWatcher](int resultIndex) {
+                                 receivedPaths.append(lsPropFutureWatcher.resultAt(resultIndex).fullPath);
+                             });
+            fakeFolder.account()->listRemoteFolder(&lsPropPromise, QString(), QString(), &fakeFolder.syncJournal());
+            localEventLoop.exec();
+            receivedPaths.sort();
+            return receivedPaths;
+        };
+
+        // Windows asks for the content of the folder (the Explorer opened it) while the list of projects is on its
+        // way: nothing is created, whatever the CDE holds. Once the list has come, the folder is populated as usual.
+        fakeFolder.syncJournal().setWaitingForProjects(true);
+        QVERIFY(fakeFolder.syncJournal().isWaitingForProjects());
+        QCOMPARE_EQ(list(), QStringList{});
+        fakeFolder.syncJournal().setWaitingForProjects(false);
+        QCOMPARE_EQ(list(), (QStringList{"A", "B", "C", "S"}));
     }
 };
 

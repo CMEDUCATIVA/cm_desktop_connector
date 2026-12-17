@@ -867,7 +867,7 @@ void Application::slotAccountStateRemoved(AccountState *accountState)
     if (_gui && AccountManager::instance()->accounts().isEmpty()) {
         // allow to add a new account if there is non any more. Always think
         // about single account theming!
-        OwncloudSetupWizard::runWizard(this, SLOT(slotownCloudWizardDone(int)));
+        _gui->slotNewAccountWizard();
     }
 }
 
@@ -945,7 +945,7 @@ void Application::slotownCloudWizardDone(int res)
 
         // «Start with Windows» is applied by the wizard (its folder page asks). «Continue» goes on to Settings →
         // Projects, to choose which projects appear in the folder (UI-66 2.8): the wizard no longer just closes.
-        Q_EMIT Systray::instance()->openProjectsSettings();
+        Q_EMIT Systray::instance()->openMainWindow();
     }
 }
 

@@ -347,6 +347,10 @@ if(BUILD_OWNCLOUD_OSX_BUNDLE)
     configure_file(sync-exclude.lst bin/${OWNCLOUD_OSX_BUNDLE}/Contents/Resources/sync-exclude.lst COPYONLY)
 elseif(BUILD_CLIENT)
     install( FILES sync-exclude.lst DESTINATION ${SYSCONFDIR}/${APPLICATION_SHORTNAME} )
+    if(WIN32)
+        # ConfigFile::excludeFileFromSystem() reads it next to the executable on Windows.
+        install(FILES sync-exclude.lst DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif()
     configure_file(sync-exclude.lst bin/sync-exclude.lst COPYONLY)
 endif()
 

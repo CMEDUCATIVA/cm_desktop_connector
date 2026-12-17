@@ -70,4 +70,36 @@
         <file>src/gui/integration/FileActionsWindow.qml</file>
         <file>src/gui/GovernanceLabelsDialog.qml</file>
     </qresource>
+    <qresource prefix="/cmdc">
+        <file alias="octicons/alert.svg">src/gui/mainwindow/icons/alert.svg</file>
+        <file alias="octicons/check.svg">src/gui/mainwindow/icons/check.svg</file>
+        <file alias="octicons/check-circle-fill.svg">src/gui/mainwindow/icons/check-circle-fill.svg</file>
+        <file alias="octicons/circle-slash.svg">src/gui/mainwindow/icons/circle-slash.svg</file>
+        <file alias="octicons/clock.svg">src/gui/mainwindow/icons/clock.svg</file>
+        <file alias="octicons/database.svg">src/gui/mainwindow/icons/database.svg</file>
+        <file alias="octicons/download.svg">src/gui/mainwindow/icons/download.svg</file>
+        <file alias="octicons/file-directory.svg">src/gui/mainwindow/icons/file-directory.svg</file>
+        <file alias="octicons/gear.svg">src/gui/mainwindow/icons/gear.svg</file>
+        <file alias="octicons/globe.svg">src/gui/mainwindow/icons/globe.svg</file>
+        <file alias="octicons/history.svg">src/gui/mainwindow/icons/history.svg</file>
+        <file alias="octicons/pause.svg">src/gui/mainwindow/icons/pause.svg</file>
+        <file alias="octicons/person.svg">src/gui/mainwindow/icons/person.svg</file>
+        <file alias="octicons/person-add.svg">src/gui/mainwindow/icons/person-add.svg</file>
+        <file alias="octicons/play.svg">src/gui/mainwindow/icons/play.svg</file>
+        <file alias="octicons/sign-out.svg">src/gui/mainwindow/icons/sign-out.svg</file>
+        <file alias="octicons/sync.svg">src/gui/mainwindow/icons/sync.svg</file>
+        <file alias="octicons/tools.svg">src/gui/mainwindow/icons/tools.svg</file>
+        <file alias="octicons/triangle-down.svg">src/gui/mainwindow/icons/triangle-down.svg</file>
+        <file alias="octicons/x-circle-fill.svg">src/gui/mainwindow/icons/x-circle-fill.svg</file>
+        <file alias="octicons/x.svg">src/gui/mainwindow/icons/x.svg</file>
+        <file alias="octicons/zap.svg">src/gui/mainwindow/icons/zap.svg</file>
+        <file alias="octicons/arrow-down.svg">src/gui/mainwindow/icons/arrow-down.svg</file>
+        <file alias="octicons/arrow-up.svg">src/gui/mainwindow/icons/arrow-up.svg</file>
+        <file alias="octicons/cloud.svg">src/gui/mainwindow/icons/cloud.svg</file>
+        <file alias="octicons/file-directory-fill.svg">src/gui/mainwindow/icons/file-directory-fill.svg</file>
+        <file alias="octicons/link-external.svg">src/gui/mainwindow/icons/link-external.svg</file>
+        <file alias="octicons/search.svg">src/gui/mainwindow/icons/search.svg</file>
+        <file alias="octicons/eye.svg">src/gui/mainwindow/icons/eye.svg</file>
+        <file alias="octicons/eye-closed.svg">src/gui/mainwindow/icons/eye-closed.svg</file>
+    </qresource>
 </RCC>

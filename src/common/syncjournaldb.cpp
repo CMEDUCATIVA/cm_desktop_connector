@@ -44,6 +44,11 @@ namespace OCC {
 
 Q_LOGGING_CATEGORY(lcDb, "nextcloud.sync.database", QtInfoMsg)
 
+namespace
+{
+const auto waitingForProjectsKey = u"cmdc_waiting_for_projects"_s;
+}
+
 #define GET_FILE_RECORD_QUERY \
         "SELECT path, inode, modtime, type, md5, fileid, remotePerm, filesize," \
         "  ignoredChildrenRemote, contentchecksumtype.name || ':' || contentChecksum, e2eMangledName, isE2eEncrypted, e2eCertificateFingerprint, " \
@@ -1309,6 +1314,19 @@ qint64 SyncJournalDb::keyValueStoreGetInt(const QString &key, qint64 defaultValu
     }
 
     return query->int64Value(0);
+}
+
+bool SyncJournalDb::isWaitingForProjects()
+{
+    return keyValueStoreGetInt(waitingForProjectsKey, 0) == 1;
+}
+
+void SyncJournalDb::setWaitingForProjects(bool waiting)
+{
+    keyValueStoreSet(waitingForProjectsKey, waiting ? 1 : 0);
+    // No sync follows while the folder waits, and only a sync or a clean exit commits the open transaction:
+    // without this commit, a crash or a killed process would lose the state and the next start would sync.
+    commit(u"waiting for projects"_s);
 }
 
 void SyncJournalDb::keyValueStoreDelete(const QString &key)

@@ -80,11 +80,12 @@ void showInFileManager(const QString &localPath)
 {
     if (Utility::isWindows()) {
 #ifdef Q_OS_WIN
-            if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows7)
-                return;
+        if (QOperatingSystemVersion::current() < QOperatingSystemVersion::Windows7) {
+            return;
+        }
 #endif
 
-        const QString explorer = "explorer.exe "; // FIXME: we trust it's in PATH
+        const QString explorer = "explorer.exe"; // FIXME: we trust it's in PATH
         QFileInfo fi(localPath);
 
         // canonicalFilePath returns empty if the file does not exist
@@ -104,8 +105,10 @@ void showInFileManager(const QString &localPath)
             // only around the path. Use setNativeArguments to bypass this logic.
             p.setNativeArguments(nativeArgs);
 #endif
-            p.start(explorer, QStringList {});
-            p.waitForFinished(5000);
+            // Not waited for: to draw the folder, the Explorer asks this program for the state of its files, which a
+            // program waiting here cannot answer; the wait then ended by closing the Explorer before its window opened.
+            p.setProgram(explorer);
+            p.startDetached();
         }
     } else if (Utility::isMac()) {
         QProcess::startDetached("/usr/bin/open", {"-R", localPath});

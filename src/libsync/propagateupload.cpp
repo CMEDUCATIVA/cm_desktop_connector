@@ -301,6 +301,12 @@ void PropagateUploadFileCommon::startUploadFile() {
         return;
     }
 
+    // Waits its turn behind the uploads that asked before it.
+    if (!propagator()->takeTransferPlace(this, SyncFileItem::Up, [this] {
+            startUploadFile();
+        })) {
+        return;
+    }
     propagator()->_activeJobList.append(this);
 
     if (!_deleteExisting) {

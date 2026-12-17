@@ -314,6 +314,7 @@ void OCC::HydrationJob::slotFetchMetadataJobFinished(int statusCode, const QStri
             }
 
             connect(qobject_cast<GETEncryptedFileJob *>(_job), &GETEncryptedFileJob::finishedSignal, this, &HydrationJob::onGetFinished);
+            followProgress();
             _job->start();
             return;
         }
@@ -358,7 +359,15 @@ void OCC::HydrationJob::handleNewConnection()
         _job->setDecompressionThresholdBase(_fileTotalSize);
     }
     connect(_job, &GETFileJob::finishedSignal, this, &HydrationJob::onGetFinished);
+    followProgress();
     _job->start();
+}
+
+void OCC::HydrationJob::followProgress()
+{
+    connect(_job, &GETFileJob::downloadProgress, this, [this](qint64 received, qint64 total) {
+        Q_EMIT progress(this, received, total > 0 ? total : _fileTotalSize);
+    });
 }
 
 void OCC::HydrationJob::handleNewConnectionForEncryptedFile()

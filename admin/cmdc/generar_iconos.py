@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # CM Desktop Connector: genera los iconos de la marca a partir del icono «cloud-sync» de Iconoir (MIT, ver
-# admin/cmdc/ICONOS_LICENCIA.md). Regla: sin fondo; trazo blanco sobre fondos oscuros y azul #05002C sobre claros.
-#   theme/colored/CMDesktopConnector-icon.svg                 icono del programa (.exe, menú Inicio, ventanas): azul
+# admin/cmdc/ICONOS_LICENCIA.md). Regla: el icono del programa lleva su propio fondo (cuadrado redondeado azul #05002C
+# con la nube en blanco), porque Windows lo muestra igual con el tema claro y el oscuro; la bandeja, sin fondo, cambia
+# de color con el tema: trazo blanco sobre la barra oscura y azul #05002C sobre la clara.
+#   theme/colored/CMDesktopConnector-icon.svg                 icono del programa (.exe, acceso directo, barra de tareas,
+#                                                             ventanas): cuadrado azul con la nube blanca
 #   theme/colored/es.cmeducativa...-icon.svg                  el mismo (Linux)
 #   theme/colored/CMDesktopConnector-w10startmenu.svg         mosaico del menú Inicio (fondo #05002C del manifiesto): blanco
 #   theme/colored/icons/CMDesktopConnector-icon-win-folder.svg carpeta del Explorador con el icono en blanco
@@ -28,6 +31,8 @@ def nube(color, trazo, transform):
 
 def escribir(rel, contenido):
     ruta = os.path.join(T, rel)
+    if os.path.exists(ruta) and open(ruta, encoding='utf-8').read() == contenido:
+        return  # igual que antes: sus PNG siguen valiendo
     open(ruta, 'w', encoding='utf-8', newline='\n').write(contenido)
     base = os.path.splitext(os.path.basename(ruta))[0]
     for png in set(glob.glob(os.path.join(os.path.dirname(ruta), f'*{base}*.png'))):
@@ -37,10 +42,15 @@ def escribir(rel, contenido):
 def app(color, q):
     return CAB.format(q=q) + f'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">{nube(color, 1.7, "translate(32 30) scale(8)")}</svg>\n'
 
-escribir(r'colored\CMDesktopConnector-icon.svg', app(AZUL, 'icono del programa, azul #05002C sin fondo'))
+def programa(q):
+    # Margen de 8 px para que el cuadrado no toque el borde del icono; la nube, centrada y algo más gruesa para 16 px.
+    return (CAB.format(q=q) + '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">'
+            f'<rect x="8" y="8" width="240" height="240" rx="52" fill="{AZUL}"/>{nube(BLANCO, 2.0, "translate(44 43) scale(7)")}</svg>\n')
+
+escribir(r'colored\CMDesktopConnector-icon.svg', programa('icono del programa, nube blanca sobre cuadrado azul #05002C'))
 linux = [l for l in glob.glob(os.path.join(T, 'colored', '*cmdesktopconnector-icon.svg')) if os.path.basename(l).startswith('es.')]
 for l in linux:
-    escribir(os.path.relpath(l, T), app(AZUL, 'icono del programa (Linux), azul #05002C sin fondo'))
+    escribir(os.path.relpath(l, T), programa('icono del programa (Linux), nube blanca sobre cuadrado azul #05002C'))
 escribir(r'colored\CMDesktopConnector-w10startmenu.svg', app(BLANCO, 'mosaico del menú Inicio: blanco sobre el #05002C del manifiesto'))
 escribir(r'colored\icons\CMDesktopConnector-icon-win-folder.svg', CAB.format(q='carpeta sincronizada en el Explorador') +
          '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">'

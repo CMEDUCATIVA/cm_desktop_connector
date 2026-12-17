@@ -530,6 +530,9 @@ void VfsCfApi::scheduleHydrationJob(const QString &requestId, const QString &fol
     job->setE2eMangledName(record._e2eMangledName);
     job->setFileTotalSize(record._fileSize);
     connect(job, &HydrationJob::finished, this, &VfsCfApi::onHydrationJobFinished);
+    connect(job, &HydrationJob::progress, this, [this](HydrationJob *hydration, qint64 received, qint64 total) {
+        Q_EMIT hydrationProgress(hydration->folderPath(), received, total);
+    });
     d->hydrationJobs << job;
     job->start();
     Q_EMIT hydrationRequestReady(requestId);
@@ -540,6 +543,9 @@ void VfsCfApi::onHydrationJobFinished(HydrationJob *job)
     Q_ASSERT(d->hydrationJobs.contains(job));
     qCInfo(lcCfApi) << "Hydration job finished" << job->requestId() << job->folderPath() << job->status();
     Q_EMIT hydrationRequestFinished(job->requestId());
+    if (job->status() == HydrationJob::Success) {
+        Q_EMIT fileHydrated(job->folderPath(), job->fileTotalSize());
+    }
     if (!job->errorString().isEmpty()) {
         params().account->reportClientStatus(ClientStatusReportingStatus::DownloadError_Virtual_File_Hydration_Failure);
         Q_EMIT failureHydrating(job->errorCode(), job->statusCode(), job->errorString(), job->folderPath());

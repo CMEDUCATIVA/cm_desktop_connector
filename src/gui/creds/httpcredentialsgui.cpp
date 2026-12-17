@@ -4,18 +4,19 @@
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
 
+#include "creds/httpcredentialsgui.h"
+#include "account.h"
+#include "common/asserts.h"
+#include "creds/credentialsprompt.h"
+#include "networkjobs.h"
+#include "theme.h"
+#include <QBuffer>
+#include <QDesktopServices>
 #include <QInputDialog>
 #include <QLabel>
-#include <QDesktopServices>
+#include <QMessageBox>
 #include <QNetworkReply>
 #include <QTimer>
-#include <QBuffer>
-#include "creds/httpcredentialsgui.h"
-#include "theme.h"
-#include "account.h"
-#include "networkjobs.h"
-#include <QMessageBox>
-#include "common/asserts.h"
 
 using namespace QKeychain;
 
@@ -34,6 +35,11 @@ void HttpCredentialsGui::askFromUser()
 
 void HttpCredentialsGui::askFromUserAsync()
 {
+    // CM Desktop Connector asks in the body of its main window when it can.
+    if (auto *prompt = CredentialsPrompt::current(); prompt && prompt->askPassword(_account, this)) {
+        return;
+    }
+
     // First, we will check what kind of auth we need.
     auto job = new DetermineAuthTypeJob(_account->sharedFromThis(), this);
     QObject::connect(job, &DetermineAuthTypeJob::authType, this, [this](DetermineAuthTypeJob::AuthType type) {
@@ -89,6 +95,19 @@ void HttpCredentialsGui::showDialog()
         }
         Q_EMIT asked();
     });
+}
+
+void HttpCredentialsGui::setPasswordFromUser(const QString &password)
+{
+    _password = password;
+    _ready = true;
+    persist();
+    Q_EMIT asked();
+}
+
+void HttpCredentialsGui::giveUpAsking()
+{
+    Q_EMIT asked();
 }
 
 QString HttpCredentialsGui::requestAppPasswordText(const Account *account)

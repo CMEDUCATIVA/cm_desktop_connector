@@ -69,7 +69,7 @@ QStringList findConflicts(const FileInfo &dir)
 {
     QStringList conflicts;
     for (const auto &item : dir.children) {
-        if (item.name.contains("(conflicted copy")) {
+        if (item.name.contains("(copia en conflicto")) {
             conflicts.append(item.path());
         }
     }
@@ -84,7 +84,7 @@ bool expectAndWipeConflict(FileModifier &local, FileInfo state, const QString pa
         return false;
     }
     for (const auto &item : std::as_const(base->children)) {
-        if (item.name.startsWith(pathComponents.fileName()) && item.name.contains("(conflicted copy")) {
+        if (item.name.startsWith(pathComponents.fileName()) && item.name.contains("(copia en conflicto")) {
             local.remove(item.path());
             return true;
         }

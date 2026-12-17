@@ -184,7 +184,7 @@ private Q_SLOTS:
             }
             propConnected = true;
             connect(propagator.data(), &OwncloudPropagator::touchedFile, [&](const QString &s) {
-                if (s.contains("conflicted copy")) {
+                if (s.contains("copia en conflicto")) {
                     QCOMPARE(conflictFile, QString());
                     conflictFile = s;
                     return;

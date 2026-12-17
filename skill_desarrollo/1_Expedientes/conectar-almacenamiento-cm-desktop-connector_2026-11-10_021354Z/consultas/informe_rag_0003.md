@@ -1,10 +1,10 @@
 ---
-version: "0001"
-fecha: "2026-11-10"
+version: "0003"
+fecha: "2026-12-16"
 ---
-# Informe RAG 0001 — Conectar el Almacenamiento con cm_desktop_connector
+# Informe RAG 0003 — Conectar el Almacenamiento con cm_desktop_connector
 
-Versión del documento: 0001
+Versión del documento: 0003
 
 ## Consulta
 
@@ -65,3 +65,36 @@ Del contexto se filtraron las entidades y relaciones relacionadas con almacenami
 - **Pendiente de verificar en código y con el usuario:**
   - el contenido real de la página `conexion` de producción;
   - el modelo de alumnos y proyectos.
+
+## Consulta del 2026-12-16 (fase 2: escribir desde el escritorio)
+
+- **Fecha:** 2026-12-16, hacia las 17:30 UTC.
+- **Memoria:**
+  - `GET /estado` → 200, `engine.workspace` = `op_cmproyectos` (BIMNEMO 1.5.13);
+  - 548 documentos: 547 procesados y 1 fallido («El proveedor de IA tardó demasiado en contestar»).
+- **Credencial:** el token de la sección RAG de `acceso.md`, pasado solo al proceso. No aparece en este expediente.
+- **Ruta:** `POST /buscar`, modo `mix`.
+
+| # | Consulta | Resultado |
+|---|---|---|
+| 1 | Pasarela del escritorio CM Desktop Connector fase 2: subir, PUT, MKCOL, MOVE, DELETE, permisos, `oc:permissions` | 201, `context` vacío |
+| 2 | Permisos por carpeta, niveles, matriz, cargar, editar, descargar; escritorio; sincronizar | 201, vacío |
+| 3 | Versiones de archivo, nueva versión, papelera, cuota del proyecto, 507, 413 | 201, vacío |
+| 4 | Mover entre proyectos: copiar y papelera, decisión | 201, vacío |
+| 5 | Conflictos de sincronización, `etag`, `If-Match`, copia de conflicto en el escritorio | 201, vacío |
+| 6 | Reintento: la consulta 2 del 2026-11-10 tal cual («Sincronizar archivos del almacenamiento con un cliente de escritorio Nextcloud WebDAV»), que entonces dio unos 110 000 caracteres | 201, vacío |
+| 7 | Reintento corto: «permisos de carpeta» | 201, vacío |
+
+**Resultado:** la búsqueda no devolvió contexto con estas consultas. La memoria tiene los documentos procesados, y la misma consulta de noviembre devolvía contexto: el fallo parece de la recuperación, no de la memoria. No se puede afirmar más. Se hicieron dos reintentos y se paró ahí, como pide el método. **No se recuperó conocimiento** y no se puede afirmar que la memoria no contenga reglas sobre esto.
+
+**Fichas candidatas por su nombre** (`GET /archivos`, solo para identificarlas; el listado no recupera su contenido):
+- `matriz-de-permisos-del-almacenamiento_0001.md`
+- `permisos-por-carpeta-del-almacenamiento_0001.md`
+- `versiones-y-papelera-del-almacenamiento_0003.md`
+- `copia-a-la-papelera-la-hace-el-sistema_0001.md`
+- `inc-borrar-sin-permiso-desaparece-solo-en-local_0001.md`
+- `almacenamiento-nivel-base-desde-roles-y-permisos_0004.md`
+
+Su nombre coincide con temas de la fase 2. Eso no prueba que sean pertinentes.
+
+**Qué cambia en el plan (versión 0003):** el usuario ordenó el 2026-12-16 «no me toques la memoria RAG». El paso RAG queda **omitido por orden del usuario**: no se repiten las consultas ni se consulta la memoria en este expediente mientras el usuario no lo pida. La solución 0007 se apoya solo en el código de producción y en el del cliente. Las consultas anteriores fueron de solo lectura (`/estado`, `/buscar`, `/archivos`); no se escribió nada en la memoria.

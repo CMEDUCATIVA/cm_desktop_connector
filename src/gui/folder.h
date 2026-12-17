@@ -200,6 +200,14 @@ public:
     [[nodiscard]] bool syncPaused() const;
 
     /**
+     * CM Desktop Connector: the folder waits for the list of projects of the CDE before its first sync, so that no
+     * project folder is created before the projects that are not chosen are excluded. While waiting it cannot sync,
+     * whether paused or not; kept in the sync journal, so a restart keeps waiting.
+     */
+    [[nodiscard]] bool isWaitingForProjects() const;
+    void setWaitingForProjects(bool waiting);
+
+    /**
      * Returns true when the folder may sync.
      */
     [[nodiscard]] bool canSync() const;
@@ -633,6 +641,9 @@ private:
     bool _hasSwitchedToVfs = false;
 
     bool _silenceErrorsUntilNextSync = false;
+
+    /** CM Desktop Connector: no sync until the list of projects of the CDE has come (isWaitingForProjects()). */
+    bool _waitingForProjects = false;
 
 #ifdef Q_OS_MACOS
     /** Whether this folder needs the user to re-approve access for macOS sandbox.

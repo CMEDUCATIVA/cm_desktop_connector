@@ -79,6 +79,7 @@ Folder::Folder(const FolderDefinition &definition,
     const auto folderOk = checkLocalPath();
 
     _syncResult.setFolder(_definition.alias);
+    _waitingForProjects = _journal.isWaitingForProjects();
 
     _engine.reset(new SyncEngine(_accountState->account(), path(), initializeSyncOptions(), remotePath(), &_journal));
     // pass the setting if hidden files are to be ignored, will be read in csync_update
@@ -360,6 +361,22 @@ bool Folder::syncPaused() const
     return _definition.paused;
 }
 
+bool Folder::isWaitingForProjects() const
+{
+    return _waitingForProjects;
+}
+
+void Folder::setWaitingForProjects(bool waiting)
+{
+    if (waiting == _waitingForProjects) {
+        return;
+    }
+    _waitingForProjects = waiting;
+    _journal.setWaitingForProjects(waiting);
+    Q_EMIT syncStateChange();
+    Q_EMIT canSyncChanged();
+}
+
 bool Folder::canSync() const
 {
 #ifdef Q_OS_MACOS
@@ -367,7 +384,7 @@ bool Folder::canSync() const
         return false;
     }
 #endif
-    return !syncPaused() && accountState()->isConnected() && _syncResult.status() != SyncResult::SetupError;
+    return !syncPaused() && !_waitingForProjects && accountState()->isConnected() && _syncResult.status() != SyncResult::SetupError;
 }
 
 void Folder::setSyncPaused(bool paused)
@@ -1322,6 +1339,7 @@ void Folder::setDirtyNetworkLimits()
     }
 
     _engine->setNetworkLimits(uploadLimit, downloadLimit);
+    _engine->setParallelTransfers(cfg.parallelDownloads(), cfg.parallelUploads());
 }
 
 void Folder::slotSyncError(const QString &message, ErrorCategory category)

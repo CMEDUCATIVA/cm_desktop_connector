@@ -128,6 +128,42 @@ private Q_SLOTS:
         QCOMPARE(storedRecord._folderQuota.bytesUsed, 100);
     }
 
+    void testWaitingForProjectsIsCommittedAtOnce()
+    {
+        // CM Desktop Connector: the account setup sets the state and no sync follows, so it must not wait in the
+        // open transaction for a sync or a clean exit: a killed process would start again without it and sync.
+        // What a new start finds is what is on disk: a copy of the database and of its write-ahead log, read
+        // apart, holds only what was committed.
+        const auto committedValue = [this] {
+            QTemporaryDir copyDir;
+            const auto copy = copyDir.path() + u"/copy.db"_s;
+            const auto wal = _db.databaseFilePath() + u"-wal"_s;
+            if (!QFile::copy(_db.databaseFilePath(), copy) || (QFile::exists(wal) && !QFile::copy(wal, copy + u"-wal"_s))) {
+                return -1;
+            }
+            SqlDatabase other;
+            if (!other.openOrCreateReadWrite(copy)) {
+                return -2;
+            }
+            SqlQuery query(other);
+            query.prepare("SELECT value FROM key_value_store WHERE key = 'cmdc_waiting_for_projects';");
+            if (!query.exec() || !query.next().hasData) {
+                return -3;
+            }
+            return query.intValue(0);
+        };
+
+        // The account setup writes the selective sync lists first, which leaves a transaction open.
+        _db.setSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, {});
+        QVERIFY(!_db.isWaitingForProjects());
+        _db.setWaitingForProjects(true);
+        QVERIFY(_db.isWaitingForProjects());
+        QCOMPARE(committedValue(), 1);
+        _db.setWaitingForProjects(false);
+        QVERIFY(!_db.isWaitingForProjects());
+        QCOMPARE(committedValue(), 0);
+    }
+
     void testFolderMigration() {
         const auto quotaBytesUsed =  QStringLiteral("quotaBytesUsed");
         const auto quotaBytesAvailable =  QStringLiteral("quotaBytesAvailable");

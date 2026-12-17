@@ -8,9 +8,10 @@
  * any purpose.
  */
 
-#include <QtTest>
 #include "syncenginetestutils.h"
+#include <QtTest>
 #include <syncengine.h>
+#include <syncresult.h>
 
 using namespace OCC;
 
@@ -95,6 +96,122 @@ private Q_SLOTS:
         QCOMPARE(newBigFolder.count(), 0);
         QCOMPARE(sizeRequests.count(), 0);
         QCOMPARE(fakeFolder.currentLocalState(), fakeFolder.currentRemoteState());
+    }
+
+    void testFolderLeavingThisComputerIsRemovedItemByItem()
+    {
+        FakeFolder fakeFolder{FileInfo{}};
+        fakeFolder.remoteModifier().mkdir("P");
+        fakeFolder.remoteModifier().mkdir("P/sub");
+        fakeFolder.remoteModifier().insert("P/a", 10);
+        fakeFolder.remoteModifier().insert("P/b", 20);
+        fakeFolder.remoteModifier().insert("P/sub/c", 30);
+        fakeFolder.remoteModifier().insert("other", 5);
+        QVERIFY(fakeFolder.syncOnce());
+        const auto remoteBefore = fakeFolder.currentRemoteState();
+
+        // Each completion is noted with how many turns of the event loop went by: one item per turn.
+        auto turns = 0;
+        QTimer turnCounter;
+        turnCounter.setInterval(0);
+        connect(&turnCounter, &QTimer::timeout, &turnCounter, [&turns] {
+            ++turns;
+        });
+        turnCounter.start();
+        QStringList completed;
+        QList<int> completedAtTurn;
+        connect(&fakeFolder.syncEngine(), &SyncEngine::itemCompleted, &fakeFolder.syncEngine(), [&](const SyncFileItemPtr &item) {
+            QCOMPARE(item->_instruction, CSYNC_INSTRUCTION_REMOVE);
+            QCOMPARE(item->_status, SyncFileItem::Success);
+            QVERIFY(item->_isSelectiveSync);
+            completed.append(item->_file);
+            completedAtTurn.append(turns);
+        });
+
+        fakeFolder.syncEngine().journal()->setSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, {"P/"});
+        fakeFolder.syncEngine().journal()->schedulePathForRemoteDiscovery(QByteArrayLiteral("P/"));
+        QVERIFY(fakeFolder.syncOnce());
+
+        // The files one by one, each in its own turn; then the emptied folders, the deepest first.
+        QCOMPARE(completed.size(), 5);
+        QCOMPARE((QSet<QString>{completed[0], completed[1], completed[2]}), (QSet<QString>{"P/a", "P/b", "P/sub/c"}));
+        QCOMPARE(completed[3], QStringLiteral("P/sub"));
+        QCOMPARE(completed[4], QStringLiteral("P"));
+        for (auto i = 1; i < 3; ++i) {
+            QVERIFY(completedAtTurn[i] > completedAtTurn[i - 1]);
+        }
+        QVERIFY(!fakeFolder.currentLocalState().find("P"));
+        QVERIFY(fakeFolder.currentLocalState().find("other"));
+        QCOMPARE(fakeFolder.currentRemoteState(), remoteBefore); // nothing deleted in the server
+        SyncJournalFileRecord record;
+        for (const auto *path : {"P", "P/a", "P/sub", "P/sub/c"}) {
+            QVERIFY(fakeFolder.syncJournal().getFileRecord(QByteArray(path), &record));
+            QVERIFY(!record.isValid());
+        }
+    }
+
+    void testFolderLeavingThisComputerFinishesAfterAnInterruption()
+    {
+        FakeFolder fakeFolder{FileInfo{}};
+        fakeFolder.remoteModifier().mkdir("P");
+        for (const auto *name : {"P/a", "P/b", "P/c", "P/d"}) {
+            fakeFolder.remoteModifier().insert(name, 10);
+        }
+        QVERIFY(fakeFolder.syncOnce());
+
+        // Stopped after the first file: the rest stays, and the folder too.
+        QStringList completed;
+        auto connection = connect(&fakeFolder.syncEngine(), &SyncEngine::itemCompleted, &fakeFolder.syncEngine(), [&](const SyncFileItemPtr &item) {
+            completed.append(item->_file);
+            if (completed.size() == 1) {
+                fakeFolder.syncEngine().abort();
+            }
+        });
+        fakeFolder.syncEngine().journal()->setSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, {"P/"});
+        fakeFolder.syncEngine().journal()->schedulePathForRemoteDiscovery(QByteArrayLiteral("P/"));
+        QVERIFY(!fakeFolder.syncOnce());
+        QCOMPARE(completed.size(), 1);
+        QVERIFY(fakeFolder.currentLocalState().find("P"));
+        auto left = 0;
+        for (const auto *name : {"P/a", "P/b", "P/c", "P/d"}) {
+            left += fakeFolder.currentLocalState().find(name) ? 1 : 0;
+        }
+        QCOMPARE(left, 3);
+
+        // The next sync removes what is left.
+        disconnect(connection);
+        QVERIFY(fakeFolder.syncOnce());
+        QVERIFY(!fakeFolder.currentLocalState().find("P"));
+        QVERIFY(fakeFolder.currentRemoteState().find("P/a"));
+    }
+
+    // What leaves this computer because its folder is no longer chosen was not deleted (it stays in the server),
+    // so the sync result, which feeds the "N files have been removed" notification, does not count it.
+    void testFolderLeavingThisComputerIsNotCountedAsRemoved()
+    {
+        FakeFolder fakeFolder{FileInfo{}};
+        fakeFolder.remoteModifier().mkdir("P");
+        fakeFolder.remoteModifier().insert("P/a");
+        fakeFolder.remoteModifier().insert("P/b");
+        fakeFolder.remoteModifier().insert("gone");
+        QVERIFY(fakeFolder.syncOnce());
+
+        SyncResult result;
+        connect(&fakeFolder.syncEngine(), &SyncEngine::itemCompleted, &fakeFolder.syncEngine(), [&result](const SyncFileItemPtr &item) {
+            result.processCompletedItem(item);
+        });
+        fakeFolder.syncEngine().journal()->setSelectiveSyncList(SyncJournalDb::SelectiveSyncBlackList, {"P/"});
+        fakeFolder.syncEngine().journal()->schedulePathForRemoteDiscovery(QByteArrayLiteral("P/"));
+        QVERIFY(fakeFolder.syncOnce());
+        QVERIFY(!fakeFolder.currentLocalState().find("P"));
+        QCOMPARE(result.numRemovedItems(), 0);
+        QVERIFY(!result.firstItemDeleted());
+
+        // A file deleted in the server is still a removal.
+        fakeFolder.remoteModifier().remove("gone");
+        QVERIFY(fakeFolder.syncOnce());
+        QCOMPARE(result.numRemovedItems(), 1);
+        QCOMPARE(result.firstItemDeleted()->_file, QStringLiteral("gone"));
     }
 
     void testRestoreSubFolderForDataFingerPrint()
