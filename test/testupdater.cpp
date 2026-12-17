@@ -11,11 +11,15 @@
 #include <QtTest>
 
 #include "common/filesystembase.h"
-#include "updater/updater.h"
-#include "updater/ocupdater.h"
 #include "configfile.h"
-#include "logger.h"
 #include "filesystem.h"
+#include "logger.h"
+#include "updater/ocupdater.h"
+#include "updater/updater.h"
+#include "version.h"
+
+#include <QTcpServer>
+#include <QTcpSocket>
 
 using namespace Qt::StringLiterals;
 
@@ -121,6 +125,141 @@ private Q_SLOTS:
 
         QVERIFY(!QFileInfo::exists(installer));
         QVERIFY(!QFileInfo::exists(msiLog));
+    }
+
+    void testCurrentVersionCarriesTheCmNumber()
+    {
+        // CM Desktop Connector: 35.0.50-cm.N is the version 35.0.50.N for the updater (CMDC_VERSION_CM, NEXTCLOUD.cmake).
+        const auto current = Updater::Helper::currentVersionToInt();
+        QCOMPARE(current, Updater::Helper::versionToInt(MIRALL_VERSION_MAJOR, MIRALL_VERSION_MINOR, MIRALL_VERSION_PATCH, MIRALL_VERSION_BUILD));
+        QVERIFY(MIRALL_VERSION_BUILD > 0);
+        const auto as = [](qint64 build) {
+            return u"%1.%2.%3.%4"_s.arg(MIRALL_VERSION_MAJOR).arg(MIRALL_VERSION_MINOR).arg(MIRALL_VERSION_PATCH).arg(build);
+        };
+        QCOMPARE(Updater::Helper::stringVersionToInt(as(MIRALL_VERSION_BUILD)), current);
+        QVERIFY(Updater::Helper::stringVersionToInt(as(MIRALL_VERSION_BUILD + 1)) > current);
+        QVERIFY(Updater::Helper::stringVersionToInt(as(MIRALL_VERSION_BUILD - 1)) < current);
+    }
+
+    void testUpdateUrlIsTheLatestReleaseOnGitHub()
+    {
+        const auto url = Updater::updateUrl();
+        QCOMPARE(url.host(), u"github.com"_s);
+        QCOMPARE(url.path(), u"/CMEDUCATIVA/cm_desktop_connector/releases/latest/download/update.xml"_s);
+        QVERIFY(url.hasQuery()); // the client sends its version and platform; GitHub ignores them
+    }
+
+    void testUpdateBehindRedirectsIsDownloaded_data()
+    {
+        QTest::addColumn<qint64>("build");
+        QTest::addColumn<bool>("downloads");
+        QTest::newRow("newer: downloaded") << qint64(MIRALL_VERSION_BUILD + 1) << true;
+        QTest::newRow("same: nothing to do") << qint64(MIRALL_VERSION_BUILD) << false;
+        QTest::newRow("older: nothing to do") << qint64(MIRALL_VERSION_BUILD - 1) << false;
+    }
+
+    void testUpdateBehindRedirectsIsDownloaded()
+    {
+        // As GitHub answers: releases/latest/download/update.xml and the installer are both redirects.
+        QFETCH(qint64, build);
+        QFETCH(bool, downloads);
+        QTemporaryDir tempDir;
+        QVERIFY(tempDir.isValid());
+        QVERIFY(ConfigFile::setConfDir(tempDir.path())); // not the user's config file
+
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        const auto base = u"http://127.0.0.1:%1"_s.arg(server.serverPort());
+        const auto version = u"%1.%2.%3.%4"_s.arg(MIRALL_VERSION_MAJOR).arg(MIRALL_VERSION_MINOR).arg(MIRALL_VERSION_PATCH).arg(build);
+        const auto installer =
+            u"CM-Desktop-Connector-%1.%2.%3-cm.%4-setup.exe"_s.arg(MIRALL_VERSION_MAJOR).arg(MIRALL_VERSION_MINOR).arg(MIRALL_VERSION_PATCH).arg(build);
+        const auto xml =
+            u"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<owncloudclient><version>%1</version>"
+            "<versionstring>CM Desktop Connector</versionstring><web>%2/release</web>"
+            "<downloadurl>%2/download/%3</downloadurl></owncloudclient>"_s.arg(version, base, installer)
+                .toUtf8();
+        QStringList asked;
+        connect(&server, &QTcpServer::newConnection, &server, [&] {
+            auto *socket = server.nextPendingConnection();
+            connect(socket, &QTcpSocket::readyRead, socket, [&, socket] {
+                const auto request = socket->readAll();
+                const auto path = QString::fromLatin1(request.split(' ').value(1)).section(u'?', 0, 0);
+                asked.append(path);
+                auto answer = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"_ba;
+                const auto redirect = [](const QString &to) {
+                    return "HTTP/1.1 302 Found\r\nLocation: "_ba + to.toUtf8() + "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"_ba;
+                };
+                const auto ok = [](const QByteArray &body) {
+                    return "HTTP/1.1 200 OK\r\nContent-Length: "_ba + QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n"_ba + body;
+                };
+                if (path == "/latest/download/update.xml"_L1) {
+                    answer = redirect(u"/release-assets/update.xml"_s);
+                } else if (path == "/release-assets/update.xml"_L1) {
+                    answer = ok(xml);
+                } else if (path == "/download/"_L1 + installer) {
+                    answer = redirect(u"/release-assets/blob?signature=abc"_s);
+                } else if (path == "/release-assets/blob"_L1) {
+                    answer = ok("this would be the installer"_ba);
+                }
+                socket->write(answer);
+                socket->disconnectFromHost();
+            });
+            connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+        });
+
+        NSISUpdater updater(QUrl(base + u"/latest/download/update.xml?version=1&platform=win32"_s));
+        QSignalSpy available(&updater, &OCUpdater::newUpdateAvailable);
+        QSignalSpy state(&updater, &OCUpdater::downloadStateChanged);
+        updater.checkForUpdate();
+        QTRY_VERIFY(updater.downloadState() != OCUpdater::CheckingServer && updater.downloadState() != OCUpdater::Downloading);
+
+        ConfigFile cfg;
+        QSettings settings(cfg.configFile(), QSettings::IniFormat);
+        const auto target = FileSystem::joinPath(cfg.configPath(), installer);
+        QVERIFY(asked.contains(u"/release-assets/update.xml"_s)); // the version check followed its redirect
+        if (!downloads) {
+            QCOMPARE(updater.downloadState(), int(OCUpdater::UpToDate));
+            QCOMPARE(available.count(), 0);
+            QVERIFY(!asked.contains(u"/release-assets/blob"_s));
+            QVERIFY(!QFileInfo::exists(target));
+            return;
+        }
+        QCOMPARE(updater.downloadState(), int(OCUpdater::DownloadComplete));
+        QCOMPARE(available.count(), 1);
+        QVERIFY(asked.contains(u"/release-assets/blob"_s));
+        // Kept for the next start under the name of the installer (an .exe: run with /S /launch), with its version.
+        QCOMPARE(QDir::cleanPath(settings.value("Updater/updateAvailable"_L1).toString()), QDir::cleanPath(target));
+        QCOMPARE(settings.value("Updater/updateTargetVersion"_L1).toString(), version);
+        QFile file(target);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        QCOMPARE(file.readAll(), "this would be the installer"_ba);
+    }
+
+    void testUnreadableUpdateInfoChangesNothing()
+    {
+        QTemporaryDir tempDir;
+        QVERIFY(tempDir.isValid());
+        QVERIFY(ConfigFile::setConfDir(tempDir.path()));
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        connect(&server, &QTcpServer::newConnection, &server, [&server] {
+            auto *socket = server.nextPendingConnection();
+            connect(socket, &QTcpSocket::readyRead, socket, [socket] {
+                socket->readAll();
+                const auto body = "<html>Not Found</html>"_ba;
+                socket->write("HTTP/1.1 200 OK\r\nContent-Length: "_ba + QByteArray::number(body.size()) + "\r\nConnection: close\r\n\r\n"_ba + body);
+                socket->disconnectFromHost();
+            });
+            connect(socket, &QTcpSocket::disconnected, socket, &QObject::deleteLater);
+        });
+        NSISUpdater updater(QUrl(u"http://127.0.0.1:%1/update.xml"_s.arg(server.serverPort())));
+        QSignalSpy available(&updater, &OCUpdater::newUpdateAvailable);
+        updater.checkForUpdate();
+        QTRY_COMPARE(updater.downloadState(), int(OCUpdater::DownloadTimedOut));
+        QCOMPARE(available.count(), 0);
+        ConfigFile cfg;
+        QSettings settings(cfg.configFile(), QSettings::IniFormat);
+        QVERIFY(settings.value("Updater/updateAvailable"_L1).toString().isEmpty());
     }
 
 #ifdef HAVE_QHTTPSERVER

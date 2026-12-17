@@ -5,6 +5,8 @@
 ; carpeta; «Ejecutar CM Desktop Connector» al terminar (sin elevación, por el Explorador); desinstalación en español que
 ; quita siempre el arranque con Windows y, con la casilla «Borrar también mi cuenta…», la configuración y las credenciales.
 ; Los archivos sincronizados nunca se borran.
+; Actualización automática (NSISUpdater del programa): se ejecuta con /S /launch; en silencio espera a que el programa
+; se cierre, aparta las DLL que el Explorador tiene cargadas y, con /launch, vuelve a abrir el programa al terminar.
 ;
 ; Copyright 2010 Patrick Spendrin <ps_ml@gmx.de>
 ; Copyright 2016 Kevin Funk <kfunk@kde.org>
@@ -69,6 +71,7 @@ OutFile "@{setupname}"
 !include "x64.nsh"
 !include "nsDialogs.nsh"
 !include "WordFunc.nsh"
+!include "FileFunc.nsh"
 !include "cmdc_proceso.nsh"
 
 Var Anterior        ; versión instalada (vacío si no hay)
@@ -81,6 +84,7 @@ Var RadioDes
 Var CasillaBorrar
 Var CasillaCarpetas
 Var BorrarCarpetas
+Var Lanzar          ; 1 con /launch: abrir el programa al terminar una instalación en silencio
 
 @{installerIcon}
 
@@ -145,6 +149,14 @@ Function .onInit
         ${EndIf}
     ${EndIf}
     StrCpy $Accion "act"
+    ${GetParameters} $R0
+    ClearErrors
+    ${GetOptions} $R0 "/launch" $R1
+    ${If} ${Errors}
+        StrCpy $Lanzar 0
+    ${Else}
+        StrCpy $Lanzar 1
+    ${EndIf}
 FunctionEnd
 
 Function un.onInit
@@ -216,6 +228,24 @@ Function EjecutarSinElevar
     Exec '"$WINDIR\explorer.exe" "$INSTDIR\${exe}"'
 FunctionEnd
 
+; Las DLL que el Explorador tiene cargadas (extensión de la «nube» de Windows, csync) no se pueden sobrescribir, pero sí
+; renombrar: se apartan como *.viejo y se borran al reiniciar. Sin esto, 7za deja la versión anterior y el programa nuevo
+; no arranca con ella.
+Function ApartarDllBloqueadas
+    Delete "$INSTDIR\bin\*.viejo"
+    FindFirst $0 $1 "$INSTDIR\bin\*.dll"
+    ${DoWhile} $1 != ""
+        ClearErrors
+        Delete "$INSTDIR\bin\$1"
+        ${If} ${Errors}
+            Rename "$INSTDIR\bin\$1" "$INSTDIR\bin\$1.viejo"
+            Delete /REBOOTOK "$INSTDIR\bin\$1.viejo"
+        ${EndIf}
+        FindNext $0 $1
+    ${Loop}
+    FindClose $0
+FunctionEnd
+
 Function un.PaginaBorrar
     !insertmacro MUI_HEADER_TEXT "Desinstalar @{productname}" "Tus archivos sincronizados no se borran."
     nsDialogs::Create 1018
@@ -257,6 +287,7 @@ Section
   @{registry_hook}
 
   SetOutPath $INSTDIR
+  Call ApartarDllBloqueadas
 
   File /a "@{dataPath}"
   File /a "@{7za}"
@@ -278,6 +309,12 @@ Section
   RMDir /r "$SMPROGRAMS\@{productname}"
   CreateShortCut "$SMPROGRAMS\@{productname}.lnk" "$INSTDIR\${exe}" "" "$INSTDIR\${exe}" 0 SW_SHOWNORMAL "" "@{productname}"
   CreateShortCut "$DESKTOP\@{productname}.lnk" "$INSTDIR\${exe}" "" "$INSTDIR\${exe}" 0 SW_SHOWNORMAL "" "@{productname}"
+
+  ; Actualización automática: la página final no se ve en silencio, así que el programa se abre aquí.
+  ${If} ${Silent}
+  ${AndIf} $Lanzar == 1
+    Call EjecutarSinElevar
+  ${EndIf}
 SectionEnd
 
 @{sections}

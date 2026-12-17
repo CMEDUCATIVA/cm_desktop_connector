@@ -21,10 +21,16 @@ endif()
 set( APPLICATION_CONFIG_NAME "${APPLICATION_EXECUTABLE}" )
 set( APPLICATION_DOMAIN     "cmeducativa.es" )
 set( APPLICATION_VENDOR     "CMEDUCATIVA" )
-# Sin el actualizador de Nextcloud (BUILD_UPDATER OFF): las versiones se publican en CMEDUCATIVA/cm-desktop-connector-releases.
-# No puede quedar vacía: Theme::updateCheckUrl() la usa siempre (theme.cpp). Variable normal, no de caché, para que
-# una compilación ya configurada no conserve un valor anterior.
-set( APPLICATION_UPDATE_URL "https://github.com/CMEDUCATIVA/cm-desktop-connector-releases/" )
+# El número «cm.N» de la versión (CM-Desktop-Connector-35.0.50-cm.N-setup.exe) es el cuarto número de la versión del
+# programa, 35.0.50.N (MIRALL_VERSION_BUILD, que VERSION.cmake respeta): el actualizador lo compara con el de update.xml.
+# Se sube en cada release; admin/cmdc/publicar_release.py y el instalador lo leen de aquí.
+set( CMDC_VERSION_CM 11 )
+set( MIRALL_VERSION_BUILD ${CMDC_VERSION_CM} )
+# Lo que consulta el actualizador (NSISUpdater, Windows): update.xml de la última release de GitHub, con la versión y el
+# enlace al instalador; lo publica admin/cmdc/publicar_release.py. GitHub ignora los parámetros que añade
+# Updater::getQueryParams() y redirige a la descarga. Variable normal, no de caché, para que una compilación ya
+# configurada no conserve un valor anterior.
+set( APPLICATION_UPDATE_URL "https://github.com/CMEDUCATIVA/cm_desktop_connector/releases/latest/download/update.xml" )
 set( APPLICATION_HELP_URL   "https://github.com/CMEDUCATIVA/cm-desktop-connector-releases" CACHE STRING "URL for the help menu" )
 
 # Default macOS builds (Nextcloud + NextcloudDev) use the Icon Composer (.icon)
@@ -108,7 +114,13 @@ set( MAC_INSTALLER_BACKGROUND_FILE "${CMAKE_SOURCE_DIR}/admin/osx/installer-back
 # set( APPLICATION_LICENSE    "${OEM_THEME_DIR}/license.txt )
 
 ## Updater options
-option( BUILD_UPDATER "Build updater" OFF )
+# En Windows, el actualizador de Nextcloud: descarga el instalador nuevo y lo ejecuta en silencio al reiniciar. Variable
+# normal, no opción de caché, para que una carpeta de compilación configurada antes con OFF lo encienda igual.
+if(WIN32)
+    set( BUILD_UPDATER ON )
+else()
+    option( BUILD_UPDATER "Build updater" OFF )
+endif()
 
 option( WITH_PROVIDERS "Build with providers list" OFF )
 

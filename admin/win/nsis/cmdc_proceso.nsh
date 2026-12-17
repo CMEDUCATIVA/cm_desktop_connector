@@ -27,6 +27,7 @@
 !define PowerShell "$WINDIR\sysnative\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy ByPass -Command"
 
 Var ProcessList
+Var EsperaCierre
 
 ; Solo el programa (cmdesktopconnector*.exe y su QtWebEngineProcess), nunca el desinstalador ni el instalador: la plantilla
 ; de Craft listaba todo lo de la carpeta y el desinstalador se encontraba a sí mismo («You have … uninstall.exe running»).
@@ -42,12 +43,22 @@ Var ProcessList
 !macroend
 
 ; Si el programa está abierto: «CM Desktop Connector está abierto. Se cerrará para continuar.» [Aceptar] [Cancelar].
-; En silencio (/S) se cierra sin preguntar.
+; En silencio (/S, la actualización automática) primero espera hasta 30 s a que el programa se cierre solo (lo cierra
+; el actualizador al lanzar el instalador): cerrarlo a la fuerza en plena escritura puede dañar su diario de
+; sincronización. Pasado ese tiempo lo cierra sin preguntar.
 !macro EndProcessWithDialog
+StrCpy $EsperaCierre 0
 IfFileExists $INSTDIR retry_kill
 Goto end_kill
 retry_kill:
     !insertmacro ListProcess "$INSTDIR"
+    ${If} $ProcessList != ""
+    ${AndIf} ${Silent}
+    ${AndIf} $EsperaCierre < 30
+        IntOp $EsperaCierre $EsperaCierre + 1
+        Sleep 1000
+        Goto retry_kill
+    ${EndIf}
     ${If} $ProcessList != ""
         MessageBox MB_OKCANCEL|MB_ICONINFORMATION "CM Desktop Connector está abierto.$\nSe cerrará para continuar." /SD IDOK IDCANCEL abort_kill
         !insertmacro StopProcess "$INSTDIR"
