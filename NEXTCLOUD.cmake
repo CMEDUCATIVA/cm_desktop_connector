@@ -24,7 +24,7 @@ set( APPLICATION_VENDOR     "CMEDUCATIVA" )
 # El número «cm.N» de la versión (CM-Desktop-Connector-35.0.50-cm.N-setup.exe) es el cuarto número de la versión del
 # programa, 35.0.50.N (MIRALL_VERSION_BUILD, que VERSION.cmake respeta): el actualizador lo compara con el de update.xml.
 # Se sube en cada release; admin/cmdc/publicar_release.py y el instalador lo leen de aquí.
-set( CMDC_VERSION_CM 11 )
+set( CMDC_VERSION_CM 12 )
 set( MIRALL_VERSION_BUILD ${CMDC_VERSION_CM} )
 # Lo que consulta el actualizador (NSISUpdater, Windows): update.xml de la última release de GitHub, con la versión y el
 # enlace al instalador; lo publica admin/cmdc/publicar_release.py. GitHub ignora los parámetros que añade
