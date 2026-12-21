@@ -533,6 +533,17 @@ Application::Application(int &argc, char **argv)
 
     _gui->createTray();
 
+    // CM Desktop Connector: opened by hand (shortcut, Start menu) the program shows its main window; started with
+    // Windows («--background») it stays in the tray. Entries written before the option existed get it now.
+#ifdef Q_OS_WIN
+    if (Utility::hasLaunchOnStartup(_theme->appName())) {
+        Utility::setLaunchOnStartup(_theme->appName(), _theme->appNameGUI(), true);
+    }
+#endif
+    if (!_backgroundMode && !AccountManager::instance()->accounts().isEmpty()) {
+        QTimer::singleShot(0, _gui.data(), &ownCloudGui::slotShowMainWindow);
+    }
+
     handleUriFromOptions();
 
 #ifdef Q_OS_MACOS

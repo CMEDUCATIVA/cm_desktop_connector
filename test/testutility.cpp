@@ -111,6 +111,18 @@ private Q_SLOTS:
         QVERIFY(hasLaunchOnStartup(appName) == false);
         setLaunchOnStartup(appName, guiName, true);
         QVERIFY(hasLaunchOnStartup(appName) == true);
+#ifdef Q_OS_WIN
+        // Started with Windows the program stays in the tray: the quoted path (its folder has spaces) and «--background».
+        using namespace Qt::StringLiterals;
+        const auto runCommand = [&appName] {
+            return QSettings(u"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"_s, QSettings::NativeFormat).value(appName).toString();
+        };
+        const auto expected = u"\"%1\" --background"_s.arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath()));
+        QCOMPARE(runCommand(), expected);
+        // Writing it again, as the program does at start for entries without the option, does not repeat it.
+        setLaunchOnStartup(appName, guiName, true);
+        QCOMPARE(runCommand(), expected);
+#endif
         setLaunchOnStartup(appName, guiName, false);
         QVERIFY(hasLaunchOnStartup(appName) == false);
     }

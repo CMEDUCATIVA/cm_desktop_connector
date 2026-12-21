@@ -90,14 +90,17 @@ private Q_SLOTS:
         QCOMPARE(nativeMenuIconPalette(&menu).color(QPalette::Active, QPalette::Text), iconColor);
     }
 
-    void defaultWindowRequestsSettings()
+    void defaultWindowOpensTheMainWindowNotSettings()
     {
+        // A second launch of the program (shortcut, Start menu) shows the main window, not the old Settings window.
         const auto systray = Systray::instance();
         const auto settingsRequest = QSignalSpy(systray, &Systray::openSettings);
+        const auto mainWindowRequest = QSignalSpy(systray, &Systray::openMainWindow);
 
         systray->showWindow();
 
-        QCOMPARE_EQ(settingsRequest.count(), 1);
+        QCOMPARE_EQ(mainWindowRequest.count(), 1);
+        QCOMPARE_EQ(settingsRequest.count(), 0);
     }
 
     void globalActionIsHiddenWithoutClassicFoldersAndTogglesAllFolders()

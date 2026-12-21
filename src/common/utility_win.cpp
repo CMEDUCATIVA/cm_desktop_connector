@@ -32,6 +32,13 @@ extern Q_CORE_EXPORT int qt_ntfs_permission_lookup;
 static const char systemRunPathC[] = R"(HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run)";
 static const char runPathC[] = R"(HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run)";
 
+// What Windows runs at sign-in: the program, quoted because its folder has spaces, in the tray only.
+static QString launchOnStartupCommand()
+{
+    using namespace Qt::StringLiterals;
+    return u"\"%1\" --background"_s.arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath()));
+}
+
 namespace OCC {
 
 QVector<Utility::ProcessInfosForOpenFile> Utility::queryProcessInfosKeepingFileOpen(const QString &filePath)
@@ -289,7 +296,8 @@ void Utility::setLaunchOnStartup(const QString &appName, const QString &guiName,
     QString runPath = QLatin1String(runPathC);
     QSettings settings(runPath, QSettings::NativeFormat);
     if (enable) {
-        settings.setValue(appName, QDir::toNativeSeparators(QCoreApplication::applicationFilePath()));
+        // Started with Windows the program stays in the tray; opened by hand it shows its window.
+        settings.setValue(appName, launchOnStartupCommand());
     } else {
         settings.remove(appName);
     }

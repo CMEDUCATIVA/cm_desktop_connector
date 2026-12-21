@@ -177,7 +177,9 @@ void Systray::showWindow(WindowPosition position)
 {
     Q_UNUSED(position)
 
-    Q_EMIT openSettings();
+    // CM Desktop Connector: the main window is the window of the program, not Settings (UI-87). A second launch
+    // (shortcut, Start menu) and a desktop without a tray come here.
+    Q_EMIT openMainWindow();
 }
 
 void Systray::showTrayPopup(WindowPosition position)
