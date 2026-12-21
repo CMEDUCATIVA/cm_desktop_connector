@@ -100,8 +100,9 @@ public:
 
     /** The contents of @p folderPath, as listed in the CDE. Ignored when the folder is not in the model. */
     void setEntries(const QString &folderPath, const QList<Entry> &entries);
-    /** What the CDE says now of the items already listed in @p folderPath: their version, size and date. Items it no
-     *  longer lists, or lists for the first time, are left as they are. */
+    /** What the CDE lists now in @p folderPath, already listed: new items get their row in order, items it no longer
+     *  lists lose theirs (with what they hold), and the others keep their row and what is open under them, with the
+     *  version, size and date of now. Ignored when the folder is not listed. */
     void updateEntries(const QString &folderPath, const QList<Entry> &entries);
     /** The contents of @p folderPath could not be listed: it is asked for again the next time it is opened. */
     void setFailed(const QString &folderPath);
@@ -155,8 +156,18 @@ private:
         int shown = 0; // how many of children the view has (a page at a time)
         bool requested = false;
         bool loaded = false;
+        bool detached = false; // no longer listed: out of the tree, kept in _nodes so that the ids of the others stay
         Status status;
     };
+
+    /** The order of a folder's contents: folders first, then by name. */
+    [[nodiscard]] static bool lessThan(const Entry &a, const Entry &b);
+    /** Takes @p id and what it holds out of the tree. */
+    void detach(int id);
+    /** The rows of the children of @p folderId from @p from on, after one was inserted or removed. */
+    void reindex(int folderId, int from);
+    /** The outline numbers under @p folderId after its rows changed; repaints the shown ones that changed. */
+    void renumber(int folderId);
 
     [[nodiscard]] const Node *nodeOf(const QModelIndex &index) const;
     [[nodiscard]] QModelIndex indexOfNode(int id, int column = Name) const;

@@ -159,12 +159,15 @@ void ProjectFilesTab::setFolder(Folder *folder)
     }
     _folder = folder;
     if (folder) {
-        // What a run brings (a new version of a file, for one) is asked for again in the folders already listed.
+        // What a run brings (a new item, one deleted or moved, a new version of a file) is asked for again in the
+        // folders already listed; a move changes the folder it leaves too.
         connect(&folder->syncEngine(), &SyncEngine::itemCompleted, this, [this](const SyncFileItemPtr &item) {
             const auto root = _model->rootPath();
-            const auto parent = item->destination().section(u'/', 0, -2);
-            if (!root.isEmpty() && (parent == root || parent.startsWith(QString(root + u'/')))) {
-                _changedFolders.insert(parent);
+            for (const auto &path : {item->_file, item->destination()}) {
+                const auto parent = path.section(u'/', 0, -2);
+                if (!root.isEmpty() && (parent == root || parent.startsWith(QString(root + u'/')))) {
+                    _changedFolders.insert(parent);
+                }
             }
         });
         connect(&folder->syncEngine(), &SyncEngine::finished, this, [this] {
@@ -331,7 +334,8 @@ void ProjectFilesTab::list(const QString &folderPath, bool update)
             return; // another project was selected meanwhile
         }
         if (update) {
-            _model->updateEntries(folderPath, *entries);
+            _model->updateEntries(folderPath, ownEntries(folderPath, *entries));
+            Q_EMIT itemCountChanged();
             return;
         }
         _model->setEntries(folderPath, ownEntries(folderPath, *entries));

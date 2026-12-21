@@ -2093,6 +2093,7 @@ private Q_SLOTS:
         // The CDE lists the project's folder with each file's version; c.dwg is in the CDE only, not on this computer.
         QByteArray askedBody;
         auto versionOfA = u"3"_s;
+        auto afterChanges = false; // the CDE after a run that added, deleted and moved
         auto listings = 0;
         fakeFolder.setServerOverride([&](QNetworkAccessManager::Operation op, const QNetworkRequest &request, QIODevice *body) -> QNetworkReply * {
             const auto path = request.url().path();
@@ -2108,11 +2109,13 @@ private Q_SLOTS:
                     props);
             };
             const auto file = u"<d:resourcetype/><d:getcontentlength>100</d:getcontentlength>"_s;
-            const auto xml = u"<?xml version=\"1.0\"?><d:multistatus xmlns:d=\"DAV:\" xmlns:cm=\"http://cmeducativa.es/ns\">"_s
-                + entry(QString(), u"<d:resourcetype><d:collection/></d:resourcetype>"_s)
-                + entry(u"Planos/"_s, u"<d:resourcetype><d:collection/></d:resourcetype>"_s)
-                + entry(u"a.dwg"_s, QString(file + u"<cm:version>%1</cm:version>"_s.arg(versionOfA)))
-                + entry(u"c.dwg"_s, QString(file + u"<cm:version>1</cm:version>"_s)) + u"</d:multistatus>"_s;
+            const auto collection = u"<d:resourcetype><d:collection/></d:resourcetype>"_s;
+            const auto xml = u"<?xml version=\"1.0\"?><d:multistatus xmlns:d=\"DAV:\" xmlns:cm=\"http://cmeducativa.es/ns\">"_s + entry(QString(), collection)
+                + (afterChanges ? entry(u"Actas/"_s, collection) : QString()) + entry(u"Planos/"_s, collection)
+                + (afterChanges ? entry(u"b.dwg"_s, QString(file + u"<cm:version>1</cm:version>"_s))
+                                : QString(entry(u"a.dwg"_s, QString(file + u"<cm:version>%1</cm:version>"_s.arg(versionOfA)))
+                                          + entry(u"c.dwg"_s, QString(file + u"<cm:version>1</cm:version>"_s))))
+                + u"</d:multistatus>"_s;
             return new FakePropfindReply(xml.toUtf8(), op, request, fakeFolder.account().data());
         });
 
@@ -2199,6 +2202,28 @@ private Q_SLOTS:
         Q_EMIT folder->syncEngine().finished(true);
         QTest::qWait(100);
         QCOMPARE(listings, listed + 1);
+
+        // A run that adds the folder Actas and the file b.dwg, deletes c.dwg (selected) and moves a.dwg to another
+        // project: the folder a.dwg left is asked for again and the rows are what the CDE lists now, in order.
+        afterChanges = true;
+        auto moved = SyncFileItemPtr::create();
+        moved->_file = u"Obra norte/a.dwg"_s;
+        moved->_renameTarget = u"Otra obra/a.dwg"_s;
+        moved->_type = ItemTypeFile;
+        Q_EMIT folder->syncEngine().itemCompleted(moved, ErrorCategory::NoError);
+        Q_EMIT folder->syncEngine().finished(true);
+        const auto names = [view] {
+            QStringList result;
+            for (auto row = 0; row < view->model()->rowCount(); ++row) {
+                result.append(QString(view->model()->index(row, ProjectFilesModel::Number).data().toString() + u' '
+                                      + view->model()->index(row, ProjectFilesModel::Name).data().toString()));
+            }
+            return result;
+        };
+        QTRY_COMPARE(names(), (QStringList{u"1 Actas"_s, u"2 Planos"_s, u"3 b.dwg"_s}));
+        QCOMPARE(listings, listed + 2);
+        QCOMPARE(tab.itemCount(), 3);
+        QCOMPARE(versionOf(u"b.dwg"_s), u"V1"_s);
     }
 
     void testProjectFilesShowWhatIsBeingChecked()
@@ -2578,6 +2603,89 @@ private Q_SLOTS:
         model.fetchMore({});
         model.setFailed(u"Hospital"_s);
         QVERIFY(model.canFetchMore({}));
+    }
+
+    void testProjectFilesFollowWhatTheCdeListsAfterASync()
+    {
+        ProjectFilesModel model;
+        const auto rows = [&model](const QModelIndex &parent = {}) {
+            QStringList result;
+            for (auto row = 0; row < model.rowCount(parent); ++row) {
+                result.append(QString(model.index(row, ProjectFilesModel::Number, parent).data().toString() + u' '
+                                      + model.index(row, ProjectFilesModel::Name, parent).data().toString()));
+            }
+            return result;
+        };
+        model.setRoot(u"Obra"_s);
+        model.fetchMore({});
+        model.setEntries(u"Obra"_s, {entry(u"B"_s, true), entry(u"D"_s, true), entry(u"m.pdf"_s)});
+        model.fetchMore(model.index(0, ProjectFilesModel::Number)); // children hang from the first column
+        model.setEntries(u"Obra/B"_s, {entry(u"b1.dwg"_s), entry(u"b2.dwg"_s)});
+        const QPersistentModelIndex openB = model.index(0, ProjectFilesModel::Number);
+        QCOMPARE(rows(), (QStringList{u"1 B"_s, u"2 D"_s, u"3 m.pdf"_s}));
+        QCOMPARE(rows(openB), (QStringList{u"1.1 b1.dwg"_s, u"1.2 b2.dwg"_s}));
+
+        // After a sync run the CDE lists A and a.pdf, new; no longer D; and m.pdf in its version 2.
+        auto newer = entry(u"m.pdf"_s);
+        newer.version = u"2"_s;
+        QSignalSpy removed(&model, &QAbstractItemModel::rowsRemoved);
+        QSignalSpy inserted(&model, &QAbstractItemModel::rowsInserted);
+        QSignalSpy reset(&model, &QAbstractItemModel::modelReset);
+        model.updateEntries(u"Obra"_s, {entry(u"A"_s, true), entry(u"B"_s, true), entry(u"a.pdf"_s), newer});
+        QCOMPARE(rows(), (QStringList{u"1 A"_s, u"2 B"_s, u"3 a.pdf"_s, u"4 m.pdf"_s}));
+        // Row by row, so that the view keeps what is open and selected: D out; A and a.pdf in, each in its place.
+        QCOMPARE(reset.count(), 0);
+        QCOMPARE(removed.count(), 1);
+        QCOMPARE(removed.first().at(1).toInt(), 1);
+        QCOMPARE(inserted.count(), 2);
+        QCOMPARE(model.rootEntryCount(), 4);
+        QCOMPARE(model.index(3, ProjectFilesModel::Version).data().toString(), u"V2"_s);
+        QVERIFY(!model.isLoaded(u"Obra/A"_s)); // listed when it is opened
+        // B stays as it was, open with its contents, numbered after its new place.
+        QVERIFY(openB.isValid());
+        QCOMPARE(openB.row(), 1);
+        QVERIFY(model.isLoaded(u"Obra/B"_s));
+        QCOMPARE(rows(openB), (QStringList{u"2.1 b1.dwg"_s, u"2.2 b2.dwg"_s}));
+
+        // A folder that goes takes what it holds; a name that is now a file is a new row.
+        model.updateEntries(u"Obra"_s, {entry(u"A"_s), entry(u"m.pdf"_s)});
+        QCOMPARE(rows(), (QStringList{u"1 A"_s, u"2 m.pdf"_s}));
+        QVERIFY(!openB.isValid());
+        QVERIFY(!model.isLoaded(u"Obra/B"_s));
+        QVERIFY(!model.isFolder(model.index(0, ProjectFilesModel::Name)));
+        // The listing of the folder that went, arriving late, changes nothing.
+        model.updateEntries(u"Obra/B"_s, {entry(u"b3.dwg"_s)});
+        QCOMPARE(rows(), (QStringList{u"1 A"_s, u"2 m.pdf"_s}));
+        // Not listed: nothing changes.
+        model.updateEntries(u"Otra"_s, {entry(u"x.pdf"_s)});
+        QCOMPARE(model.rootEntryCount(), 2);
+        // Everything gone.
+        model.updateEntries(u"Obra"_s, {});
+        QCOMPARE(model.rowCount(), 0);
+        QCOMPARE(model.rootEntryCount(), 0);
+
+        // Past the rows the view has, a new item comes with the next page; before them it is shown at once.
+        QList<ProjectFilesModel::Entry> many;
+        for (auto i = 0; i < MainWindowMetrics::projectsPageSize + 5; ++i) {
+            many.append(entry(u"f%1.pdf"_s.arg(i, 3, 10, QLatin1Char('0'))));
+        }
+        model.setRoot(u"Grande"_s);
+        model.fetchMore({});
+        model.setEntries(u"Grande"_s, many);
+        QCOMPARE(model.rowCount(), MainWindowMetrics::projectsPageSize);
+        many.append(entry(u"zz.pdf"_s));
+        many.append(entry(u"Carpeta"_s, true));
+        model.updateEntries(u"Grande"_s, many);
+        QCOMPARE(model.rowCount(), MainWindowMetrics::projectsPageSize + 1);
+        QCOMPARE(model.rootEntryCount(), MainWindowMetrics::projectsPageSize + 7);
+        QCOMPARE(model.index(0, ProjectFilesModel::Name).data().toString(), u"Carpeta"_s);
+        while (model.canFetchMore({})) {
+            model.fetchMore({});
+        }
+        QCOMPARE(model.rowCount(), MainWindowMetrics::projectsPageSize + 7);
+        const auto last = model.rowCount() - 1;
+        QCOMPARE(model.index(last, ProjectFilesModel::Name).data().toString(), u"zz.pdf"_s);
+        QCOMPARE(model.index(last, ProjectFilesModel::Number).data().toString(), QString::number(last + 1));
     }
 
     void testProjectFilesGrowAPageAtATime()

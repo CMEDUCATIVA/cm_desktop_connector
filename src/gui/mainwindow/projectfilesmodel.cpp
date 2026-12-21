@@ -63,12 +63,7 @@ void ProjectFilesModel::setEntries(const QString &folderPath, const QList<Entry>
     }
     const auto folderId = *it;
     auto sorted = entries;
-    std::sort(sorted.begin(), sorted.end(), [](const Entry &a, const Entry &b) {
-        if (a.isFolder != b.isFolder) {
-            return a.isFolder;
-        }
-        return QString::localeAwareCompare(a.name.toLower(), b.name.toLower()) < 0;
-    });
+    std::sort(sorted.begin(), sorted.end(), &ProjectFilesModel::lessThan);
     const auto prefix = folderId == 0 ? QString() : QString(_nodes.at(folderId).number + u'.');
     QList<int> children;
     for (const auto &entry : sorted) {
@@ -105,28 +100,137 @@ void ProjectFilesModel::setEntries(const QString &folderPath, const QList<Entry>
     }
 }
 
+bool ProjectFilesModel::lessThan(const Entry &a, const Entry &b)
+{
+    if (a.isFolder != b.isFolder) {
+        return a.isFolder;
+    }
+    return QString::localeAwareCompare(a.name.toLower(), b.name.toLower()) < 0;
+}
+
 void ProjectFilesModel::updateEntries(const QString &folderPath, const QList<Entry> &entries)
 {
     if (!isLoaded(folderPath)) {
         return;
     }
-    const auto prefix = QString(_nodes.at(_byPath.value(folderPath)).path + u'/'); // a copy: writing to a node may move the list
+    const auto folderId = _byPath.value(folderPath);
+    const auto parentIndex = folderId == 0 ? QModelIndex() : indexOfNode(folderId, Number);
+    const auto hadChildren = !_nodes.at(folderId).children.isEmpty();
+    QHash<QString, Entry> listed;
     for (const auto &entry : entries) {
-        const auto it = _byPath.constFind(QString(prefix + entry.name));
-        if (it == _byPath.cend() || _nodes.at(*it).entry.isFolder != entry.isFolder) {
+        if (!entry.name.isEmpty()) {
+            listed.insert(entry.name, entry);
+        }
+    }
+
+    // Gone from the CDE, or a file now where there was a folder (or the reverse): the row goes.
+    for (auto row = static_cast<int>(_nodes.at(folderId).children.size()) - 1; row >= 0; --row) {
+        const auto id = _nodes.at(folderId).children.at(row);
+        const auto it = listed.constFind(_nodes.at(id).entry.name);
+        if (it != listed.cend() && it->isFolder == _nodes.at(id).entry.isFolder) {
             continue;
         }
-        auto &node = _nodes[*it];
-        if (node.entry.version == entry.version && node.entry.bytes == entry.bytes && node.entry.modified == entry.modified) {
+        const auto shown = row < _nodes.at(folderId).shown;
+        if (shown) {
+            beginRemoveRows(parentIndex, row, row);
+        }
+        _nodes[folderId].children.removeAt(row);
+        if (shown) {
+            _nodes[folderId].shown -= 1;
+        }
+        detach(id);
+        reindex(folderId, row);
+        if (shown) {
+            endRemoveRows();
+        }
+    }
+
+    for (const auto &entry : std::as_const(listed)) {
+        const auto path = QString(_nodes.at(folderId).path + u'/' + entry.name);
+        if (const auto it = _byPath.constFind(path); it != _byPath.cend()) {
+            const auto id = *it;
+            auto &node = _nodes[id];
+            if (node.entry.version == entry.version && node.entry.bytes == entry.bytes && node.entry.modified == entry.modified) {
+                continue;
+            }
+            node.entry.version = entry.version;
+            node.entry.bytes = entry.bytes;
+            node.entry.modified = entry.modified;
+            if (_nodes.at(id).row < _nodes.at(folderId).shown) {
+                Q_EMIT dataChanged(indexOfNode(id, Version), indexOfNode(id, Modified));
+            }
             continue;
         }
-        node.entry.version = entry.version;
-        node.entry.bytes = entry.bytes;
-        node.entry.modified = entry.modified;
-        const auto id = *it;
-        if (_nodes.at(id).row < _nodes.at(_nodes.at(id).parent).shown) {
-            Q_EMIT dataChanged(indexOfNode(id, Version), indexOfNode(id, Modified));
+        // New: in its place among the others. Past the rows the view has, it comes with the next page.
+        const auto &children = _nodes.at(folderId).children;
+        const auto row = static_cast<int>(std::lower_bound(children.cbegin(),
+                                                           children.cend(),
+                                                           entry,
+                                                           [this](int id, const Entry &other) {
+                                                               return lessThan(_nodes.at(id).entry, other);
+                                                           })
+                                          - children.cbegin());
+        const auto shown = row < _nodes.at(folderId).shown || _nodes.at(folderId).shown == children.size();
+        Node node;
+        node.path = path;
+        node.entry = entry;
+        node.parent = folderId;
+        node.row = row;
+        node.status = statusOf(node);
+        const auto id = static_cast<int>(_nodes.size());
+        if (shown) {
+            beginInsertRows(parentIndex, row, row);
         }
+        _nodes.append(node);
+        _byPath.insert(path, id);
+        _nodes[folderId].children.insert(row, id);
+        if (shown) {
+            _nodes[folderId].shown += 1;
+        }
+        reindex(folderId, row + 1);
+        if (shown) {
+            endInsertRows();
+        }
+    }
+
+    renumber(folderId);
+    if (folderId != 0 && hadChildren && _nodes.at(folderId).children.isEmpty()) {
+        Q_EMIT dataChanged(indexOfNode(folderId), indexOfNode(folderId)); // now empty: its expand arrow goes
+    }
+}
+
+void ProjectFilesModel::detach(int id)
+{
+    _byPath.remove(_nodes.at(id).path);
+    _nodes[id].detached = true;
+    const auto children = _nodes.at(id).children;
+    for (const auto child : children) {
+        detach(child);
+    }
+}
+
+void ProjectFilesModel::reindex(int folderId, int from)
+{
+    const auto &children = _nodes.at(folderId).children;
+    for (auto row = from; row < children.size(); ++row) {
+        _nodes[children.at(row)].row = row;
+    }
+}
+
+void ProjectFilesModel::renumber(int folderId)
+{
+    const auto prefix = folderId == 0 ? QString() : QString(_nodes.at(folderId).number + u'.');
+    const auto children = _nodes.at(folderId).children;
+    for (const auto id : children) {
+        const auto number = QString(prefix + QString::number(_nodes.at(id).row + 1));
+        if (number == _nodes.at(id).number) {
+            continue;
+        }
+        _nodes[id].number = number;
+        if (_nodes.at(id).row < _nodes.at(folderId).shown) {
+            Q_EMIT dataChanged(indexOfNode(id, Number), indexOfNode(id, Number));
+        }
+        renumber(id); // what it holds is numbered after it
     }
 }
 
@@ -162,6 +266,9 @@ void ProjectFilesModel::prefetchChildren(const QModelIndex &parent, int limit)
 void ProjectFilesModel::refreshStates()
 {
     for (auto id = 1; id < _nodes.size(); ++id) {
+        if (_nodes.at(id).detached) {
+            continue;
+        }
         const auto status = statusOf(_nodes.at(id));
         if (status == _nodes.at(id).status) {
             continue;
@@ -246,7 +353,7 @@ const ProjectFilesModel::Node *ProjectFilesModel::nodeOf(const QModelIndex &inde
         return nullptr;
     }
     const auto id = static_cast<int>(index.internalId());
-    return id > 0 && id < _nodes.size() ? &_nodes.at(id) : nullptr;
+    return id > 0 && id < _nodes.size() && !_nodes.at(id).detached ? &_nodes.at(id) : nullptr;
 }
 
 QModelIndex ProjectFilesModel::indexOfNode(int id, int column) const
